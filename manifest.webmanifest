@@ -1,1 +1,1 @@
-{"name":"ATHLETIX","short_name":"ATHLETIX","description":"Ton carnet sportif personnel","start_url":"./","scope":"./","display":"standalone","background_color":"#111d29","theme_color":"#111d29","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{"name": "ATHLETIX 2.0", "short_name": "ATHLETIX", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#101c28", "theme_color": "#101c28", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]}
