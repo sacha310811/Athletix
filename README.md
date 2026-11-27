@@ -1,15 +1,13 @@
-# ATHLETIX 3.0
+# ATHLETIX 3.1
 
-## Mise en ligne
-1. Ouvre le dépôt GitHub `sacha310811/Athletix`.
-2. Remplace `index.html`, `manifest.webmanifest`, `sw.js` et `icon.svg` par ceux de cette version.
-3. Attends la mise à jour de GitHub Pages puis recharge l'application.
+## Mise à jour
+Importe et remplace sur GitHub Pages les fichiers `index.html` et `sw.js`.
+Garde aussi une sauvegarde JSON de tes données avant toute mise à jour.
 
-## Fonctionnalités
-- Programme mardi / jeudi, récupération dimanche.
-- Adaptation locale selon fatigue, sommeil, douleur, hockey et effort enregistré.
-- Historique, statistiques, export et import JSON.
-- Application installable (PWA).
+## Changements
+- Accueil simplifié avec moins d'informations et des actions directes.
+- Coach plus pertinent : tient compte des derniers efforts enregistrés par exercice et explique ses ajustements.
+- Le programme reste prudent : pas de progression automatique de charge, pas d'entraînement à l'échec.
+- Les données restent locales sur l'appareil.
 
-## Important
-Le coach est un moteur de règles local, pas une IA connectée. Les données restent dans le stockage local du navigateur/appareil. Exporte régulièrement une sauvegarde. En cas de douleur, évite le mouvement concerné et demande conseil à un adulte/entraîneur/professionnel.
+Le coach est un système de règles local, pas une IA connectée. En cas de douleur, évite le mouvement concerné et demande conseil à un adulte, à ton entraîneur ou à un professionnel.

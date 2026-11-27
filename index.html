@@ -6,23 +6,23 @@
 <meta name="theme-color" content="#101820">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
-<title>ATHLETIX 3.0</title>
+<title>ATHLETIX 3.1</title>
 <style>
-:root{color-scheme:dark;--bg:#0d151c;--panel:#17242e;--panel2:#1d2d38;--line:#2c414e;--text:#f1f5f6;--muted:#9aadb8;--mint:#9ce7c4;--blue:#8eb8ff;--orange:#ffc58c;--red:#ff9b9b}
+:root{color-scheme:dark;--bg:#10191f;--panel:#19262e;--panel2:#22323b;--line:#2d414b;--text:#f2f6f5;--muted:#a3b2b8;--mint:#a7e8c8;--blue:#a8c6f4;--orange:#f4c99d;--red:#f0a2a2}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:0 0 calc(82px + env(safe-area-inset-bottom))}
 header{position:sticky;top:0;z-index:5;background:#0d151cf2;border-bottom:1px solid var(--line);padding:15px 18px;backdrop-filter:blur(12px)}
-.brand{font-size:20px;font-weight:950;letter-spacing:2px}.brand span{color:var(--mint)}.sub{font-size:10px;color:var(--muted);letter-spacing:1.6px;margin-top:2px}
+.brand{font-size:19px;font-weight:900;letter-spacing:1.5px}.brand span{color:var(--mint)}.sub{font-size:10px;color:var(--muted);letter-spacing:1.6px;margin-top:2px}
 main{max-width:760px;margin:auto;padding:17px}.eyebrow{font-size:10px;letter-spacing:1.6px;color:var(--mint);font-weight:850}h1{font-size:28px;line-height:1.12;margin:7px 0 16px}h2{font-size:17px;margin:0 0 10px}h3{font-size:14px;margin:0 0 7px}
 p{line-height:1.5}.muted{color:var(--muted);font-size:12px;line-height:1.5}.small{font-size:11px;color:var(--muted)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
 .hero{background:linear-gradient(140deg,#1d3b39,#1a2c39 70%);border-color:#355c53;padding:19px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{background:var(--panel2);border:1px solid var(--line);border-radius:15px;padding:13px}.stat strong{font-size:25px;color:var(--mint);display:block}.stat span{font-size:11px;color:var(--muted)}
-button{border:0;border-radius:12px;padding:12px 15px;background:var(--mint);color:#10221b;font-weight:850;font-size:13px;cursor:pointer}
+button{border:0;border-radius:11px;padding:11px 14px;background:var(--mint);color:#10221b;font-weight:800;font-size:13px;cursor:pointer}
 button.secondary{background:#293d49;color:var(--text);border:1px solid #405967}button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}button:disabled{opacity:.45}
 input,select,textarea{width:100%;padding:12px;border:1px solid #405664;border-radius:11px;background:#101d26;color:var(--text);font:inherit;margin:5px 0 10px}
 label{display:block;color:var(--muted);font-size:11px;margin-top:8px}.row{display:flex;gap:9px}.row>*{flex:1;min-width:0}
 .tabs{position:fixed;bottom:0;left:0;right:0;z-index:8;display:grid;grid-template-columns:repeat(5,1fr);background:#14212bf5;border-top:1px solid var(--line);padding:7px 4px calc(7px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}
-.tab{background:transparent;color:var(--muted);font-size:10px;padding:8px 1px;border-radius:10px}.tab.active{background:#284438;color:var(--mint)}
+.tab{background:transparent;color:var(--muted);font-size:10px;padding:7px 1px;border-radius:9px}.tab.active{background:#284438;color:var(--mint)}
 .hide{display:none!important}.tag{display:inline-block;padding:5px 8px;border-radius:20px;background:#263b45;color:var(--mint);font-size:10px;font-weight:800}
 .item{border-top:1px solid var(--line);padding:11px 0}.item:first-child{border-top:0}.exercise{padding:12px 0;border-top:1px solid var(--line)}.exercise:first-child{border-top:0}
 .exercise b{display:block}.exercise .meta{font-size:11px;color:var(--muted);margin:4px 0 8px}.pill{font-size:10px;color:var(--blue)}
@@ -33,19 +33,17 @@ footer{text-align:center;color:#718794;font-size:10px;padding:14px}.actions{disp
 </style>
 </head>
 <body>
-<header><div class="brand">◈ ATHLETIX <span>3.0</span></div><div class="sub">TON SUIVI SPORTIF</div></header>
+<header><div class="brand">◈ ATHLETIX <span>3.1</span></div><div class="sub">SIMPLE · RÉGULIER · ADAPTÉ</div></header>
 <main>
 <section id="home">
- <div class="eyebrow">TON ESPACE</div><h1>On avance, séance après séance.</h1>
- <div class="grid four">
-  <div class="stat"><strong id="sessionsCount">0</strong><span>Séances faites</span></div>
-  <div class="stat"><strong id="setsCount">0</strong><span>Séries notées</span></div>
-  <div class="stat"><strong id="sleepStat">—</strong><span>Dernier sommeil</span></div>
-  <div class="stat"><strong id="streakStat">0</strong><span>Jours actifs cette semaine</span></div>
+ <div class="eyebrow">ATHLETIX 3.1</div><h1>Salut. On avance à ton rythme.</h1>
+ <div class="card hero"><div class="eyebrow">TON PROCHAIN RENDEZ-VOUS</div><h2 id="homeNextTitle" style="font-size:21px;margin:9px 0 5px">Mardi · Séance A</h2><p id="homeNextText" class="muted">Une séance simple, adaptée à tes sensations et à tes derniers résultats.</p><button onclick="go('program')">Voir ma séance</button></div>
+ <div class="card"><div class="eyebrow">LE MOT DU COACH</div><h2 id="coachHeadline" style="margin-top:8px">On commence simplement.</h2><p id="coachSummary" class="muted">Enregistre tes séances et ton ressenti. Le programme s'ajustera progressivement.</p><button class="secondary" onclick="go('coach')">Mon état du jour</button></div>
+ <div class="grid">
+  <div class="stat"><strong id="sessionsCount">0</strong><span>Séances terminées</span></div>
+  <div class="stat"><strong id="setsCount">0</strong><span>Séries enregistrées</span></div>
  </div>
- <div class="card hero" style="margin-top:12px"><div class="eyebrow">LE POINT DU COACH</div><h2 id="coachHeadline" style="font-size:20px;margin-top:8px">On commence simplement.</h2><p id="coachSummary" class="muted">Enregistre tes séances et ton ressenti. Le programme s'ajustera à partir de tes données.</p><button onclick="go('coach')">Faire mon point du jour</button></div>
- <div class="card"><div class="eyebrow">CETTE SEMAINE</div><h2 style="margin-top:5px">Ton rythme</h2><div id="weekPlan"></div></div>
- <div class="card"><h2>Ton matériel</h2><p class="muted">Haltères fixes jusqu'à 5 kg chacun · banc plat · bandes de résistance · barre de traction.</p></div>
+ <div class="actions" style="margin-top:12px"><button class="ghost" onclick="go('progress')">Voir mes progrès</button><button class="ghost" onclick="go('workout')">Noter une séance</button></div>
 </section>
 <section id="program" class="hide">
  <div class="eyebrow">PROGRAMME ADAPTATIF</div><h1>Les séances prévues</h1>
@@ -74,16 +72,16 @@ footer{text-align:center;color:#718794;font-size:10px;padding:14px}.actions{disp
 </section>
 <section id="coach" class="hide">
  <div class="eyebrow">TON POINT DU JOUR</div><h1>Comment tu te sens ?</h1>
- <div class="card"><p class="muted">Tes réponses aident à choisir une séance adaptée. Sois simplement honnête, il n'y a pas de bonne ou de mauvaise réponse.</p>
+ <div class="card"><p class="muted">Quelques infos rapides pour adapter ta séance du jour.</p>
  <label>Fatigue générale</label><select id="fatigue"><option value="low">Plutôt en forme</option><option value="mid" selected>Fatigue normale</option><option value="high">Très fatigué</option></select>
  <label>Sommeil de la dernière nuit (heures)</label><input id="sleep" type="number" min="0" max="24" step=".5" placeholder="Ex. 8">
  <label>Douleur ou gêne inhabituelle ?</label><select id="pain"><option value="no">Non</option><option value="yes">Oui</option></select>
  <label>Entraînement ou match de hockey aujourd'hui ?</label><select id="hockey"><option value="no">Non</option><option value="practice">Entraînement</option><option value="match">Match</option></select>
  <button onclick="saveWellness()">Enregistrer mon état</button></div>
  <div class="card"><div class="eyebrow">RETOUR DU COACH</div><h2 id="adviceTitle">On ajuste selon tes sensations.</h2><p class="muted" id="adviceText">Enregistre ton état pour obtenir une recommandation.</p><div class="notice" id="nextStep">La régularité et la récupération passent avant la quantité.</div></div>
- <div class="card"><h2>À propos de l'adaptation</h2><p class="muted">ATHLETIX analyse les données enregistrées sur ton appareil : séances, répétitions, effort ressenti, fatigue, sommeil et hockey. Il adapte le programme avec des règles automatiques. Ce n'est pas une IA connectée à Internet et cela ne remplace pas ton entraîneur.</p></div>
+ <div class="card"><h2>Comment le coach décide</h2><p class="muted">ATHLETIX analyse les données enregistrées sur ton appareil : séances, répétitions, effort ressenti, fatigue, sommeil et hockey. Il adapte le programme avec des règles automatiques. Ce n'est pas une IA connectée à Internet et cela ne remplace pas ton entraîneur.</p></div>
 </section>
-<footer>ATHLETIX 3.0 · Tes données restent sur ton appareil</footer>
+<footer>ATHLETIX 3.1 · Tes données restent sur ton appareil</footer>
 </main>
 <nav class="tabs">
  <button class="tab active" data-page="home" onclick="go('home')">⌂<br>Accueil</button>
@@ -111,10 +109,20 @@ const plans={
  A:[['Squat au poids du corps','2 × 8–10','Jambes et contrôle'],['Pompes inclinées','2 × 6–10','Poussée, amplitude confortable'],['Rowing avec haltère','2 × 8–12 / côté','Dos et posture'],['Pont fessier','2 × 10–12','Bassin et chaîne postérieure'],['Dead bug','2 × 6–8 / côté','Gainage contrôlé']],
  B:[['Fente arrière','2 × 6–8 / jambe','Équilibre et jambes'],['Développé avec haltères légers','2 × 8–10','Poussée, mouvement maîtrisé'],['Tirage avec bande','2 × 10–12','Dos et épaules'],['Équilibre sur une jambe','2 × 20 s / côté','Stabilité'],['Gainage latéral adapté','2 × 15–20 s / côté','Tronc']]
 };
-function adaptedPlan(which){let r=readiness(),base=plans[which];if(r.level==='pain')return [['Récupération et avis adulte','Pas de renforcement','Évite tout mouvement douloureux'],['Mobilité douce sans douleur','Quelques minutes','Uniquement si confortable']];if(r.level==='easy')return base.slice(0,3).map(x=>[x[0],'1–2 séries faciles',x[2]]);let prior=data.entries.filter(e=>e.exercise&&Date.now()-new Date(e.iso).getTime()<21*86400000),hard=prior.filter(e=>e.effort==='hard').length;if(hard>=3)return base.map(x=>[x[0],x[1].replace(/^2/,'1'),x[2]]);return base}
-function renderPlan(){let r=readiness();document.getElementById('readinessTag').textContent=r.label;document.getElementById('programReason').textContent=r.reason;document.getElementById('programTitle').textContent=r.level==='pain'?'Priorité à la récupération':r.level==='easy'?'On allège un peu':'Un programme construit pour toi';['A','B'].forEach(k=>{let el=document.getElementById(k==='A'?'tuesdayPlan':'thursdayPlan');el.innerHTML=adaptedPlan(k).map(x=>`<div class="exercise"><b>${esc(x[0])}</b><div class="meta">${esc(x[1])} · ${esc(x[2])}</div></div>`).join('')})}
-function coachAdvice(){let r=readiness(),title='On garde le cap.',txt=r.reason,step='Fais les mouvements proprement, garde de la marge et arrête si quelque chose fait mal.';if(r.level==='pain'){title='On ne force pas avec une douleur.';txt='Évite les mouvements douloureux et parle-en à un parent, ton entraîneur ou un professionnel de santé. Le programme ne doit pas passer avant ta santé.';step='Pas de séance de renforcement sur la zone douloureuse.'}else if(r.level==='easy'){title='Aujourd’hui, on fait plus léger.';txt='Ta récupération mérite la priorité. La séance est raccourcie et reste facile. Tu peux aussi choisir le repos si tu en as besoin.';step='Ne cherche pas à rattraper une séance manquée.'}else if(r.level==='ready'){title='Tu sembles disponible pour ta séance.';txt='Tes derniers retours sont plutôt positifs. Garde le programme prévu, avec une technique stable et sans aller à l’échec.'}document.getElementById('adviceTitle').textContent=title;document.getElementById('adviceText').textContent=txt;document.getElementById('nextStep').textContent=step;document.getElementById('coachHeadline').textContent=title;document.getElementById('coachSummary').textContent=txt}
-function renderWeek(){let items=[['Lundi','Hockey ou repos selon ton club'],['Mardi','Renforcement · Séance A'],['Mercredi','Hockey ou récupération'],['Jeudi','Renforcement · Séance B'],['Vendredi','Repos ou activation légère avant match'],['Samedi','Match ou hockey selon calendrier'],['Dimanche','Récupération']];document.getElementById('weekPlan').innerHTML=items.map(x=>`<div class="item"><b>${x[0]}</b><span class="muted"> — ${x[1]}</span></div>`).join('')}
+function exerciseFeedback(name){
+ let recent=data.entries.filter(e=>e.exercise.toLowerCase()===name.toLowerCase()).slice(0,3);
+ if(!recent.length)return {sets:'2 séries faciles',note:'Premier repère : on commence tranquillement.'};
+ let last=recent[0];
+ if(last.effort==='hard')return {sets:'1–2 séries faciles',note:'La dernière fois, cet exercice était difficile : on garde une marge aujourd’hui.'};
+ if(recent.length>=2 && recent[0].effort==='easy' && recent[1].effort==='easy')return {sets:'2 séries, contrôle propre',note:'Tu as trouvé cet exercice facile deux fois : garde la même charge et soigne le mouvement.'};
+ if(last.effort==='easy')return {sets:'2 séries maîtrisées',note:'La dernière séance semblait confortable : consolide la technique avant de changer quoi que ce soit.'};
+ return {sets:'2 séries maîtrisées',note:'On garde le même repère et on observe tes sensations.'};
+}
+function adaptedPlan(which){let r=readiness(),base=plans[which];if(r.level==='pain')return [['Récupération et avis adulte','Pas de renforcement','Évite tout mouvement douloureux'],['Mobilité douce sans douleur','Quelques minutes','Uniquement si confortable']];if(r.level==='easy')return base.slice(0,3).map(x=>[x[0],'1–2 séries faciles',x[2]]);let prior=data.entries.filter(e=>e.exercise&&Date.now()-new Date(e.iso).getTime()<21*86400000),hard=prior.filter(e=>e.effort==='hard').length;if(hard>=3)return base.map(x=>[x[0],'1 série facile',x[2]+' · on allège après plusieurs efforts difficiles']);return base.map(x=>{let f=exerciseFeedback(x[0]);return [x[0],f.sets,x[2]+' · '+f.note]})}
+function renderPlan(){let r=readiness();document.getElementById('readinessTag').textContent=r.label;document.getElementById('programReason').textContent=r.reason;document.getElementById('programTitle').textContent=r.level==='pain'?'Priorité à la récupération':r.level==='easy'?'On allège un peu':'Un programme à ton rythme';['A','B'].forEach(k=>{let el=document.getElementById(k==='A'?'tuesdayPlan':'thursdayPlan');el.innerHTML=adaptedPlan(k).map(x=>`<div class="exercise"><b>${esc(x[0])}</b><div class="meta">${esc(x[1])} · ${esc(x[2])}</div></div>`).join('')})}
+function coachAdvice(){let r=readiness(),title='On garde le cap.',txt=r.reason,step='Fais les mouvements proprement, garde de la marge et arrête si quelque chose fait mal.';
+let latest=data.entries[0];if(latest&&r.level==='normal'){let f=exerciseFeedback(latest.exercise);txt += ' Dernier repère pour '+latest.exercise+' : '+f.note;}if(r.level==='pain'){title='On ne force pas avec une douleur.';txt='Évite les mouvements douloureux et parle-en à un parent, ton entraîneur ou un professionnel de santé. Le programme ne doit pas passer avant ta santé.';step='Pas de séance de renforcement sur la zone douloureuse.'}else if(r.level==='easy'){title='Aujourd’hui, on fait plus léger.';txt='Ta récupération mérite la priorité. La séance est raccourcie et reste facile. Tu peux aussi choisir le repos si tu en as besoin.';step='Ne cherche pas à rattraper une séance manquée.'}else if(r.level==='ready'){title='Tu sembles disponible pour ta séance.';txt='Tes derniers retours sont plutôt positifs. Garde le programme prévu, avec une technique stable et sans aller à l’échec.'}document.getElementById('adviceTitle').textContent=title;document.getElementById('adviceText').textContent=txt;document.getElementById('nextStep').textContent=step;document.getElementById('coachHeadline').textContent=title;document.getElementById('coachSummary').textContent=txt}
+function renderWeek(){let target=document.getElementById('weekPlan');if(!target)return;let items=[['Lundi','Hockey ou repos selon ton club'],['Mardi','Renforcement · Séance A'],['Mercredi','Hockey ou récupération'],['Jeudi','Renforcement · Séance B'],['Vendredi','Repos ou activation légère avant match'],['Samedi','Match ou hockey selon calendrier'],['Dimanche','Récupération']];document.getElementById('weekPlan').innerHTML=items.map(x=>`<div class="item"><b>${x[0]}</b><span class="muted"> — ${x[1]}</span></div>`).join('')}
 function render(){let w=latestWell();document.getElementById('sessionsCount').textContent=data.sessions.length;document.getElementById('setsCount').textContent=data.entries.reduce((n,e)=>n+e.sets,0);document.getElementById('sleepStat').textContent=w&&w.sleep?w.sleep+' h':'—';let weekStart=new Date();weekStart.setDate(weekStart.getDate()-6);let activeDays=new Set(data.entries.filter(e=>new Date(e.iso)>=weekStart).map(e=>e.date));data.sessions.filter(s=>new Date(s.date)>=weekStart).forEach(s=>activeDays.add(s.date));document.getElementById('streakStat').textContent=activeDays.size;document.getElementById('entriesList').innerHTML=data.entries.slice(0,12).map(e=>`<div class="item"><b>${esc(e.exercise)}</b><div class="muted">${e.sets} séries · ${e.reps} reps · ${e.load} kg · effort : ${e.effort==='easy'?'facile':e.effort==='hard'?'difficile':'maîtrisé'} · ${e.date}</div></div>`).join('')||'Rien d’enregistré pour le moment.';document.getElementById('sessionHistory').innerHTML=data.sessions.slice(0,10).map(s=>`<div class="item"><b>${esc(s.type)}</b><div class="muted">${s.date} · ${s.entries} séries enregistrées</div></div>`).join('')||'Aucune séance terminée.';let vol=data.entries.reduce((n,e)=>n+e.sets*e.reps*e.load,0);document.getElementById('totalVolume').textContent=Math.round(vol).toLocaleString('fr-BE');let groups={};data.entries.forEach(e=>{groups[e.exercise]=(groups[e.exercise]||0)+1});document.getElementById('exerciseCount').textContent=Object.keys(groups).length;document.getElementById('exerciseStats').innerHTML=Object.entries(groups).map(([k,v])=>`<div class="item"><b>${esc(k)}</b><div class="muted">${v} entrées enregistrées</div></div>`).join('')||'Enregistre quelques séries pour voir tes repères.';if(w){document.getElementById('fatigue').value=w.fatigue;document.getElementById('sleep').value=w.sleep||'';document.getElementById('pain').value=w.pain;document.getElementById('hockey').value=w.hockey}renderPlan();coachAdvice();renderWeek();drawChart()}
 function drawChart(){let c=document.getElementById('chart');if(!c)return;let ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);let days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);days.push(d)}let vals=days.map(d=>data.entries.filter(e=>new Date(e.iso).toDateString()===d.toDateString()).reduce((n,e)=>n+e.sets,0)),max=Math.max(2,...vals);ctx.font='12px system-ui';ctx.textAlign='center';days.forEach((d,i)=>{let x=45+i*82,b=vals[i]/max*115;ctx.fillStyle='#9ce7c4';ctx.fillRect(x-13,145-b,26,b);ctx.fillStyle='#9aadb8';ctx.fillText(['D','L','M','M','J','V','S'][d.getDay()],x,169);if(vals[i])ctx.fillText(String(vals[i]),x,135-b)})}
 function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='athletix-3-sauvegarde.json';a.click();URL.revokeObjectURL(u)}
