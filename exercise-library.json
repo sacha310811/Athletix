@@ -1,0 +1,5214 @@
+{
+  "version": "4.0",
+  "license": "CC0-1.0",
+  "source": "https://github.com/MarvinNazari/exercise-images",
+  "sourceNote": "Illustrations de référence. Certaines images sont générées par IA et n'ont pas été validées par un professionnel de santé ou un entraîneur.",
+  "count": 185,
+  "muscleLabels": {
+    "chest": "Pectoraux",
+    "shoulders": "Épaules",
+    "biceps": "Biceps",
+    "triceps": "Triceps",
+    "forearms": "Avant-bras",
+    "lats": "Grand dorsal",
+    "back": "Haut du dos",
+    "traps": "Trapèzes",
+    "lower_back": "Lombaires",
+    "core": "Abdominaux",
+    "obliques": "Obliques",
+    "glutes": "Fessiers",
+    "quads": "Quadriceps",
+    "hamstrings": "Ischio-jambiers",
+    "calves": "Mollets",
+    "tibialis": "Tibial antérieur",
+    "adductors": "Adducteurs",
+    "neck": "Cou"
+  },
+  "equipmentLabels": {
+    "dumbbell": "Haltères (jusqu'à 5 kg)",
+    "band": "Élastique",
+    "bench": "Banc plat",
+    "pull-up-bar": "Barre de traction",
+    "wall": "Mur",
+    "towel": "Serviette"
+  },
+  "exercises": [
+    {
+      "id": "adductor-rock-backs",
+      "name": "Bascule des hanches pour adducteurs",
+      "nameOriginal": "Adductor Rock-Backs",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings"
+      ],
+      "alsoTargets": [
+        "adductors"
+      ],
+      "level": "beginner",
+      "category": "mobility",
+      "unilateral": true,
+      "pattern": "mobility",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/adductor-rock-backs/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/adductor-rock-backs/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "alternating-dumbbell-curl",
+      "name": "Curl alterné avec haltères",
+      "nameOriginal": "Alternating Dumbbell Curl",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "biceps"
+      ],
+      "secondary": [
+        "forearms"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": true,
+      "pattern": "pull-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/alternating-dumbbell-curl/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/alternating-dumbbell-curl/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "ankle-circles",
+      "name": "Cercles de chevilles",
+      "nameOriginal": "Ankle Circles",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "calves"
+      ],
+      "secondary": [
+        "tibialis"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "mobility",
+      "unilateral": true,
+      "pattern": "mobility",
+      "frames": [
+        "start",
+        "mid",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/ankle-circles/start.webp",
+        "mid": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/ankle-circles/mid.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/ankle-circles/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "ankle-rocks",
+      "name": "Mobilité des chevilles",
+      "nameOriginal": "Ankle Rocks",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "calves"
+      ],
+      "secondary": [
+        "tibialis"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "mobility",
+      "unilateral": true,
+      "pattern": "mobility",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/ankle-rocks/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/ankle-rocks/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "arm-circles",
+      "name": "Cercles de bras",
+      "nameOriginal": "Arm Circles",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "shoulders"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "mobility",
+      "unilateral": false,
+      "pattern": "mobility",
+      "frames": [
+        "start",
+        "mid",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/arm-circles/start.webp",
+        "mid": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/arm-circles/mid.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/arm-circles/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "arm-crossovers",
+      "name": "Ouvertures de bras",
+      "nameOriginal": "Arm Crossovers",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "shoulders"
+      ],
+      "secondary": [
+        "chest"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "mobility",
+      "unilateral": false,
+      "pattern": "mobility",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/arm-crossovers/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/arm-crossovers/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "arnold-press",
+      "name": "Développé Arnold",
+      "nameOriginal": "Arnold Press",
+      "equipment": [
+        "dumbbell",
+        "bench"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg) + Banc plat",
+      "primary": [
+        "shoulders",
+        "triceps"
+      ],
+      "secondary": [
+        "core",
+        "chest"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "push-v",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/arnold-press/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/arnold-press/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "band-ankle-dorsiflexion",
+      "name": "Flexion de cheville avec élastique",
+      "nameOriginal": "Band Ankle Dorsiflexion",
+      "equipment": [
+        "band"
+      ],
+      "equipmentLabel": "Élastique",
+      "primary": [
+        "tibialis"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": true,
+      "pattern": "pull-v",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-ankle-dorsiflexion/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-ankle-dorsiflexion/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "band-bicep-curl",
+      "name": "Curl biceps avec élastique",
+      "nameOriginal": "Band Bicep Curl",
+      "equipment": [
+        "band"
+      ],
+      "equipmentLabel": "Élastique",
+      "primary": [
+        "biceps"
+      ],
+      "secondary": [
+        "forearms"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "pull-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-bicep-curl/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-bicep-curl/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "band-chest-press",
+      "name": "Développé poitrine avec élastique",
+      "nameOriginal": "Band Chest Press",
+      "equipment": [
+        "band"
+      ],
+      "equipmentLabel": "Élastique",
+      "primary": [
+        "chest",
+        "triceps"
+      ],
+      "secondary": [
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "push-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-chest-press/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-chest-press/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "band-deadlift",
+      "name": "Soulevé de terre avec élastique",
+      "nameOriginal": "Band Deadlift",
+      "equipment": [
+        "band"
+      ],
+      "equipmentLabel": "Élastique",
+      "primary": [
+        "glutes",
+        "hamstrings"
+      ],
+      "secondary": [
+        "lower_back",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "hinge",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-deadlift/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-deadlift/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "band-dislocates",
+      "name": "Passage d'élastique au-dessus de la tête",
+      "nameOriginal": "Band Dislocates",
+      "equipment": [
+        "band"
+      ],
+      "equipmentLabel": "Élastique",
+      "primary": [
+        "traps",
+        "back"
+      ],
+      "secondary": [
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "mobility",
+      "unilateral": false,
+      "pattern": "mobility",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-dislocates/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-dislocates/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "band-external-rotation",
+      "name": "Rotation externe avec élastique",
+      "nameOriginal": "Band External Rotation",
+      "equipment": [
+        "band"
+      ],
+      "equipmentLabel": "Élastique",
+      "primary": [
+        "shoulders"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": true,
+      "pattern": "rotation",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-external-rotation/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-external-rotation/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "band-glute-kickback",
+      "name": "Extension de hanche avec élastique",
+      "nameOriginal": "Band Glute Kickback",
+      "equipment": [
+        "band"
+      ],
+      "equipmentLabel": "Élastique",
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "hinge",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-glute-kickback/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-glute-kickback/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "band-internal-rotation",
+      "name": "Rotation interne avec élastique",
+      "nameOriginal": "Band Internal Rotation",
+      "equipment": [
+        "band"
+      ],
+      "equipmentLabel": "Élastique",
+      "primary": [
+        "shoulders"
+      ],
+      "secondary": [
+        "chest"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": true,
+      "pattern": "rotation",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-internal-rotation/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-internal-rotation/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "band-lat-pulldown",
+      "name": "Tirage vertical avec élastique",
+      "nameOriginal": "Band Lat Pulldown",
+      "equipment": [
+        "band"
+      ],
+      "equipmentLabel": "Élastique",
+      "primary": [
+        "lats",
+        "back"
+      ],
+      "secondary": [
+        "biceps",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "pull-v",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-lat-pulldown/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-lat-pulldown/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "band-lateral-raise",
+      "name": "Élévation latérale avec élastique",
+      "nameOriginal": "Band Lateral Raise",
+      "equipment": [
+        "band"
+      ],
+      "equipmentLabel": "Élastique",
+      "primary": [
+        "shoulders"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "push-v",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-lateral-raise/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-lateral-raise/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "band-leg-extension",
+      "name": "Extension de genou avec élastique",
+      "nameOriginal": "Band Leg Extension",
+      "equipment": [
+        "band"
+      ],
+      "equipmentLabel": "Élastique",
+      "primary": [
+        "quads"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": true,
+      "pattern": "squat",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-leg-extension/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-leg-extension/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "band-lying-leg-curl",
+      "name": "Flexion des jambes avec élastique",
+      "nameOriginal": "Band Lying Leg Curl",
+      "equipment": [
+        "band"
+      ],
+      "equipmentLabel": "Élastique",
+      "primary": [
+        "hamstrings"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "hinge",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-lying-leg-curl/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-lying-leg-curl/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "band-overhead-press",
+      "name": "Développé épaules avec élastique",
+      "nameOriginal": "Band Overhead Press",
+      "equipment": [
+        "band"
+      ],
+      "equipmentLabel": "Élastique",
+      "primary": [
+        "shoulders",
+        "triceps"
+      ],
+      "secondary": [
+        "core",
+        "chest"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "push-v",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-overhead-press/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-overhead-press/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "band-pallof-press",
+      "name": "Pallof press avec élastique",
+      "nameOriginal": "Band Pallof Press",
+      "equipment": [
+        "band"
+      ],
+      "equipmentLabel": "Élastique",
+      "primary": [
+        "obliques",
+        "core"
+      ],
+      "secondary": [
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "isometric",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-pallof-press/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-pallof-press/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "band-pull-apart",
+      "name": "Écarté d'élastique",
+      "nameOriginal": "Band Pull-Apart",
+      "equipment": [
+        "band"
+      ],
+      "equipmentLabel": "Élastique",
+      "primary": [
+        "shoulders",
+        "traps"
+      ],
+      "secondary": [
+        "back"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "pull-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-pull-apart/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-pull-apart/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "band-row",
+      "name": "Rowing avec élastique",
+      "nameOriginal": "Resistance Band Row",
+      "equipment": [
+        "band"
+      ],
+      "equipmentLabel": "Élastique",
+      "primary": [
+        "back",
+        "lats"
+      ],
+      "secondary": [
+        "biceps",
+        "traps"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "pull-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-row/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-row/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "band-squat",
+      "name": "Squat avec élastique",
+      "nameOriginal": "Band Squat",
+      "equipment": [
+        "band"
+      ],
+      "equipmentLabel": "Élastique",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "squat",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-squat/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-squat/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "band-tricep-pushdown",
+      "name": "Extension triceps avec élastique",
+      "nameOriginal": "Band Tricep Pushdown",
+      "equipment": [
+        "band"
+      ],
+      "equipmentLabel": "Élastique",
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "push-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-tricep-pushdown/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-tricep-pushdown/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "bear-plank",
+      "name": "Gainage en position ours",
+      "nameOriginal": "Bear Plank",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "shoulders",
+        "quads"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "isometric",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/bear-plank/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "bench-dip",
+      "name": "Dips sur banc",
+      "nameOriginal": "Bench Dip",
+      "equipment": [
+        "bench"
+      ],
+      "equipmentLabel": "Banc plat",
+      "primary": [
+        "chest",
+        "triceps"
+      ],
+      "secondary": [
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "push-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/bench-dip/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/bench-dip/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "biceps-curl",
+      "name": "Curl biceps",
+      "nameOriginal": "Biceps Curl",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "biceps"
+      ],
+      "secondary": [
+        "forearms"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "pull-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/biceps-curl/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/biceps-curl/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "bicycle-crunch",
+      "name": "Crunch vélo",
+      "nameOriginal": "Bicycle Crunch",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "obliques",
+        "core"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "core",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/bicycle-crunch/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/bicycle-crunch/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "bird-dog",
+      "name": "Bird dog",
+      "nameOriginal": "Bird Dog",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "core",
+        "lower_back"
+      ],
+      "secondary": [
+        "glutes",
+        "obliques"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "core",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/bird-dog/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/bird-dog/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "bodyweight-good-mornings",
+      "name": "Charnière de hanches au poids du corps",
+      "nameOriginal": "Bodyweight Good Mornings",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "hamstrings",
+        "glutes"
+      ],
+      "secondary": [
+        "lower_back"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "mobility",
+      "unilateral": false,
+      "pattern": "mobility",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/bodyweight-good-mornings/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/bodyweight-good-mornings/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "bodyweight-hip-thrust",
+      "name": "Hip thrust au poids du corps",
+      "nameOriginal": "Bodyweight Hip Thrust",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "hinge",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/bodyweight-hip-thrust/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/bodyweight-hip-thrust/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "bodyweight-squat",
+      "name": "Squat au poids du corps",
+      "nameOriginal": "Bodyweight Squat",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "squat",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/bodyweight-squat/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/bodyweight-squat/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "box-squat",
+      "name": "Squat vers le banc",
+      "nameOriginal": "Box Squat",
+      "equipment": [
+        "bench"
+      ],
+      "equipmentLabel": "Banc plat",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "squat",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/box-squat/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/box-squat/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "bulgarian-split-squat",
+      "name": "Fente bulgare",
+      "nameOriginal": "Bulgarian Split Squat",
+      "equipment": [
+        "dumbbell",
+        "bench"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg) + Banc plat",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": true,
+      "pattern": "squat",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/bulgarian-split-squat/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/bulgarian-split-squat/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "butterfly-stretch",
+      "name": "Étirement papillon",
+      "nameOriginal": "Butterfly Stretch",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [],
+      "alsoTargets": [
+        "adductors"
+      ],
+      "level": "beginner",
+      "category": "stretch",
+      "unilateral": false,
+      "pattern": "stretch",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/butterfly-stretch/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "cat-cow",
+      "name": "Dos rond / dos creux",
+      "nameOriginal": "Cat-Cow",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "back"
+      ],
+      "secondary": [
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "mobility",
+      "unilateral": false,
+      "pattern": "mobility",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/cat-cow/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/cat-cow/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "childs-pose",
+      "name": "Posture de l'enfant",
+      "nameOriginal": "Child's Pose",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "lats"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "stretch",
+      "unilateral": false,
+      "pattern": "stretch",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/childs-pose/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "chin-up",
+      "name": "Traction supination",
+      "nameOriginal": "Chin-Up",
+      "equipment": [
+        "pull-up-bar"
+      ],
+      "equipmentLabel": "Barre de traction",
+      "primary": [
+        "lats",
+        "back"
+      ],
+      "secondary": [
+        "biceps",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "pull-v",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/chin-up/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/chin-up/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "clamshells",
+      "name": "Ouverture de hanche allongé",
+      "nameOriginal": "Clamshells",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": true,
+      "pattern": "hinge",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/clamshells/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/clamshells/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "cobra-stretch",
+      "name": "Étirement du cobra",
+      "nameOriginal": "Cobra Stretch",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "core"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "stretch",
+      "unilateral": false,
+      "pattern": "stretch",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/cobra-stretch/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "concentration-curl",
+      "name": "Curl concentré",
+      "nameOriginal": "Concentration Curl",
+      "equipment": [
+        "dumbbell",
+        "bench"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg) + Banc plat",
+      "primary": [
+        "biceps"
+      ],
+      "secondary": [
+        "forearms"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": true,
+      "pattern": "pull-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/concentration-curl/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/concentration-curl/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "copenhagen-plank",
+      "name": "Gainage de Copenhague",
+      "nameOriginal": "Copenhagen Plank",
+      "equipment": [
+        "bench"
+      ],
+      "equipmentLabel": "Banc plat",
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "obliques"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": true,
+      "pattern": "isometric",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/copenhagen-plank/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "cossack-squat",
+      "name": "Squat cosaque",
+      "nameOriginal": "Cossack Squat",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "core"
+      ],
+      "alsoTargets": [
+        "adductors"
+      ],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": true,
+      "pattern": "squat",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/cossack-squat/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/cossack-squat/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "cross-body-hammer-curl",
+      "name": "Curl marteau croisé",
+      "nameOriginal": "Cross-Body Hammer Curl",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "biceps"
+      ],
+      "secondary": [
+        "forearms"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": true,
+      "pattern": "pull-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/cross-body-hammer-curl/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/cross-body-hammer-curl/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "cross-body-shoulder-stretch",
+      "name": "Étirement d'épaule croisé",
+      "nameOriginal": "Cross-Body Shoulder Stretch",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "shoulders"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "stretch",
+      "unilateral": true,
+      "pattern": "stretch",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/cross-body-shoulder-stretch/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "crunches",
+      "name": "Crunch",
+      "nameOriginal": "Crunch",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "obliques"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "core",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/crunches/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/crunches/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "curtsy-lunge",
+      "name": "Fente croisée",
+      "nameOriginal": "Curtsy Lunge",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": true,
+      "pattern": "lunge",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/curtsy-lunge/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/curtsy-lunge/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "dead-bug",
+      "name": "Dead bug",
+      "nameOriginal": "Dead Bug",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "obliques"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "core",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dead-bug/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dead-bug/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "dead-hang",
+      "name": "Suspension à la barre",
+      "nameOriginal": "Dead Hang",
+      "equipment": [
+        "pull-up-bar"
+      ],
+      "equipmentLabel": "Barre de traction",
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "shoulders",
+        "core",
+        "forearms"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "isometric",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dead-hang/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "decline-push-up",
+      "name": "Pompes pieds surélevés",
+      "nameOriginal": "Decline Push-Up",
+      "equipment": [
+        "bench"
+      ],
+      "equipmentLabel": "Banc plat",
+      "primary": [
+        "chest",
+        "triceps"
+      ],
+      "secondary": [
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "push-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/decline-push-up/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/decline-push-up/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "deficit-push-up",
+      "name": "Pompes amplitude élargie",
+      "nameOriginal": "Deficit Push Up",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "chest",
+        "triceps"
+      ],
+      "secondary": [
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "push-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/deficit-push-up/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/deficit-push-up/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "diamond-push-up",
+      "name": "Pompes serrées",
+      "nameOriginal": "Diamond Push-Up",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "chest",
+        "triceps"
+      ],
+      "secondary": [
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "push-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/diamond-push-up/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/diamond-push-up/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "donkey-kicks",
+      "name": "Extension de hanche à quatre pattes",
+      "nameOriginal": "Donkey Kicks",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": true,
+      "pattern": "hinge",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/donkey-kicks/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/donkey-kicks/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "downward-dog",
+      "name": "Chien tête en bas",
+      "nameOriginal": "Downward Dog",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "hamstrings"
+      ],
+      "secondary": [
+        "calves",
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "stretch",
+      "unilateral": false,
+      "pattern": "stretch",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/downward-dog/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "dumbbell-chest-press",
+      "name": "Développé couché avec haltères",
+      "nameOriginal": "Dumbbell Chest Press",
+      "equipment": [
+        "dumbbell",
+        "bench"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg) + Banc plat",
+      "primary": [
+        "chest",
+        "triceps"
+      ],
+      "secondary": [
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "push-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-chest-press/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-chest-press/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "dumbbell-deadlift",
+      "name": "Soulevé de terre avec haltères",
+      "nameOriginal": "Dumbbell Deadlift",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "glutes",
+        "hamstrings"
+      ],
+      "secondary": [
+        "lower_back",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "hinge",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-deadlift/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-deadlift/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "dumbbell-floor-press",
+      "name": "Développé au sol avec haltères",
+      "nameOriginal": "Dumbbell Floor Press",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "chest",
+        "triceps"
+      ],
+      "secondary": [
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "push-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-floor-press/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-floor-press/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "dumbbell-fly",
+      "name": "Écarté avec haltères",
+      "nameOriginal": "Dumbbell Fly",
+      "equipment": [
+        "dumbbell",
+        "bench"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg) + Banc plat",
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "push-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-fly/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-fly/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "dumbbell-front-rack-carry",
+      "name": "Marche avec haltères en rack",
+      "nameOriginal": "Dumbbell Front Rack Carry",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "forearms",
+        "shoulders",
+        "traps"
+      ],
+      "alsoTargets": [],
+      "level": "intermediate",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "carry",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-front-rack-carry/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-front-rack-carry/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "dumbbell-hip-thrust",
+      "name": "Hip thrust avec haltère",
+      "nameOriginal": "Dumbbell Hip Thrust",
+      "equipment": [
+        "dumbbell",
+        "bench"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg) + Banc plat",
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "hinge",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-hip-thrust/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-hip-thrust/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "dumbbell-kickback",
+      "name": "Extension triceps vers l'arrière",
+      "nameOriginal": "Triceps Kickback",
+      "equipment": [
+        "dumbbell",
+        "bench"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg) + Banc plat",
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "push-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-kickback/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-kickback/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "dumbbell-lunge",
+      "name": "Fente avec haltères",
+      "nameOriginal": "Dumbbell Lunge",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": true,
+      "pattern": "lunge",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-lunge/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-lunge/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "dumbbell-pullover",
+      "name": "Pull-over avec haltère",
+      "nameOriginal": "Dumbbell Pullover",
+      "equipment": [
+        "dumbbell",
+        "bench"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg) + Banc plat",
+      "primary": [
+        "lats",
+        "chest"
+      ],
+      "secondary": [
+        "triceps"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "push-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-pullover/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-pullover/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "dumbbell-push-press",
+      "name": "Développé dynamique avec haltères",
+      "nameOriginal": "Dumbbell Push Press",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "shoulders",
+        "triceps"
+      ],
+      "secondary": [
+        "quads",
+        "glutes",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "intermediate",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "push-v",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-push-press/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-push-press/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "dumbbell-reverse-lunge",
+      "name": "Fente arrière avec haltères",
+      "nameOriginal": "Dumbbell Reverse Lunge",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": true,
+      "pattern": "lunge",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-reverse-lunge/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-reverse-lunge/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "dumbbell-reverse-wrist-curl",
+      "name": "Extension des poignets avec haltère",
+      "nameOriginal": "Dumbbell Reverse Wrist Curl",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "forearms"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "pull-v",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-reverse-wrist-curl/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-reverse-wrist-curl/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "dumbbell-romanian-deadlift",
+      "name": "Soulevé de terre roumain avec haltères",
+      "nameOriginal": "Dumbbell Romanian Deadlift",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "glutes",
+        "hamstrings"
+      ],
+      "secondary": [
+        "lower_back",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "hinge",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-romanian-deadlift/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-romanian-deadlift/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "dumbbell-row",
+      "name": "Rowing avec haltère",
+      "nameOriginal": "Dumbbell Row",
+      "equipment": [
+        "dumbbell",
+        "bench"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg) + Banc plat",
+      "primary": [
+        "back",
+        "lats"
+      ],
+      "secondary": [
+        "biceps",
+        "traps"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": true,
+      "pattern": "pull-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-row/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-row/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "dumbbell-scaption",
+      "name": "Élévation en Y avec haltères",
+      "nameOriginal": "Dumbbell Scaption",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "shoulders"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "push-v",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-scaption/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-scaption/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "dumbbell-shoulder-press",
+      "name": "Développé épaules avec haltères",
+      "nameOriginal": "Dumbbell Shoulder Press",
+      "equipment": [
+        "dumbbell",
+        "bench"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg) + Banc plat",
+      "primary": [
+        "shoulders",
+        "triceps"
+      ],
+      "secondary": [
+        "core",
+        "chest"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "push-v",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-shoulder-press/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-shoulder-press/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "dumbbell-shrug",
+      "name": "Haussement d'épaules avec haltères",
+      "nameOriginal": "Dumbbell Shrug",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "traps"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "pull-v",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-shrug/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-shrug/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "dumbbell-side-bend",
+      "name": "Inclinaison latérale avec haltère",
+      "nameOriginal": "Dumbbell Side Bend",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "obliques",
+        "core"
+      ],
+      "secondary": [
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "rotation",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-side-bend/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "dumbbell-skull-crusher",
+      "name": "Extension triceps allongé",
+      "nameOriginal": "Dumbbell Skull Crusher",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "push-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-skull-crusher/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-skull-crusher/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "dumbbell-squat",
+      "name": "Squat avec haltères",
+      "nameOriginal": "Dumbbell Squat",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "squat",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-squat/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-squat/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "dumbbell-squeeze-press",
+      "name": "Développé serré avec haltères",
+      "nameOriginal": "Dumbbell Squeeze Press",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "triceps",
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "intermediate",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "push-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-squeeze-press/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-squeeze-press/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "dumbbell-thruster",
+      "name": "Squat et développé avec haltères",
+      "nameOriginal": "Dumbbell Thruster",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "quads",
+        "glutes",
+        "shoulders"
+      ],
+      "secondary": [
+        "triceps",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "intermediate",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "squat",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-thruster/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-thruster/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "dumbbell-upright-row",
+      "name": "Tirage vertical avec haltères",
+      "nameOriginal": "Dumbbell Upright Row",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "shoulders",
+        "traps"
+      ],
+      "secondary": [
+        "biceps"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "pull-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-upright-row/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-upright-row/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "dumbbell-wrist-curl",
+      "name": "Flexion des poignets avec haltère",
+      "nameOriginal": "Dumbbell Wrist Curl",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "forearms"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "pull-v",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-wrist-curl/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-wrist-curl/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "farmers-walk",
+      "name": "Marche du fermier",
+      "nameOriginal": "Farmer's Walk",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "traps",
+        "core"
+      ],
+      "secondary": [
+        "forearms",
+        "glutes"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "carry",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/farmers-walk/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/farmers-walk/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "figure-four-stretch",
+      "name": "Étirement en figure quatre",
+      "nameOriginal": "Figure-Four Stretch",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "stretch",
+      "unilateral": true,
+      "pattern": "stretch",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/figure-four-stretch/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "fire-hydrants",
+      "name": "Ouverture de hanche à quatre pattes",
+      "nameOriginal": "Fire Hydrants",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": true,
+      "pattern": "hinge",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/fire-hydrants/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/fire-hydrants/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "flutter-kicks",
+      "name": "Battements de jambes",
+      "nameOriginal": "Flutter Kick",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "obliques"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "core",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/flutter-kicks/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/flutter-kicks/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "frog-pumps",
+      "name": "Pont fessier grenouille",
+      "nameOriginal": "Frog Pumps",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "hinge",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/frog-pumps/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/frog-pumps/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "front-raises",
+      "name": "Élévation frontale",
+      "nameOriginal": "Front Raise",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "shoulders"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "push-v",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/front-raises/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/front-raises/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "glute-bridge",
+      "name": "Pont fessier",
+      "nameOriginal": "Glute Bridge",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "hinge",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/glute-bridge/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/glute-bridge/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "glute-bridge-march",
+      "name": "Pont fessier alterné",
+      "nameOriginal": "Glute Bridge March",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": true,
+      "pattern": "hinge",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/glute-bridge-march/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/glute-bridge-march/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "glute-squeeze",
+      "name": "Contraction des fessiers debout",
+      "nameOriginal": "Standing Glute Squeezes",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "isometric",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/glute-squeeze/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "goblet-squat",
+      "name": "Squat goblet",
+      "nameOriginal": "Goblet Squat",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "squat",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/goblet-squat/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/goblet-squat/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "hammer-curls",
+      "name": "Curl marteau",
+      "nameOriginal": "Hammer Curl",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "biceps"
+      ],
+      "secondary": [
+        "forearms"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "pull-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hammer-curls/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hammer-curls/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "hamstring-walkout",
+      "name": "Marche des ischio-jambiers",
+      "nameOriginal": "Hamstring Walkout",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "hamstrings"
+      ],
+      "secondary": [
+        "glutes",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "intermediate",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "hinge",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hamstring-walkout/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hamstring-walkout/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "hanging-knee-raise",
+      "name": "Relevé de genoux suspendu",
+      "nameOriginal": "Hanging Knee Raise",
+      "equipment": [
+        "pull-up-bar"
+      ],
+      "equipmentLabel": "Barre de traction",
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "obliques"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "core",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hanging-knee-raise/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hanging-knee-raise/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "hanging-leg-raise",
+      "name": "Relevé de jambes suspendu",
+      "nameOriginal": "Hanging Leg Raise",
+      "equipment": [
+        "pull-up-bar"
+      ],
+      "equipmentLabel": "Barre de traction",
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "obliques"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "core",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hanging-leg-raise/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hanging-leg-raise/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "heel-taps",
+      "name": "Toucher des talons",
+      "nameOriginal": "Heel Taps",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "obliques",
+        "core"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "core",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/heel-taps/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/heel-taps/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "hindu-push-up",
+      "name": "Pompes hindoues",
+      "nameOriginal": "Hindu Push-Up",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "chest",
+        "triceps"
+      ],
+      "secondary": [
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "intermediate",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "push-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hindu-push-up/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hindu-push-up/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "hindu-squat",
+      "name": "Squat hindou",
+      "nameOriginal": "Hindu Squat",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes",
+        "calves",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "squat",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hindu-squat/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hindu-squat/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "hollow-body-hold",
+      "name": "Gainage hollow body",
+      "nameOriginal": "Hollow Body Hold",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "obliques"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "isometric",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hollow-body-hold/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "inchworm",
+      "name": "Marche des mains",
+      "nameOriginal": "Inchworm",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "obliques"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "core",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/inchworm/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/inchworm/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "incline-push-up",
+      "name": "Pompes inclinées",
+      "nameOriginal": "Incline Push-Up",
+      "equipment": [
+        "bench"
+      ],
+      "equipmentLabel": "Banc plat",
+      "primary": [
+        "chest",
+        "triceps"
+      ],
+      "secondary": [
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "push-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/incline-push-up/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/incline-push-up/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "knee-plank",
+      "name": "Gainage sur les genoux",
+      "nameOriginal": "Knee Plank",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "isometric",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/knee-plank/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "knee-push-up",
+      "name": "Pompes sur les genoux",
+      "nameOriginal": "Knee Push-Up",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "chest",
+        "triceps"
+      ],
+      "secondary": [
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "push-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/knee-push-up/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/knee-push-up/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "knee-side-plank",
+      "name": "Gainage latéral sur les genoux",
+      "nameOriginal": "Knee Side Plank",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "obliques",
+        "core"
+      ],
+      "secondary": [
+        "shoulders",
+        "glutes"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": true,
+      "pattern": "isometric",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/knee-side-plank/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "kneeling-hip-flexor-stretch",
+      "name": "Étirement des fléchisseurs de hanche",
+      "nameOriginal": "Kneeling Hip Flexor Stretch",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "quads"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "stretch",
+      "unilateral": true,
+      "pattern": "stretch",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/kneeling-hip-flexor-stretch/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "knees-to-chest",
+      "name": "Genoux vers la poitrine",
+      "nameOriginal": "Knees-to-Chest Stretch",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "chest"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "stretch",
+      "unilateral": false,
+      "pattern": "stretch",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/knees-to-chest/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "lateral-lunge",
+      "name": "Fente latérale",
+      "nameOriginal": "Lateral Lunge",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": true,
+      "pattern": "lunge",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/lateral-lunge/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/lateral-lunge/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "lateral-neck-raise",
+      "name": "Inclinaison latérale du cou",
+      "nameOriginal": "Lateral Neck Raise",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "neck"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "mobility",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/lateral-neck-raise/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/lateral-neck-raise/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "lateral-raises",
+      "name": "Élévation latérale",
+      "nameOriginal": "Lateral Raise",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "shoulders"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "push-v",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/lateral-raises/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/lateral-raises/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "leg-raises",
+      "name": "Relevé de jambes",
+      "nameOriginal": "Leg Raise",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "obliques"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "core",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/leg-raises/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/leg-raises/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "leg-swings",
+      "name": "Balancement de jambe",
+      "nameOriginal": "Leg Swings",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "mobility",
+      "unilateral": true,
+      "pattern": "mobility",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/leg-swings/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/leg-swings/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "lying-spinal-twist",
+      "name": "Rotation du dos allongé",
+      "nameOriginal": "Lying Spinal Twist",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "obliques"
+      ],
+      "secondary": [
+        "lower_back"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "stretch",
+      "unilateral": false,
+      "pattern": "stretch",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/lying-spinal-twist/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "neck-extension",
+      "name": "Extension du cou",
+      "nameOriginal": "Neck Extension",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "neck"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "mobility",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/neck-extension/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/neck-extension/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "neck-flexion",
+      "name": "Flexion du cou",
+      "nameOriginal": "Neck Flexion",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "neck"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "mobility",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/neck-flexion/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/neck-flexion/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "neck-side-stretch",
+      "name": "Étirement latéral du cou",
+      "nameOriginal": "Neck Side Stretch",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "neck"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "stretch",
+      "unilateral": false,
+      "pattern": "stretch",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/neck-side-stretch/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "negative-pull-up",
+      "name": "Traction négative",
+      "nameOriginal": "Negative Pull-Up",
+      "equipment": [
+        "pull-up-bar"
+      ],
+      "equipmentLabel": "Barre de traction",
+      "primary": [
+        "lats",
+        "back"
+      ],
+      "secondary": [
+        "biceps",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "pull-v",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/negative-pull-up/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/negative-pull-up/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "neutral-grip-pull-up",
+      "name": "Traction prise neutre",
+      "nameOriginal": "Neutral Grip Pull Up",
+      "equipment": [
+        "pull-up-bar"
+      ],
+      "equipmentLabel": "Barre de traction",
+      "primary": [
+        "lats",
+        "back"
+      ],
+      "secondary": [
+        "biceps",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "pull-v",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/neutral-grip-pull-up/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/neutral-grip-pull-up/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "ninety-ninety-hip-stretch",
+      "name": "Mobilité de hanche 90/90",
+      "nameOriginal": "90/90 Hip Stretch",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "stretch",
+      "unilateral": false,
+      "pattern": "stretch",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/ninety-ninety-hip-stretch/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "oblique-crunch",
+      "name": "Crunch oblique",
+      "nameOriginal": "Oblique Crunch",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "obliques"
+      ],
+      "secondary": [
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": true,
+      "pattern": "core",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/oblique-crunch/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/oblique-crunch/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "overhead-carry",
+      "name": "Marche bras au-dessus de la tête",
+      "nameOriginal": "Overhead Carry",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "shoulders",
+        "core"
+      ],
+      "secondary": [
+        "traps",
+        "obliques",
+        "triceps"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": true,
+      "pattern": "carry",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/overhead-carry/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/overhead-carry/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "overhead-lat-side-bend",
+      "name": "Étirement latéral du grand dorsal",
+      "nameOriginal": "Overhead Lat Stretch",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "lats"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "stretch",
+      "unilateral": false,
+      "pattern": "stretch",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/overhead-lat-side-bend/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "overhead-triceps-extension",
+      "name": "Extension triceps au-dessus de la tête",
+      "nameOriginal": "Overhead Triceps Extension",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "push-v",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/overhead-triceps-extension/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/overhead-triceps-extension/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "overhead-triceps-stretch",
+      "name": "Étirement des triceps",
+      "nameOriginal": "Overhead Triceps Stretch",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "stretch",
+      "unilateral": true,
+      "pattern": "stretch",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/overhead-triceps-stretch/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "pigeon-stretch",
+      "name": "Étirement du pigeon",
+      "nameOriginal": "Pigeon Stretch",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "stretch",
+      "unilateral": true,
+      "pattern": "stretch",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/pigeon-stretch/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "pike-push-up",
+      "name": "Pompes en V",
+      "nameOriginal": "Pike Push-Up",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "shoulders",
+        "triceps"
+      ],
+      "secondary": [
+        "core",
+        "chest"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "push-v",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/pike-push-up/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/pike-push-up/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "plank",
+      "name": "Gainage",
+      "nameOriginal": "Plank",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "obliques"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "isometric",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/plank/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "plank-shoulder-tap",
+      "name": "Gainage avec toucher d'épaule",
+      "nameOriginal": "Plank Shoulder Tap",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "obliques",
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "core",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/plank-shoulder-tap/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/plank-shoulder-tap/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "plank-up-down",
+      "name": "Gainage dynamique",
+      "nameOriginal": "Plank Up-Down",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "obliques"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "core",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/plank-up-down/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/plank-up-down/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "prone-t-raise",
+      "name": "Élévation en T allongé",
+      "nameOriginal": "Prone T-Raise",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "shoulders",
+        "traps"
+      ],
+      "secondary": [
+        "back"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "pull-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/prone-t-raise/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/prone-t-raise/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "prone-w-raise",
+      "name": "Élévation en W allongé",
+      "nameOriginal": "Prone W-Raise",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "shoulders",
+        "traps"
+      ],
+      "secondary": [
+        "back"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "pull-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/prone-w-raise/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/prone-w-raise/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "prone-y-raise",
+      "name": "Élévation en Y allongé",
+      "nameOriginal": "Prone Y-Raise",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "shoulders",
+        "traps"
+      ],
+      "secondary": [
+        "back"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "pull-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/prone-y-raise/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/prone-y-raise/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "pull-up",
+      "name": "Traction pronation",
+      "nameOriginal": "Pull-Up",
+      "equipment": [
+        "pull-up-bar"
+      ],
+      "equipmentLabel": "Barre de traction",
+      "primary": [
+        "lats",
+        "back"
+      ],
+      "secondary": [
+        "biceps",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "pull-v",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/pull-up/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/pull-up/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "push-up",
+      "name": "Pompe",
+      "nameOriginal": "Push-Up",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "chest",
+        "triceps"
+      ],
+      "secondary": [
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "push-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/push-up/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/push-up/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "rear-delt-fly",
+      "name": "Oiseau pour épaules arrière",
+      "nameOriginal": "Rear Delt Fly",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "shoulders",
+        "traps"
+      ],
+      "secondary": [
+        "back"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "pull-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/rear-delt-fly/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/rear-delt-fly/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "renegade-row",
+      "name": "Rowing en planche",
+      "nameOriginal": "Renegade Row",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "back",
+        "lats"
+      ],
+      "secondary": [
+        "biceps",
+        "traps"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "pull-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/renegade-row/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/renegade-row/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "reverse-crunch",
+      "name": "Crunch inversé",
+      "nameOriginal": "Reverse Crunch",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "obliques"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "core",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/reverse-crunch/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/reverse-crunch/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "reverse-hyperextension",
+      "name": "Extension du dos sur banc",
+      "nameOriginal": "Reverse Hyperextension (Bench)",
+      "equipment": [
+        "bench"
+      ],
+      "equipmentLabel": "Banc plat",
+      "primary": [
+        "glutes",
+        "lower_back"
+      ],
+      "secondary": [
+        "hamstrings"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "hinge",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/reverse-hyperextension/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/reverse-hyperextension/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "reverse-lunge",
+      "name": "Fente arrière",
+      "nameOriginal": "Reverse Lunge",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": true,
+      "pattern": "lunge",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/reverse-lunge/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/reverse-lunge/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "reverse-nordic",
+      "name": "Nordic inversé",
+      "nameOriginal": "Reverse Nordic",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "intermediate",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "isometric",
+      "frames": [
+        "start",
+        "mid",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/reverse-nordic/start.webp",
+        "mid": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/reverse-nordic/mid.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/reverse-nordic/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "reverse-plank",
+      "name": "Gainage inversé",
+      "nameOriginal": "Reverse Plank",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "glutes",
+        "core"
+      ],
+      "secondary": [
+        "hamstrings"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "isometric",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/reverse-plank/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "reverse-snow-angels",
+      "name": "Anges inversés",
+      "nameOriginal": "Reverse Snow Angels",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "shoulders",
+        "traps"
+      ],
+      "secondary": [
+        "back"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "pull-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/reverse-snow-angels/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/reverse-snow-angels/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "russian-twists",
+      "name": "Rotations russes",
+      "nameOriginal": "Russian Twist",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "obliques",
+        "core"
+      ],
+      "secondary": [
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "rotation",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/russian-twists/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/russian-twists/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "scap-pulls",
+      "name": "Tractions scapulaires",
+      "nameOriginal": "Scap Pulls",
+      "equipment": [
+        "pull-up-bar"
+      ],
+      "equipmentLabel": "Barre de traction",
+      "primary": [
+        "traps",
+        "back"
+      ],
+      "secondary": [
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "mobility",
+      "unilateral": false,
+      "pattern": "mobility",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/scap-pulls/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/scap-pulls/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "scap-push-ups",
+      "name": "Pompes scapulaires",
+      "nameOriginal": "Scap Push-Ups",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "shoulders"
+      ],
+      "secondary": [
+        "chest"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "mobility",
+      "unilateral": false,
+      "pattern": "mobility",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/scap-push-ups/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/scap-push-ups/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "seal-row",
+      "name": "Rowing allongé sur banc",
+      "nameOriginal": "Seal Row",
+      "equipment": [
+        "dumbbell",
+        "bench"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg) + Banc plat",
+      "primary": [
+        "back",
+        "lats"
+      ],
+      "secondary": [
+        "biceps",
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "intermediate",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "pull-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/seal-row/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/seal-row/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "seated-dumbbell-curl",
+      "name": "Curl assis avec haltères",
+      "nameOriginal": "Seated Dumbbell Curl",
+      "equipment": [
+        "dumbbell",
+        "bench"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg) + Banc plat",
+      "primary": [
+        "biceps"
+      ],
+      "secondary": [
+        "forearms"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "pull-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/seated-dumbbell-curl/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/seated-dumbbell-curl/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "seated-hamstring-stretch",
+      "name": "Étirement des ischio-jambiers assis",
+      "nameOriginal": "Seated Hamstring Stretch",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "hamstrings"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "stretch",
+      "unilateral": false,
+      "pattern": "stretch",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/seated-hamstring-stretch/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "seated-knee-extension",
+      "name": "Extension de genou assise",
+      "nameOriginal": "Seated Knee Extension",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "quads"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": true,
+      "pattern": "squat",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/seated-knee-extension/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/seated-knee-extension/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "seated-knee-tuck",
+      "name": "Relevé de genoux assis",
+      "nameOriginal": "Seated Knee Tuck",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "quads"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "core",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/seated-knee-tuck/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/seated-knee-tuck/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "seated-spinal-twist",
+      "name": "Rotation du dos assis",
+      "nameOriginal": "Seated Spinal Twist",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "obliques"
+      ],
+      "secondary": [
+        "lower_back"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "stretch",
+      "unilateral": false,
+      "pattern": "stretch",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/seated-spinal-twist/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "shoulder-blade-squeezes",
+      "name": "Rapprochement des omoplates",
+      "nameOriginal": "Shoulder Blade Squeezes",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "traps",
+        "back"
+      ],
+      "secondary": [
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "mobility",
+      "unilateral": false,
+      "pattern": "mobility",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/shoulder-blade-squeezes/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/shoulder-blade-squeezes/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "side-lunge-adductor-stretch",
+      "name": "Étirement des adducteurs en fente",
+      "nameOriginal": "Side Lunge Adductor Stretch",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [],
+      "alsoTargets": [
+        "adductors"
+      ],
+      "level": "beginner",
+      "category": "stretch",
+      "unilateral": true,
+      "pattern": "stretch",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/side-lunge-adductor-stretch/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "side-lying-leg-raise",
+      "name": "Élévation de jambe sur le côté",
+      "nameOriginal": "Side-Lying Leg Raise",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": true,
+      "pattern": "hinge",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/side-lying-leg-raise/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/side-lying-leg-raise/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "side-plank",
+      "name": "Gainage latéral",
+      "nameOriginal": "Side Plank",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "obliques",
+        "core"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": true,
+      "pattern": "isometric",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/side-plank/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "side-plank-hip-dip",
+      "name": "Gainage latéral avec descente de hanche",
+      "nameOriginal": "Side Plank Hip Dip",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "obliques",
+        "core"
+      ],
+      "secondary": [
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": true,
+      "pattern": "core",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/side-plank-hip-dip/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/side-plank-hip-dip/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "side-plank-leg-raise",
+      "name": "Gainage latéral avec élévation de jambe",
+      "nameOriginal": "Side Plank Leg Raise",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "obliques",
+        "glutes"
+      ],
+      "secondary": [
+        "core",
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "intermediate",
+      "category": "compound",
+      "unilateral": true,
+      "pattern": "core",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/side-plank-leg-raise/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/side-plank-leg-raise/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "single-arm-overhead-press",
+      "name": "Développé épaules à un bras",
+      "nameOriginal": "Single Arm Overhead Press",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "shoulders",
+        "triceps"
+      ],
+      "secondary": [
+        "core",
+        "chest"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": true,
+      "pattern": "push-v",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/single-arm-overhead-press/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/single-arm-overhead-press/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "single-leg-glute-bridge",
+      "name": "Pont fessier sur une jambe",
+      "nameOriginal": "Single-Leg Glute Bridge",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": true,
+      "pattern": "hinge",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/single-leg-glute-bridge/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/single-leg-glute-bridge/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "single-leg-romanian-deadlift",
+      "name": "Soulevé de terre roumain sur une jambe",
+      "nameOriginal": "Single-Leg Romanian Deadlift",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "glutes",
+        "hamstrings"
+      ],
+      "secondary": [
+        "lower_back",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "intermediate",
+      "category": "compound",
+      "unilateral": true,
+      "pattern": "hinge",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/single-leg-romanian-deadlift/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/single-leg-romanian-deadlift/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "sissy-squat",
+      "name": "Sissy squat",
+      "nameOriginal": "Sissy Squat",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "intermediate",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "squat",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/sissy-squat/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/sissy-squat/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "sit-up",
+      "name": "Redressement assis",
+      "nameOriginal": "Sit-Up",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "obliques"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "core",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/sit-up/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/sit-up/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "sliding-hamstring-curl",
+      "name": "Flexion des ischio-jambiers glissée",
+      "nameOriginal": "Sliding Hamstring Curl",
+      "equipment": [
+        "towel"
+      ],
+      "equipmentLabel": "Serviette",
+      "primary": [
+        "hamstrings"
+      ],
+      "secondary": [
+        "glutes",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "intermediate",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "hinge",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/sliding-hamstring-curl/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/sliding-hamstring-curl/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "sphinx-push-up",
+      "name": "Pompes sphinx",
+      "nameOriginal": "Sphinx Push-Up",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [
+        "core",
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "intermediate",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "push-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/sphinx-push-up/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/sphinx-push-up/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "squat-to-stand",
+      "name": "Squat avec extension debout",
+      "nameOriginal": "Squat to Stand",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "mobility",
+      "unilateral": false,
+      "pattern": "mobility",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/squat-to-stand/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/squat-to-stand/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "standing-hamstring-curl",
+      "name": "Flexion de jambe debout",
+      "nameOriginal": "Standing Hamstring Curl",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "hamstrings"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": true,
+      "pattern": "hinge",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/standing-hamstring-curl/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/standing-hamstring-curl/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "standing-hamstring-stretch",
+      "name": "Étirement des ischio-jambiers debout",
+      "nameOriginal": "Standing Hamstring Stretch",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "hamstrings"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "stretch",
+      "unilateral": true,
+      "pattern": "stretch",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/standing-hamstring-stretch/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "standing-hip-abduction",
+      "name": "Abduction de hanche debout",
+      "nameOriginal": "Standing Hip Abduction",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": true,
+      "pattern": "mobility",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/standing-hip-abduction/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/standing-hip-abduction/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "standing-quad-stretch",
+      "name": "Étirement des quadriceps debout",
+      "nameOriginal": "Standing Quad Stretch",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "quads"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "stretch",
+      "unilateral": true,
+      "pattern": "stretch",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/standing-quad-stretch/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "suitcase-carry",
+      "name": "Marche avec charge d'un côté",
+      "nameOriginal": "Suitcase Carry",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "obliques",
+        "core"
+      ],
+      "secondary": [
+        "forearms",
+        "traps",
+        "glutes"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": true,
+      "pattern": "carry",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/suitcase-carry/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/suitcase-carry/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "sumo-squat",
+      "name": "Squat sumo",
+      "nameOriginal": "Sumo Squat",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "core"
+      ],
+      "alsoTargets": [
+        "adductors"
+      ],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "squat",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/sumo-squat/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/sumo-squat/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "superman",
+      "name": "Superman",
+      "nameOriginal": "Superman",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "lower_back",
+        "glutes"
+      ],
+      "secondary": [
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "core",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/superman/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/superman/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "superman-pulldown",
+      "name": "Tirage superman",
+      "nameOriginal": "Superman Pulldown",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "lats",
+        "back"
+      ],
+      "secondary": [
+        "core",
+        "traps"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "pull-v",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/superman-pulldown/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/superman-pulldown/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "thoracic-rotations",
+      "name": "Rotations thoraciques",
+      "nameOriginal": "Thoracic Rotations",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "back"
+      ],
+      "secondary": [
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "mobility",
+      "unilateral": true,
+      "pattern": "mobility",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/thoracic-rotations/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/thoracic-rotations/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "toe-touches",
+      "name": "Toucher des orteils",
+      "nameOriginal": "Toe Touches",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "obliques"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "core",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/toe-touches/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/toe-touches/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "toes-to-bar",
+      "name": "Pieds vers la barre",
+      "nameOriginal": "Toes-to-Bar",
+      "equipment": [
+        "pull-up-bar"
+      ],
+      "equipmentLabel": "Barre de traction",
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "lats"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "core",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/toes-to-bar/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/toes-to-bar/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "towel-wring",
+      "name": "Essorage de serviette",
+      "nameOriginal": "Towel Wring",
+      "equipment": [
+        "towel"
+      ],
+      "equipmentLabel": "Serviette",
+      "primary": [
+        "forearms"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "isometric",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/towel-wring/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/towel-wring/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "v-up",
+      "name": "V-up",
+      "nameOriginal": "V-Up",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "obliques"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "core",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/v-up/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/v-up/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "wall-calf-stretch",
+      "name": "Étirement du mollet au mur",
+      "nameOriginal": "Wall Calf Stretch",
+      "equipment": [
+        "wall"
+      ],
+      "equipmentLabel": "Mur",
+      "primary": [
+        "calves"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "stretch",
+      "unilateral": true,
+      "pattern": "stretch",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/wall-calf-stretch/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "wall-push-up",
+      "name": "Pompes au mur",
+      "nameOriginal": "Wall Push-Up",
+      "equipment": [
+        "wall"
+      ],
+      "equipmentLabel": "Mur",
+      "primary": [
+        "chest",
+        "triceps"
+      ],
+      "secondary": [
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "push-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/wall-push-up/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/wall-push-up/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "wall-slides",
+      "name": "Glissés au mur",
+      "nameOriginal": "Wall Slides",
+      "equipment": [
+        "wall"
+      ],
+      "equipmentLabel": "Mur",
+      "primary": [
+        "shoulders"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "mobility",
+      "unilateral": false,
+      "pattern": "mobility",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/wall-slides/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/wall-slides/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "wall-tibialis-raise",
+      "name": "Relevé des pointes de pieds au mur",
+      "nameOriginal": "Wall Tibialis Raise",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "tibialis"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "pull-v",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/wall-tibialis-raise/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/wall-tibialis-raise/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "wide-grip-pull-up",
+      "name": "Traction prise large",
+      "nameOriginal": "Wide Grip Pull Up",
+      "equipment": [
+        "pull-up-bar"
+      ],
+      "equipmentLabel": "Barre de traction",
+      "primary": [
+        "lats",
+        "back"
+      ],
+      "secondary": [
+        "biceps",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "pull-v",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/wide-grip-pull-up/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/wide-grip-pull-up/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "wide-push-up",
+      "name": "Pompes larges",
+      "nameOriginal": "Wide Push-Up",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "chest",
+        "triceps"
+      ],
+      "secondary": [
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "push-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/wide-push-up/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/wide-push-up/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "windshield-wipers",
+      "name": "Essuie-glaces",
+      "nameOriginal": "Windshield Wipers",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "obliques",
+        "core"
+      ],
+      "secondary": [
+        "glutes"
+      ],
+      "alsoTargets": [],
+      "level": "intermediate",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "rotation",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/windshield-wipers/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/windshield-wipers/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "wrist-extensor-stretch",
+      "name": "Étirement des extenseurs du poignet",
+      "nameOriginal": "Wrist Extensor Stretch",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "forearms"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "stretch",
+      "unilateral": true,
+      "pattern": "stretch",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/wrist-extensor-stretch/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "wrist-flexor-stretch",
+      "name": "Étirement des fléchisseurs du poignet",
+      "nameOriginal": "Wrist Flexor Stretch",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "forearms"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "stretch",
+      "unilateral": true,
+      "pattern": "stretch",
+      "frames": [
+        "hold"
+      ],
+      "images": {
+        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/wrist-flexor-stretch/hold.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "zottman-curl",
+      "name": "Curl Zottman",
+      "nameOriginal": "Zottman Curl",
+      "equipment": [
+        "dumbbell"
+      ],
+      "equipmentLabel": "Haltères (jusqu'à 5 kg)",
+      "primary": [
+        "biceps"
+      ],
+      "secondary": [
+        "forearms"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "pull-h",
+      "frames": [
+        "start",
+        "end"
+      ],
+      "images": {
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/zottman-curl/start.webp",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/zottman-curl/end.webp"
+      },
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    }
+  ]
+}
