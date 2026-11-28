@@ -1,15 +1,15 @@
 {
-  "name": "ATHLETIX 3.7",
+  "name": "ATHLETIX 3.8",
   "short_name": "ATHLETIX",
   "id": "./",
-  "start_url": "./?v=37",
+  "start_url": "./?v=38",
   "scope": "./",
   "display": "standalone",
   "background_color": "#080809",
   "theme_color": "#080809",
   "icons": [
     {
-      "src": "athletix-37.svg?v=37",
+      "src": "athletix-37.svg?v=38",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
