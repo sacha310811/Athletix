@@ -339,8 +339,8 @@ function selectMuscle(id){selectedMuscle=id;const muscle=MUSCLES.find(m=>m.id===
 
 let libraryData=null,exerciseLibrary=[],libraryReady=false,libraryMode='exercises',selectedLibraryMuscle='chest',selectedExerciseId=null,libraryLimit=18;
 const LIB_MUSCLE_TO_APP={chest:'chest',shoulders:'shoulders',biceps:'biceps',triceps:'triceps',forearms:'forearms',lats:'lats',back:'trapezius',traps:'trapezius',lower_back:'lowerback',core:'abs',obliques:'obliques',glutes:'glutes',quads:'quads',hamstrings:'hamstrings',calves:'calves',tibialis:'tibialis',adductors:'adductors'};
-const LIBRARY_MUSCLES=[...MUSCLES,{id:'neck',name:'Cou',view:'both'}];
-const APP_TO_LIBRARY_MUSCLE={chest:'chest',shoulders:'shoulders',biceps:'biceps',triceps:'triceps',forearms:'forearms',lats:'lats',trapezius:'traps',lowerback:'lower_back',abs:'core',obliques:'obliques',glutes:'glutes',quads:'quads',hamstrings:'hamstrings',calves:'calves',tibialis:'tibialis',adductors:'adductors',neck:'neck'};
+const LIBRARY_MUSCLES=MUSCLES;
+const APP_TO_LIBRARY_MUSCLE={chest:'chest',shoulders:'shoulders',biceps:'biceps',triceps:'triceps',forearms:'forearms',lats:'lats',trapezius:'traps',lowerback:'lower_back',abs:'core',obliques:'obliques',glutes:'glutes',quads:'quads',hamstrings:'hamstrings',calves:'calves',tibialis:'tibialis',adductors:'adductors'};
 function loadExerciseLibrary(){
  fetch('./exercise-library.json').then(r=>{if(!r.ok)throw new Error('Bibliothèque indisponible');return r.json()}).then(json=>{
   libraryData=json;exerciseLibrary=Array.isArray(json.exercises)?json.exercises:[];libraryReady=true;
