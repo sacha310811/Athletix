@@ -3,7 +3,7 @@
   "license": "CC0-1.0",
   "source": "https://github.com/MarvinNazari/exercise-images",
   "sourceNote": "Illustrations de référence. Certaines images sont générées par IA et n'ont pas été validées par un professionnel de santé ou un entraîneur.",
-  "count": 185,
+  "count": 181,
   "muscleLabels": {
     "chest": "Pectoraux",
     "shoulders": "Épaules",
@@ -3021,31 +3021,6 @@
       "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
     },
     {
-      "id": "lateral-neck-raise",
-      "name": "Inclinaison latérale du cou",
-      "nameOriginal": "Lateral Neck Raise",
-      "equipment": [],
-      "equipmentLabel": "Poids du corps",
-      "primary": [
-        "neck"
-      ],
-      "secondary": [],
-      "alsoTargets": [],
-      "level": "beginner",
-      "category": "isolation",
-      "unilateral": false,
-      "pattern": "mobility",
-      "frames": [
-        "start",
-        "end"
-      ],
-      "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/lateral-neck-raise/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/lateral-neck-raise/end.webp"
-      },
-      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
-    },
-    {
       "id": "lateral-raises",
       "name": "Élévation latérale",
       "nameOriginal": "Lateral Raise",
@@ -3148,79 +3123,6 @@
       ],
       "images": {
         "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/lying-spinal-twist/hold.webp"
-      },
-      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
-    },
-    {
-      "id": "neck-extension",
-      "name": "Extension du cou",
-      "nameOriginal": "Neck Extension",
-      "equipment": [],
-      "equipmentLabel": "Poids du corps",
-      "primary": [
-        "neck"
-      ],
-      "secondary": [],
-      "alsoTargets": [],
-      "level": "beginner",
-      "category": "isolation",
-      "unilateral": false,
-      "pattern": "mobility",
-      "frames": [
-        "start",
-        "end"
-      ],
-      "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/neck-extension/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/neck-extension/end.webp"
-      },
-      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
-    },
-    {
-      "id": "neck-flexion",
-      "name": "Flexion du cou",
-      "nameOriginal": "Neck Flexion",
-      "equipment": [],
-      "equipmentLabel": "Poids du corps",
-      "primary": [
-        "neck"
-      ],
-      "secondary": [],
-      "alsoTargets": [],
-      "level": "beginner",
-      "category": "isolation",
-      "unilateral": false,
-      "pattern": "mobility",
-      "frames": [
-        "start",
-        "end"
-      ],
-      "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/neck-flexion/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/neck-flexion/end.webp"
-      },
-      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
-    },
-    {
-      "id": "neck-side-stretch",
-      "name": "Étirement latéral du cou",
-      "nameOriginal": "Neck Side Stretch",
-      "equipment": [],
-      "equipmentLabel": "Poids du corps",
-      "primary": [
-        "neck"
-      ],
-      "secondary": [],
-      "alsoTargets": [],
-      "level": "beginner",
-      "category": "stretch",
-      "unilateral": false,
-      "pattern": "stretch",
-      "frames": [
-        "hold"
-      ],
-      "images": {
-        "hold": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/neck-side-stretch/hold.webp"
       },
       "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
     },
