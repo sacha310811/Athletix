@@ -336,7 +336,88 @@ function scoreMax(value,scores){const max=Math.max(1,...Object.values(scores));r
 
 function selectMuscle(id){selectedMuscle=id;const muscle=MUSCLES.find(m=>m.id===id);if(muscle&&muscle.view!=='both'&&muscle.view!==muscleView){muscleView=muscle.view;document.getElementById('frontBtn').classList.toggle('active',muscleView==='front');document.getElementById('backBtn').classList.toggle('active',muscleView==='back')}renderMuscles()}
 
-function render(){let w=latestWell();document.getElementById('sessionsCount').textContent=data.sessions.length;document.getElementById('setsCount').textContent=data.entries.reduce((n,e)=>n+e.sets,0);document.getElementById('sleepStat').textContent=w&&w.sleep?w.sleep+' h':'—';let weekStart=new Date();weekStart.setDate(weekStart.getDate()-6);let activeDays=new Set(data.entries.filter(e=>new Date(e.iso)>=weekStart).map(e=>e.date));data.sessions.filter(s=>new Date(s.date)>=weekStart).forEach(s=>activeDays.add(s.date));document.getElementById('streakStat').textContent=activeDays.size;document.getElementById('entriesList').innerHTML=data.entries.slice(0,12).map(e=>`<div class="item"><b>${esc(e.exercise)}</b><div class="muted">${e.sets} séries · ${e.reps} reps · ${e.load} kg · effort : ${e.effort==='easy'?'facile':e.effort==='hard'?'difficile':'maîtrisé'} · ${e.date}</div></div>`).join('')||'Rien d’enregistré pour le moment.';document.getElementById('sessionHistory').innerHTML=data.sessions.slice(0,10).map(s=>`<div class="item"><b>${esc(s.type)}</b><div class="muted">${s.date} · ${s.entries} séries enregistrées</div></div>`).join('')||'Aucune séance terminée.';let vol=data.entries.reduce((n,e)=>n+e.sets*e.reps*e.load,0);document.getElementById('totalVolume').textContent=Math.round(vol).toLocaleString('fr-BE');let groups={};data.entries.forEach(e=>{groups[e.exercise]=(groups[e.exercise]||0)+1});document.getElementById('exerciseCount').textContent=Object.keys(groups).length;document.getElementById('exerciseStats').innerHTML=Object.entries(groups).map(([k,v])=>{let history=data.entries.filter(e=>e.exercise===k).slice(0,2),latest=history[0],previous=history[1],status=latest?(latest.effort==='hard'?'À alléger':latest.effort==='easy'?'Confortable':'Maîtrisé'):'—';return `<div class="item"><b>${esc(k)}</b><div class="muted">${v} entrées · dernier effort : ${status}${previous&&latest?' · précédent : '+previous.reps+' reps':''}</div></div>`}).join('')||'Enregistre quelques séries pour voir tes repères.';let loadEl=document.getElementById('loadSummary');if(loadEl){let re=recentEntries(7),rs=recentSessions(7),hd=recentHockeyDays(7),sets=re.reduce((n,e)=>n+e.sets,0);loadEl.textContent=rs.length+' séance(s) terminée(s), '+hd+' jour(s) de hockey renseigné(s) et '+sets+' séries notées sur les 7 derniers jours. '+(readiness().level==='easy'?'Le coach recommande de garder une semaine légère.':'Le coach surveille cette charge avec tes sensations.')}if(w){document.getElementById('fatigue').value=w.fatigue;document.getElementById('sleep').value=w.sleep||'';document.getElementById('pain').value=w.pain;document.getElementById('hockey').value=w.hockey}renderPlan();coachAdvice();renderWeek();drawChart();renderMuscles()}
+
+let libraryData=null,exerciseLibrary=[],libraryReady=false,libraryMode='exercises',selectedLibraryMuscle='chest',selectedExerciseId=null,libraryLimit=18;
+const LIB_MUSCLE_TO_APP={chest:'chest',shoulders:'shoulders',biceps:'biceps',triceps:'triceps',forearms:'forearms',lats:'lats',back:'trapezius',traps:'trapezius',lower_back:'lowerback',core:'abs',obliques:'obliques',glutes:'glutes',quads:'quads',hamstrings:'hamstrings',calves:'calves',tibialis:'tibialis',adductors:'adductors'};
+const APP_TO_LIBRARY_MUSCLE={chest:'chest',shoulders:'shoulders',biceps:'biceps',triceps:'triceps',forearms:'forearms',lats:'lats',trapezius:'traps',lowerback:'lower_back',abs:'core',obliques:'obliques',glutes:'glutes',quads:'quads',hamstrings:'hamstrings',calves:'calves',tibialis:'tibialis',adductors:'adductors'};
+function loadExerciseLibrary(){
+ fetch('./exercise-library.json').then(r=>{if(!r.ok)throw new Error('Bibliothèque indisponible');return r.json()}).then(json=>{
+  libraryData=json;exerciseLibrary=Array.isArray(json.exercises)?json.exercises:[];libraryReady=true;
+  const filter=document.getElementById('libMuscleFilter');
+  if(filter&&filter.options.length===1)MUSCLES.forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=m.name;filter.appendChild(o)});
+  renderLibrary();
+ }).catch(()=>{const count=document.getElementById('libCount');if(count)count.textContent='Impossible de charger la bibliothèque. Vérifie ta connexion puis rouvre cette page.'});
+}
+function setLibraryMode(mode){libraryMode=mode;renderLibrary()}
+function filterLibrary(){libraryLimit=18;renderLibrary()}
+function showMoreLibrary(){libraryLimit+=18;renderLibrary()}
+function appMusclesForExercise(ex){
+ const slugs=[...(ex.primary||[]),...(ex.secondary||[]),...(ex.alsoTargets||[])];
+ return [...new Set(slugs.map(x=>LIB_MUSCLE_TO_APP[x]).filter(Boolean))];
+}
+function muscleName(id){const m=MUSCLES.find(x=>x.id===id);return m?m.name:id}
+function exerciseImagesHTML(ex){
+ const imgs=ex.images||{},first=imgs.start||imgs.hold||imgs.mid||imgs.end,second=imgs.end||imgs.mid||first;
+ if(!first)return '<div class="lib-empty">Illustration indisponible</div>';
+ const urls=first===second?[first]:[first,second];
+ return '<div class="lib-images '+(urls.length===1?'single':'')+'">'+urls.map((url,i)=>'<div class="lib-image"><img src="'+esc(url)+'" alt="'+esc(ex.name)+' — '+(i===0?'position de départ':'position finale')+'" loading="lazy" decoding="async" onerror="this.style.display=\'none\'"><small>'+(urls.length===1?'Illustration':i===0?'Départ':'Arrivée')+'</small></div>').join('')+'</div>';
+}
+function selectLibraryExercise(id){selectedExerciseId=id;libraryMode='exercises';renderLibrary()}
+function useLibraryExercise(id){
+ const ex=exerciseLibrary.find(x=>x.id===id);if(!ex)return;
+ const field=document.getElementById('exercise');if(field)field.value=ex.name;
+ go('workout');
+}
+function selectLibraryMuscle(id){selectedLibraryMuscle=id;libraryMode='muscles';renderLibrary()}
+function renderLibrary(){
+ const exPane=document.getElementById('libExercises'),musclePane=document.getElementById('libMuscles');
+ if(!exPane||!musclePane)return;
+ exPane.classList.toggle('hide',libraryMode!=='exercises');musclePane.classList.toggle('hide',libraryMode!=='muscles');
+ const exTab=document.getElementById('libExercisesTab'),muscleTab=document.getElementById('libMusclesTab');
+ if(exTab)exTab.classList.toggle('active',libraryMode==='exercises');
+ if(muscleTab){muscleTab.classList.toggle('active',libraryMode==='muscles');muscleTab.classList.toggle('secondary',libraryMode!=='muscles')}
+ if(!libraryReady){const c=document.getElementById('libCount');if(c)c.textContent='Chargement de la bibliothèque…';return}
+ if(libraryMode==='muscles'){renderLibraryMuscles();return}
+ const q=(document.getElementById('libSearch')?.value||'').trim().toLocaleLowerCase('fr');
+ const mf=document.getElementById('libMuscleFilter')?.value||'',eq=document.getElementById('libEquipmentFilter')?.value||'';
+ const filtered=exerciseLibrary.filter(ex=>{
+  const all=appMusclesForExercise(ex);
+  const text=[ex.name,ex.nameOriginal,ex.equipmentLabel,...all.map(muscleName)].join(' ').toLocaleLowerCase('fr');
+  if(q&&!text.includes(q))return false;
+  if(mf&&!all.includes(mf))return false;
+  if(eq==='bodyweight'&&(ex.equipment||[]).length)return false;
+  if(eq&&eq!=='bodyweight'&&!(ex.equipment||[]).includes(eq))return false;
+  return true;
+ });
+ const count=document.getElementById('libCount');if(count)count.textContent=filtered.length+' exercice(s) trouvé(s) · '+Math.min(filtered.length,libraryLimit)+' affiché(s)';
+ const selected=exerciseLibrary.find(x=>x.id===selectedExerciseId);
+ const detail=document.getElementById('libSelectedExercise');
+ if(detail){
+  if(selected){
+   const tags=appMusclesForExercise(selected).map(id=>'<button class="lib-muscle-tag" onclick="selectLibraryMuscle(\''+id+'\')">'+esc(muscleName(id))+'</button>').join('');
+   detail.innerHTML='<div class="lib-detail"><div class="lib-card-head"><h3>'+esc(selected.name)+'</h3><span class="lib-level">'+(selected.level==='beginner'?'DÉBUTANT':'INTERMÉDIAIRE')+'</span></div>'+exerciseImagesHTML(selected)+'<p class="muted">'+esc(selected.equipmentLabel)+' · '+(selected.unilateral?'Un côté à la fois':'Mouvement bilatéral')+'</p><p class="small">Muscles sollicités</p><div class="lib-meta">'+tags+'</div><button style="width:100%;margin-top:7px" onclick="useLibraryExercise(\''+selected.id+'\')">Ajouter à ma séance</button></div>';
+  }else detail.innerHTML='';
+ }
+ const grid=document.getElementById('libGrid');
+ if(!filtered.length){grid.innerHTML='<div class="lib-empty">Aucun exercice ne correspond à ces filtres. Essaie une autre recherche.</div>'}
+ else{
+  grid.innerHTML=filtered.slice(0,libraryLimit).map(ex=>{
+   const muscles=appMusclesForExercise(ex).slice(0,5).map(id=>'<button class="lib-muscle-tag" onclick="event.stopPropagation();selectLibraryMuscle(\''+id+'\')">'+esc(muscleName(id))+'</button>').join('');
+   return '<div class="lib-card"><div class="lib-card-head"><button onclick="selectLibraryExercise(\''+ex.id+'\')">'+esc(ex.name)+'</button><span class="lib-level">'+(ex.level==='beginner'?'DÉBUTANT':'INTERMÉDIAIRE')+'</span></div>'+exerciseImagesHTML(ex)+'<div class="lib-meta"><span class="lib-tag">'+esc(ex.equipmentLabel)+'</span><span class="lib-tag">'+(ex.category==='mobility'||ex.category==='stretch'?'Mobilité':ex.category==='isolation'?'Isolation':'Polyarticulaire')+'</span></div><div class="lib-meta">'+muscles+'</div><div class="lib-actions"><button class="secondary" onclick="selectLibraryExercise(\''+ex.id+'\')">Voir la fiche</button></div></div>';
+  }).join('');
+ }
+ const more=document.getElementById('libMore');if(more)more.classList.toggle('hide',filtered.length<=libraryLimit);
+}
+function renderLibraryMuscles(){
+ const chooser=document.getElementById('libMuscleChooser'),detail=document.getElementById('libMuscleDetail');if(!chooser||!detail)return;
+ chooser.innerHTML=MUSCLES.map(m=>'<button class="'+(m.id===selectedLibraryMuscle?'active':'')+'" onclick="selectLibraryMuscle(\''+m.id+'\')">'+esc(m.name)+'</button>').join('');
+ const muscle=MUSCLES.find(m=>m.id===selectedLibraryMuscle)||MUSCLES[0],slug=APP_TO_LIBRARY_MUSCLE[muscle.id]||muscle.id;
+ const view='dual',diagram='https://api.anatome.dev/generateImage?view='+view+'&layers=DC2626%3A'+encodeURIComponent(slug)+'&output=raw';
+ const matching=exerciseLibrary.filter(ex=>appMusclesForExercise(ex).includes(muscle.id));
+ detail.innerHTML='<div class="lib-detail"><h3>'+esc(muscle.name)+'</h3><p class="muted">Schéma anatomique · vue avant et arrière</p><img class="lib-anatomy" src="'+diagram+'" alt="Schéma anatomique du muscle '+esc(muscle.name)+'" loading="lazy" onerror="this.style.display=\'none\'"><p class="muted">'+matching.length+' exercice(s) associé(s) dans la bibliothèque. Les muscles secondaires peuvent aussi intervenir selon la technique.</p><div class="small">Principaux exercices</div>'+matching.slice(0,24).map(ex=>'<div class="lib-exercise-link"><span>'+esc(ex.name)+'</span><button class="secondary" onclick="selectLibraryExercise(\''+ex.id+'\');setLibraryMode(\'exercises\')">Voir</button></div>').join('')+(matching.length>24?'<p class="small">La bibliothèque contient '+matching.length+' exercices pour ce muscle.</p>':'')+'</div>';
+}
+
+function render(){let w=latestWell();document.getElementById('sessionsCount').textContent=data.sessions.length;document.getElementById('setsCount').textContent=data.entries.reduce((n,e)=>n+e.sets,0);document.getElementById('sleepStat').textContent=w&&w.sleep?w.sleep+' h':'—';let weekStart=new Date();weekStart.setDate(weekStart.getDate()-6);let activeDays=new Set(data.entries.filter(e=>new Date(e.iso)>=weekStart).map(e=>e.date));data.sessions.filter(s=>new Date(s.date)>=weekStart).forEach(s=>activeDays.add(s.date));document.getElementById('streakStat').textContent=activeDays.size;document.getElementById('entriesList').innerHTML=data.entries.slice(0,12).map(e=>`<div class="item"><b>${esc(e.exercise)}</b><div class="muted">${e.sets} séries · ${e.reps} reps · ${e.load} kg · effort : ${e.effort==='easy'?'facile':e.effort==='hard'?'difficile':'maîtrisé'} · ${e.date}</div></div>`).join('')||'Rien d’enregistré pour le moment.';document.getElementById('sessionHistory').innerHTML=data.sessions.slice(0,10).map(s=>`<div class="item"><b>${esc(s.type)}</b><div class="muted">${s.date} · ${s.entries} séries enregistrées</div></div>`).join('')||'Aucune séance terminée.';let vol=data.entries.reduce((n,e)=>n+e.sets*e.reps*e.load,0);document.getElementById('totalVolume').textContent=Math.round(vol).toLocaleString('fr-BE');let groups={};data.entries.forEach(e=>{groups[e.exercise]=(groups[e.exercise]||0)+1});document.getElementById('exerciseCount').textContent=Object.keys(groups).length;document.getElementById('exerciseStats').innerHTML=Object.entries(groups).map(([k,v])=>{let history=data.entries.filter(e=>e.exercise===k).slice(0,2),latest=history[0],previous=history[1],status=latest?(latest.effort==='hard'?'À alléger':latest.effort==='easy'?'Confortable':'Maîtrisé'):'—';return `<div class="item"><b>${esc(k)}</b><div class="muted">${v} entrées · dernier effort : ${status}${previous&&latest?' · précédent : '+previous.reps+' reps':''}</div></div>`}).join('')||'Enregistre quelques séries pour voir tes repères.';let loadEl=document.getElementById('loadSummary');if(loadEl){let re=recentEntries(7),rs=recentSessions(7),hd=recentHockeyDays(7),sets=re.reduce((n,e)=>n+e.sets,0);loadEl.textContent=rs.length+' séance(s) terminée(s), '+hd+' jour(s) de hockey renseigné(s) et '+sets+' séries notées sur les 7 derniers jours. '+(readiness().level==='easy'?'Le coach recommande de garder une semaine légère.':'Le coach surveille cette charge avec tes sensations.')}if(w){document.getElementById('fatigue').value=w.fatigue;document.getElementById('sleep').value=w.sleep||'';document.getElementById('pain').value=w.pain;document.getElementById('hockey').value=w.hockey}renderPlan();coachAdvice();renderWeek();drawChart();renderMuscles();renderLibrary()}
 function drawChart(){let c=document.getElementById('chart');if(!c)return;let ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);let days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);days.push(d)}let vals=days.map(d=>data.entries.filter(e=>new Date(e.iso).toDateString()===d.toDateString()).reduce((n,e)=>n+e.sets,0)),max=Math.max(2,...vals);ctx.font='12px system-ui';ctx.textAlign='center';days.forEach((d,i)=>{let x=45+i*82,b=vals[i]/max*115;ctx.fillStyle='#ff3038';ctx.fillRect(x-13,145-b,26,b);ctx.fillStyle='#9aadb8';ctx.fillText(['D','L','M','M','J','V','S'][d.getDay()],x,169);if(vals[i])ctx.fillText(String(vals[i]),x,135-b)})}
 function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='athletix-3-sauvegarde.json';a.click();URL.revokeObjectURL(u)}
 function importData(ev){let f=ev.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{try{let d=JSON.parse(reader.result);if(!Array.isArray(d.entries)||!Array.isArray(d.sessions)||!Array.isArray(d.wellness))throw 0;data=d;save();render();alert('Sauvegarde importée.')}catch(e){alert('Ce fichier ne semble pas être une sauvegarde ATHLETIX valide.')}};reader.readAsText(f)}
@@ -345,6 +426,7 @@ if('serviceWorker'in navigator){
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(athletixRefreshing)return;athletixRefreshing=true;window.location.reload()});
  window.addEventListener('load',async()=>{try{const registration=await navigator.serviceWorker.register('./sw.js?v=4.0',{updateViaCache:'none'});await registration.update()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
 }
+loadExerciseLibrary();
 render();
 </script>
 </body></html>
