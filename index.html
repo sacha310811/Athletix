@@ -362,6 +362,7 @@ function exerciseImagesHTML(ex){
  const urls=first===second?[first]:[first,second];
  return '<div class="lib-images '+(urls.length===1?'single':'')+'">'+urls.map((url,i)=>'<div class="lib-image"><img src="'+esc(url)+'" alt="'+esc(ex.name)+' — '+(i===0?'position de départ':'position finale')+'" loading="lazy" decoding="async" onerror="this.style.display=\'none\'"><small>'+(urls.length===1?'Illustration':i===0?'Départ':'Arrivée')+'</small></div>').join('')+'</div>';
 }
+function exerciseMuscleDiagramURL(ex){const p=(ex.primary||[]).map(x=>'DC2626:'+x),q=(ex.secondary||[]).map(x=>'F59E0B:'+x),layers=[...p,...q].join('|');return 'https://api.anatome.dev/generateImage?view=dual&layers='+encodeURIComponent(layers||'DC2626:core')+'&output=raw'}
 function selectLibraryExercise(id){selectedExerciseId=id;libraryMode='exercises';renderLibrary()}
 function useLibraryExercise(id){
  const ex=exerciseLibrary.find(x=>x.id===id);if(!ex)return;
@@ -395,7 +396,7 @@ function renderLibrary(){
  if(detail){
   if(selected){
    const tags=appMusclesForExercise(selected).map(id=>'<button class="lib-muscle-tag" onclick="selectLibraryMuscle(\''+id+'\')">'+esc(muscleName(id))+'</button>').join('');
-   detail.innerHTML='<div class="lib-detail"><div class="lib-card-head"><h3>'+esc(selected.name)+'</h3><span class="lib-level">'+(selected.level==='beginner'?'DÉBUTANT':'INTERMÉDIAIRE')+'</span></div>'+exerciseImagesHTML(selected)+'<p class="muted">'+esc(selected.equipmentLabel)+' · '+(selected.unilateral?'Un côté à la fois':'Mouvement bilatéral')+'</p><p class="small">Muscles sollicités</p><div class="lib-meta">'+tags+'</div><button style="width:100%;margin-top:7px" onclick="useLibraryExercise(\''+selected.id+'\')">Ajouter à ma séance</button></div>';
+   detail.innerHTML='<div class="lib-detail"><div class="lib-card-head"><h3>'+esc(selected.name)+'</h3><span class="lib-level">'+(selected.level==='beginner'?'DÉBUTANT':'INTERMÉDIAIRE')+'</span></div>'+exerciseImagesHTML(selected)+'<p class="muted">'+esc(selected.equipmentLabel)+' · '+(selected.unilateral?'Un côté à la fois':'Mouvement bilatéral')+'</p><p class="small">Schéma des muscles sollicités</p><img class="lib-anatomy" src="'+exerciseMuscleDiagramURL(selected)+'" alt="Schéma anatomique des muscles sollicités" loading="lazy" onerror="this.style.display='none'"><p class="small">Muscles sollicités</p><div class="lib-meta">'+tags+'</div><button style="width:100%;margin-top:7px" onclick="useLibraryExercise(\''+selected.id+'\')">Ajouter à ma séance</button></div>';
   }else detail.innerHTML='';
  }
  const grid=document.getElementById('libGrid');
