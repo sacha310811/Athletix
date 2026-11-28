@@ -1344,7 +1344,7 @@
     },
     {
       "id": "crunches",
-      "name": "Crunch",
+      "name": "Crunch abdominal",
       "nameOriginal": "Crunch",
       "equipment": [],
       "equipmentLabel": "Poids du corps",
@@ -4749,7 +4749,7 @@
     },
     {
       "id": "superman",
-      "name": "Superman",
+      "name": "Extension du dos au sol",
       "nameOriginal": "Superman",
       "equipment": [],
       "equipmentLabel": "Poids du corps",
