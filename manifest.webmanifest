@@ -1,8 +1,8 @@
 {
-  "name": "ATHLETIX 3.8",
+  "name": "ATHLETIX 3.10",
   "short_name": "ATHLETIX",
   "id": "./",
-  "start_url": "./?v=38",
+  "start_url": "./?v=310",
   "scope": "./",
   "display": "standalone",
   "background_color": "#080809",
