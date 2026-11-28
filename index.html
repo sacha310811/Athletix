@@ -242,7 +242,7 @@ function muscleScores(){
 }
 function muscleLevel(score){return score<=0?0:score<4?1:score<9?2:3}
 function muscleColor(level){return ['#393940','#71353a','#d47748','#ff3942'][level]}
-function setMuscleView(view){muscleView=view;document.getElementById('frontBtn').classList.toggle('active',view==='front');document.getElementById('backBtn').classList.toggle('active',view==='back');renderMuscles()}
+function setMuscleView(view){muscleView=view;const first=MUSCLES.find(m=>m.view===view);if(!MUSCLES.some(m=>m.id===selectedMuscle&&m.view===view))selectedMuscle=first.id;document.getElementById('frontBtn').classList.toggle('active',view==='front');document.getElementById('backBtn').classList.toggle('active',view==='back');renderMuscles()}
 function bodySvg(view,scores){
  const shapes=view==='front'?[
  ['shoulders','<path d="M75 66 Q88 52 103 66 L98 88 Q84 83 75 91Z"/><path d="M117 66 Q132 52 145 66 L145 91 Q132 83 122 88Z"/>'],
@@ -280,7 +280,7 @@ function importData(ev){let f=ev.target.files[0];if(!f)return;let reader=new Fil
 if('serviceWorker'in navigator){
  let athletixRefreshing=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(athletixRefreshing)return;athletixRefreshing=true;window.location.reload()});
- window.addEventListener('load',async()=>{try{const registration=await navigator.serviceWorker.register('./sw.js?v=3.4',{updateViaCache:'none'});await registration.update()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
+ window.addEventListener('load',async()=>{try{const registration=await navigator.serviceWorker.register('./sw.js?v=3.5',{updateViaCache:'none'});await registration.update()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
 }
 render();
 </script>
