@@ -246,39 +246,47 @@ function muscleLevel(score){return score<=0?0:score<4?1:score<9?2:3}
 function muscleColor(level){return ['#393940','#71353a','#d47748','#ff3942'][level]}
 function setMuscleView(view){muscleView=view;const first=MUSCLES.find(m=>m.view===view||m.view==='both');if(!MUSCLES.some(m=>m.id===selectedMuscle&&(m.view===view||m.view==='both')))selectedMuscle=first.id;document.getElementById('frontBtn').classList.toggle('active',view==='front');document.getElementById('backBtn').classList.toggle('active',view==='back');renderMuscles()}
 function bodySvg(view,scores){
- const front=view==='front';
- const anatomy=front?[
- ['shoulders','<path d="M91 91 Q101 76 119 83 L127 105 Q119 119 101 119 Q88 111 91 91Z"/><path d="M141 83 Q159 76 169 91 Q172 111 159 119 Q141 119 133 105Z"/>'],
- ['chest','<path d="M99 116 Q112 106 129 116 L128 151 Q113 160 99 146 Q94 132 99 116Z"/><path d="M131 116 Q148 106 161 116 Q166 132 161 146 Q147 160 132 151Z"/>'],
- ['biceps','<path d="M78 127 Q87 116 96 124 L91 165 Q84 176 77 163Z"/><path d="M164 124 Q173 116 182 127 L183 163 Q176 176 169 165Z"/>'],
- ['forearms','<path d="M74 177 Q83 171 91 178 L86 229 Q81 239 73 230 L68 195Z"/><path d="M169 178 Q177 171 186 177 L192 195 L187 230 Q179 239 174 229Z"/>'],
- ['abs','<path d="M116 157 Q130 153 144 157 L143 216 Q130 224 117 216Z"/>'],
- ['obliques','<path d="M99 153 Q108 157 115 164 L114 210 Q104 207 98 192Z"/><path d="M161 153 Q152 157 145 164 L146 210 Q156 207 162 192Z"/>'],
- ['quads','<path d="M103 232 Q116 225 128 233 L125 305 Q116 317 103 306 Q98 273 103 232Z"/><path d="M132 233 Q144 225 157 232 Q162 273 157 306 Q144 317 135 305Z"/>'],
- ['adductors','<path d="M126 238 L130 239 L129 300 Q123 287 120 265Z"/><path d="M134 239 L138 238 L144 265 Q141 287 135 300Z"/>'],
- ['tibialis','<path d="M104 318 Q114 313 122 319 L117 385 Q111 393 103 386Z"/><path d="M138 319 Q146 313 156 318 L157 386 Q149 393 143 385Z"/>']
- ]:[
- ['trapezius','<path d="M111 83 Q130 96 149 83 L160 119 L145 145 L130 155 L115 145 L100 119Z"/>'],
- ['shoulders','<path d="M91 91 Q101 77 117 84 L113 116 Q99 122 89 109Z"/><path d="M143 84 Q159 77 169 91 L171 109 Q161 122 147 116Z"/>'],
- ['triceps','<path d="M78 127 Q87 116 96 124 L91 165 Q84 176 77 163Z"/><path d="M164 124 Q173 116 182 127 L183 163 Q176 176 169 165Z"/>'],
- ['forearms','<path d="M74 177 Q83 171 91 178 L86 229 Q81 239 73 230 L68 195Z"/><path d="M169 178 Q177 171 186 177 L192 195 L187 230 Q179 239 174 229Z"/>'],
- ['lats','<path d="M103 132 Q115 139 126 151 L124 209 Q112 219 101 196 L94 155Z"/><path d="M157 132 Q145 139 134 151 L136 209 Q148 219 159 196 L166 155Z"/>'],
- ['lowerback','<path d="M125 157 L135 157 L141 215 L130 227 L119 215Z"/>'],
- ['glutes','<path d="M101 224 Q115 215 128 226 L127 258 Q115 270 101 257Z"/><path d="M132 226 Q145 215 159 224 L159 257 Q145 270 133 258Z"/>'],
- ['hamstrings','<path d="M102 267 Q115 261 127 268 L124 309 Q116 321 103 311Z"/><path d="M133 268 Q145 261 158 267 L157 311 Q144 321 136 309Z"/>'],
- ['calves','<path d="M103 320 Q113 314 122 321 L119 374 Q113 385 104 376Z"/><path d="M138 321 Q147 314 157 320 L156 376 Q147 385 141 374Z"/>']
- ];
- const silhouette='<defs><linearGradient id="skinBase" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#34343b"/><stop offset="1" stop-color="#202025"/></linearGradient><linearGradient id="muscleShade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ffffff" stop-opacity=".12"/><stop offset="1" stop-color="#000000" stop-opacity=".14"/></linearGradient></defs>'+
- '<g fill="url(#skinBase)" stroke="#686870" stroke-width="1.7" stroke-linejoin="round">'+
- '<circle cx="130" cy="38" r="22"/><path d="M119 60 L119 76 Q104 78 91 86 Q80 91 74 107 L62 165 Q59 177 68 181 L77 184 L86 143 L91 177 L91 220 Q89 229 94 236 L96 307 Q95 320 105 323 L105 386 Q105 397 115 398 Q124 398 125 387 L130 326 L135 387 Q136 398 145 398 Q155 397 155 386 L155 323 Q165 320 164 307 L166 236 Q171 229 169 220 L169 177 L174 143 L183 184 L192 181 Q201 177 198 165 L186 107 Q180 91 169 86 Q156 78 141 76 L141 60Z"/>'+
- '<path d="M91 86 Q108 78 130 82 Q152 78 169 86 L160 153 Q145 163 130 161 Q115 163 100 153Z"/>'+
- '<path d="M96 307 Q111 314 130 312 Q149 314 164 307 L155 323 Q130 331 105 323Z"/>'+
- '</g>';
- const overlays=anatomy.map(([id,paths])=>{const level=muscleLevel(scores[id]||0),name=MUSCLES.find(m=>m.id===id).name;return paths.replace(/<path /g,'<path tabindex="0" role="button" aria-label="'+name+'" data-muscle="'+id+'" class="muscle-zone '+(selectedMuscle===id?'selected':'')+'" fill="'+muscleColor(level)+'" ')}).join('');
- const contour='<g fill="none" stroke="#f4f4f5" stroke-opacity=".16" stroke-width="1.1" stroke-linecap="round"><path d="M130 84 L130 154 M130 162 L130 220 M130 232 L130 305 M130 319 L130 385"/><path d="M99 117 Q113 124 128 119 M132 119 Q147 124 161 117"/><path d="M101 232 Q114 240 127 234 M133 234 Q146 240 159 232"/></g>';
- return '<svg class="body-svg" viewBox="0 0 260 420" role="img" aria-label="Carte musculaire anatomique '+(front?'vue avant':'vue arrière')+'">'+silhouette+'<g>'+overlays+'</g>'+contour+'</svg>';
-}
-
+  const front=view==='front';
+  const anatomy=front?[
+   ['shoulders','<path d="M91 91 C96 79 108 77 119 83 C126 88 128 99 125 111 C119 121 105 124 95 116 C88 109 87 99 91 91Z"/><path d="M169 91 C164 79 152 77 141 83 C134 88 132 99 135 111 C141 121 155 124 165 116 C172 109 173 99 169 91Z"/>'],
+   ['chest','<path d="M99 115 C108 106 120 107 129 115 L128 146 C119 153 107 151 99 143 C94 135 94 123 99 115Z"/><path d="M161 115 C152 106 140 107 131 115 L132 146 C141 153 153 151 161 143 C166 135 166 123 161 115Z"/>'],
+   ['biceps','<path d="M83 125 C88 117 96 118 99 127 C99 140 94 157 89 169 C84 174 78 168 78 159 L79 139Z"/><path d="M177 125 C172 117 164 118 161 127 C161 140 166 157 171 169 C176 174 182 168 182 159 L181 139Z"/>'],
+   ['forearms','<path d="M72 178 C77 171 85 171 91 178 L86 224 C83 234 78 241 72 234 C67 222 66 198 72 178Z"/><path d="M188 178 C183 171 175 171 169 178 L174 224 C177 234 182 241 188 234 C193 222 194 198 188 178Z"/>'],
+   ['abs','<path d="M116 153 C121 156 126 155 130 154 C134 155 139 156 144 153 L143 215 C139 222 135 225 130 225 C125 225 121 222 117 215Z"/>'],
+   ['obliques','<path d="M99 151 C105 153 112 158 117 166 L114 207 C108 205 101 199 98 188 L95 166Z"/><path d="M161 151 C155 153 148 158 143 166 L146 207 C152 205 159 199 162 188 L165 166Z"/>'],
+   ['quads','<path d="M101 231 C108 225 118 225 127 231 C130 249 127 278 124 302 C120 315 111 319 103 309 C98 290 97 253 101 231Z"/><path d="M159 231 C152 225 142 225 133 231 C130 249 133 278 136 302 C140 315 149 319 157 309 C162 290 163 253 159 231Z"/>'],
+   ['adductors','<path d="M126 238 C130 246 129 273 126 297 C121 288 116 270 116 252 C118 245 121 240 126 238Z"/><path d="M134 238 C130 246 131 273 134 297 C139 288 144 270 144 252 C142 245 139 240 134 238Z"/>'],
+   ['tibialis','<path d="M103 318 C109 313 116 314 122 319 L118 380 C115 390 108 394 103 386 C100 367 100 338 103 318Z"/><path d="M157 318 C151 313 144 314 138 319 L142 380 C145 390 152 394 157 386 C160 367 160 338 157 318Z"/>']
+  ]:[
+   ['trapezius','<path d="M111 82 C117 89 123 94 130 97 C137 94 143 89 149 82 L161 111 L148 139 L130 154 L112 139 L99 111Z"/>'],
+   ['shoulders','<path d="M91 91 C97 80 108 78 119 84 L115 113 C105 122 94 119 89 108Z"/><path d="M169 91 C163 80 152 78 141 84 L145 113 C155 122 166 119 171 108Z"/>'],
+   ['triceps','<path d="M82 124 C88 117 96 119 99 128 C98 145 93 161 88 171 C82 174 77 168 78 157Z"/><path d="M178 124 C172 117 164 119 161 128 C162 145 167 161 172 171 C178 174 183 168 182 157Z"/>'],
+   ['forearms','<path d="M72 178 C77 171 85 171 91 178 L86 224 C83 234 78 241 72 234 C67 222 66 198 72 178Z"/><path d="M188 178 C183 171 175 171 169 178 L174 224 C177 234 182 241 188 234 C193 222 194 198 188 178Z"/>'],
+   ['lats','<path d="M101 125 C111 128 119 139 126 151 L123 209 C114 220 104 213 99 195 L94 153Z"/><path d="M159 125 C149 128 141 139 134 151 L137 209 C146 220 156 213 161 195 L166 153Z"/>'],
+   ['lowerback','<path d="M124 151 C127 155 133 155 136 151 L143 211 C139 220 135 226 130 230 C125 226 121 220 117 211Z"/>'],
+   ['glutes','<path d="M101 222 C109 216 119 216 128 224 L127 254 C122 266 111 270 102 259 C97 248 97 233 101 222Z"/><path d="M159 222 C151 216 141 216 132 224 L133 254 C138 266 149 270 158 259 C163 248 163 233 159 222Z"/>'],
+   ['hamstrings','<path d="M102 264 C110 260 119 262 127 267 L124 310 C119 320 110 322 104 313 C100 298 99 279 102 264Z"/><path d="M158 264 C150 260 141 262 133 267 L136 310 C141 320 150 322 156 313 C160 298 161 279 158 264Z"/>'],
+   ['calves','<path d="M103 318 C109 313 116 315 122 322 C122 341 119 363 116 378 C112 388 105 389 102 379 C99 358 100 336 103 318Z"/><path d="M157 318 C151 313 144 315 138 322 C138 341 141 363 144 378 C148 388 155 389 158 379 C161 358 160 336 157 318Z"/>']
+  ];
+  const silhouette='<defs>'+
+   '<linearGradient id="skinBase" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#77777e"/><stop offset=".48" stop-color="#4a4a52"/><stop offset="1" stop-color="#29292f"/></linearGradient>'+
+   '<linearGradient id="bodyShade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff" stop-opacity=".2"/><stop offset=".45" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#000000" stop-opacity=".24"/></linearGradient>'+
+   '<linearGradient id="muscleGloss" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ffffff" stop-opacity=".2"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity=".18"/></linearGradient>'+
+   '</defs>'+
+   '<g fill="url(#skinBase)" stroke="#85858d" stroke-width="1.25" stroke-linejoin="round">'+
+   '<path d="M119 60 L119 75 C107 77 96 81 87 88 C78 94 74 105 70 122 L61 163 C58 175 63 183 72 185 L81 187 L89 151 L92 180 L91 219 C89 229 94 237 97 242 L96 306 C95 316 100 323 105 326 L104 383 C103 394 110 400 117 399 C124 398 126 390 127 381 L130 329 L133 381 C134 390 136 398 143 399 C150 400 157 394 156 383 L155 326 C160 323 165 316 164 306 L163 242 C166 237 171 229 169 219 L168 180 L171 151 L179 187 L188 185 C197 183 202 175 199 163 L190 122 C186 105 182 94 173 88 C164 81 153 77 141 75 L141 60Z"/>'+
+   '<path d="M111 80 Q130 75 149 80 L161 111 L153 151 Q141 163 130 163 Q119 163 107 151 L99 111Z"/>'+
+   '<path d="M97 306 Q111 314 130 313 Q149 314 163 306 L155 326 Q130 333 105 326Z"/>'+
+   '<path d="M119 60 Q130 56 141 60 L141 76 Q130 80 119 76Z"/>'+
+   '</g><path d="M108 84 Q130 78 152 84 L158 151 Q145 163 130 164 Q115 163 102 151Z" fill="url(#bodyShade)" opacity=".8"/>';
+  const overlays=anatomy.map(([id,paths])=>{const level=muscleLevel(scores[id]||0),name=MUSCLES.find(m=>m.id===id).name;return paths.replace(/<path /g,'<path tabindex="0" role="button" aria-label="'+name+'" data-muscle="'+id+'" class="muscle-zone '+(selectedMuscle===id?'selected':'')+'" fill="'+muscleColor(level)+'" ') }).join('');
+  const details='<g fill="none" stroke="#f4f4f5" stroke-opacity=".23" stroke-width=".85" stroke-linecap="round">'+
+   (front?
+    '<path d="M130 98 L130 151 M130 157 L130 218 M130 234 L130 305 M130 321 L130 383 M101 119 Q113 126 127 120 M133 120 Q147 126 159 119 M118 163 Q130 168 142 163 M118 180 Q130 184 142 180 M118 197 Q130 201 142 197 M118 212 Q130 216 142 212 M104 245 Q115 252 126 247 M134 247 Q145 252 156 245 M107 273 Q116 278 125 273 M135 273 Q144 278 153 273 M108 342 Q114 346 119 341 M141 341 Q146 346 152 342"/>':
+    '<path d="M130 96 L130 151 M130 164 L130 224 M130 268 L130 311 M130 323 L130 380 M104 111 Q117 119 126 127 M134 127 Q143 119 156 111 M105 145 Q115 158 123 177 M155 145 Q145 158 137 177 M106 231 Q116 239 126 250 M134 250 Q144 239 154 231 M108 282 Q117 289 124 300 M136 300 Q143 289 152 282 M108 341 Q114 350 118 365 M142 365 Q146 350 152 341/>')+
+   '</g>';
+  return '<svg class="body-svg" viewBox="0 0 260 420" role="img" aria-label="Carte musculaire anatomique '+(front?'vue avant':'vue arrière')+'">'+silhouette+'<g>'+overlays+'</g>'+details+'</svg>';
+ }
 function renderMuscles(){
  const scores=muscleScores(),visual=document.getElementById('muscleVisual');if(!visual)return;
  const list=MUSCLES.filter(m=>m.view===muscleView||m.view==='both');visual.innerHTML=bodySvg(muscleView,scores);
