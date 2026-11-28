@@ -339,12 +339,13 @@ function selectMuscle(id){selectedMuscle=id;const muscle=MUSCLES.find(m=>m.id===
 
 let libraryData=null,exerciseLibrary=[],libraryReady=false,libraryMode='exercises',selectedLibraryMuscle='chest',selectedExerciseId=null,libraryLimit=18;
 const LIB_MUSCLE_TO_APP={chest:'chest',shoulders:'shoulders',biceps:'biceps',triceps:'triceps',forearms:'forearms',lats:'lats',back:'trapezius',traps:'trapezius',lower_back:'lowerback',core:'abs',obliques:'obliques',glutes:'glutes',quads:'quads',hamstrings:'hamstrings',calves:'calves',tibialis:'tibialis',adductors:'adductors'};
-const APP_TO_LIBRARY_MUSCLE={chest:'chest',shoulders:'shoulders',biceps:'biceps',triceps:'triceps',forearms:'forearms',lats:'lats',trapezius:'traps',lowerback:'lower_back',abs:'core',obliques:'obliques',glutes:'glutes',quads:'quads',hamstrings:'hamstrings',calves:'calves',tibialis:'tibialis',adductors:'adductors'};
+const LIBRARY_MUSCLES=[...MUSCLES,{id:'neck',name:'Cou',view:'both'}];
+const APP_TO_LIBRARY_MUSCLE={chest:'chest',shoulders:'shoulders',biceps:'biceps',triceps:'triceps',forearms:'forearms',lats:'lats',trapezius:'traps',lowerback:'lower_back',abs:'core',obliques:'obliques',glutes:'glutes',quads:'quads',hamstrings:'hamstrings',calves:'calves',tibialis:'tibialis',adductors:'adductors',neck:'neck'};
 function loadExerciseLibrary(){
  fetch('./exercise-library.json').then(r=>{if(!r.ok)throw new Error('Bibliothèque indisponible');return r.json()}).then(json=>{
   libraryData=json;exerciseLibrary=Array.isArray(json.exercises)?json.exercises:[];libraryReady=true;
   const filter=document.getElementById('libMuscleFilter');
-  if(filter&&filter.options.length===1)MUSCLES.forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=m.name;filter.appendChild(o)});
+  if(filter&&filter.options.length===1)LIBRARY_MUSCLES.forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=m.name;filter.appendChild(o)});
   renderLibrary();
  }).catch(()=>{const count=document.getElementById('libCount');if(count)count.textContent='Impossible de charger la bibliothèque. Vérifie ta connexion puis rouvre cette page.'});
 }
@@ -355,7 +356,7 @@ function appMusclesForExercise(ex){
  const slugs=[...(ex.primary||[]),...(ex.secondary||[]),...(ex.alsoTargets||[])];
  return [...new Set(slugs.map(x=>LIB_MUSCLE_TO_APP[x]).filter(Boolean))];
 }
-function muscleName(id){const m=MUSCLES.find(x=>x.id===id);return m?m.name:id}
+function muscleName(id){const m=LIBRARY_MUSCLES.find(x=>x.id===id);return m?m.name:id}
 function exerciseImagesHTML(ex){
  const imgs=ex.images||{},first=imgs.start||imgs.hold||imgs.mid||imgs.end,second=imgs.end||imgs.mid||first;
  if(!first)return '<div class="lib-empty">Illustration indisponible</div>';
@@ -411,8 +412,8 @@ function renderLibrary(){
 }
 function renderLibraryMuscles(){
  const chooser=document.getElementById('libMuscleChooser'),detail=document.getElementById('libMuscleDetail');if(!chooser||!detail)return;
- chooser.innerHTML=MUSCLES.map(m=>'<button class="'+(m.id===selectedLibraryMuscle?'active':'')+'" onclick="selectLibraryMuscle(\''+m.id+'\')">'+esc(m.name)+'</button>').join('');
- const muscle=MUSCLES.find(m=>m.id===selectedLibraryMuscle)||MUSCLES[0],slug=APP_TO_LIBRARY_MUSCLE[muscle.id]||muscle.id;
+ chooser.innerHTML=LIBRARY_MUSCLES.map(m=>'<button class="'+(m.id===selectedLibraryMuscle?'active':'')+'" onclick="selectLibraryMuscle(\''+m.id+'\')">'+esc(m.name)+'</button>').join('');
+ const muscle=LIBRARY_MUSCLES.find(m=>m.id===selectedLibraryMuscle)||LIBRARY_MUSCLES[0],slug=APP_TO_LIBRARY_MUSCLE[muscle.id]||muscle.id;
  const view='dual',diagram='https://api.anatome.dev/generateImage?view='+view+'&layers=DC2626%3A'+encodeURIComponent(slug)+'&output=raw';
  const matching=exerciseLibrary.filter(ex=>appMusclesForExercise(ex).includes(muscle.id));
  detail.innerHTML='<div class="lib-detail"><h3>'+esc(muscle.name)+'</h3><p class="muted">Schéma anatomique · vue avant et arrière</p><img class="lib-anatomy" src="'+diagram+'" alt="Schéma anatomique du muscle '+esc(muscle.name)+'" loading="lazy" onerror="this.style.display=\'none\'"><p class="muted">'+matching.length+' exercice(s) associé(s) dans la bibliothèque. Les muscles secondaires peuvent aussi intervenir selon la technique.</p><div class="small">Principaux exercices</div>'+matching.slice(0,24).map(ex=>'<div class="lib-exercise-link"><span>'+esc(ex.name)+'</span><button class="secondary" onclick="selectLibraryExercise(\''+ex.id+'\');setLibraryMode(\'exercises\')">Voir</button></div>').join('')+(matching.length>24?'<p class="small">La bibliothèque contient '+matching.length+' exercices pour ce muscle.</p>':'')+'</div>';
