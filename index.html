@@ -304,7 +304,7 @@ function renderMuscles(){
  const level=muscleLevel(score);
  document.getElementById('muscleList').innerHTML=ranked.map((m,i)=>{
   const value=scores[m.id]||0,active=selectedMuscle===m.id,share=Math.max(0,Math.min(100,scoreMax(value,scores)));
-  return '<button class="muscle-chip '+(active?'active':'')+'" onclick="selectMuscle(\\''+m.id+'\\')"><span class="rank-number">'+(i+1)+'</span><span class="rank-copy"><b>'+m.name+'</b><i class="rank-track"><i style="width:'+share+'%"></i></i></span><span class="rank-value">'+(value?Math.round(value*10)/10:'—')+'</span></button>';
+  return '<button class="muscle-chip '+(active?'active':'')+'" onclick="selectMuscle(\''+m.id+'\')"><span class="rank-number">'+(i+1)+'</span><span class="rank-copy"><b>'+m.name+'</b><i class="rank-track"><i style="width:'+share+'%"></i></i></span><span class="rank-value">'+(value?Math.round(value*10)/10:'—')+'</span></button>';
  }).join('');
  document.getElementById('muscleDetail').innerHTML='<div class="muscle-detail-top"><strong>'+muscle.name+'</strong><span class="level">'+names[level]+'</span></div><p>'+Math.round(score*10)/10+' séries équivalentes estimées sur les 28 derniers jours. Ce classement reflète les exercices enregistrés, pas la taille ni la force réelle du muscle.</p>';
 }
