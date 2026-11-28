@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#09090b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
-<title>ATHLETIX 3.4</title>
+<title>ATHLETIX 3.5</title>
 <style>
 :root{color-scheme:dark;--bg:#09090b;--panel:#151518;--panel2:#202024;--line:#333338;--text:#f5f5f6;--muted:#a1a1aa;--mint:#ff3038;--blue:#ff777d;--orange:#ff9b72;--red:#ff4b52}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:0 0 calc(82px + env(safe-area-inset-bottom))}
@@ -73,10 +73,39 @@ input,select,textarea{background:#111114;border-color:#38383f}
 .notice{background:#271417;border-color:#64252c}
 @media(min-width:600px){main{padding:25px 22px 34px}.hero{padding:27px 26px 23px}.hero-title{font-size:49px}.grid{gap:11px}}
 
+
+/* ATHLETIX 3.5 */
+#progress .muscle-card{padding:16px}
+.muscle-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.muscle-head h2{margin:0;font-size:17px}
+.muscle-switch{display:flex;gap:5px;background:#0d0d0f;padding:4px;border:1px solid #303036;border-radius:10px}
+.muscle-switch button{padding:7px 10px;font-size:10px;background:transparent;color:#92929a;box-shadow:none}
+.muscle-switch button.active{background:#3a1418;color:#ff7379}
+.muscle-visual{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;max-width:500px;margin:0 auto}
+.body-svg{width:100%;height:auto;max-height:300px;overflow:visible}
+.body-base{fill:#29292f;stroke:#55555d;stroke-width:1.2}
+.muscle-zone{stroke:#0c0c0e;stroke-width:1.4;cursor:pointer;transition:fill .2s,opacity .2s}
+.muscle-zone.selected{stroke:#fff;stroke-width:2.5}
+.muscle-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:12px 0 15px}
+.muscle-legend span{display:flex;align-items:center;gap:5px;font-size:9px;color:#a5a5ac}
+.muscle-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.muscle-detail{border:1px solid #34343a;background:#101012;border-radius:13px;padding:13px}
+.muscle-detail-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.muscle-detail strong{font-size:15px}.muscle-detail .level{font-size:10px;color:#ff858a}
+.muscle-detail p{font-size:11px;color:#9999a1;margin:7px 0 0;line-height:1.4}
+.muscle-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}
+.muscle-chip{display:flex;align-items:center;gap:7px;padding:8px 9px;border:1px solid #303036;border-radius:10px;background:#17171a;color:#dddde1;font-size:10px;text-align:left;box-shadow:none}
+.muscle-chip.active{border-color:#ff555c;background:#301317}
+.muscle-chip .muscle-dot{flex:none}
+#progress .section-heading{margin-top:19px}
+#progress .card>h2{margin-bottom:8px}
+#progress .small{font-size:9px}
+.sub,.home-greeting,.hero-copy,.stat-foot{display:none}
+@media(max-width:390px){.muscle-visual{gap:2px}.muscle-switch button{padding:7px 8px}}
 </style>
 </head>
 <body>
-<header><div class="brand"><span class="brand-mark">A</span> ATHLETIX <span class="version">3.4</span></div><div class="sub">TON ESPACE D’ENTRAÎNEMENT</div></header>
+<header><div class="brand"><span class="brand-mark">A</span> ATHLETIX <span class="version">3.5</span></div><div class="sub">TON ESPACE D’ENTRAÎNEMENT</div></header>
 <main>
 <section id="home">
  <div class="home-intro"><div class="eyebrow">TON ESPACE · SAISON 2026</div><p class="home-greeting">Bienvenue sur ATHLETIX.</p></div>
@@ -120,6 +149,15 @@ input,select,textarea{background:#111114;border-color:#38383f}
  <div class="eyebrow">TES REPÈRES</div><h1>Ta progression</h1>
  <div class="grid"><div class="stat"><strong id="totalVolume">0</strong><span>Volume suivi (kg × reps)</span></div><div class="stat"><strong id="exerciseCount">0</strong><span>Exercices différents</span></div></div>
  <div class="card" style="margin-top:12px"><h2>Activité des 7 derniers jours</h2><canvas id="chart" width="600" height="180"></canvas><p class="small">Un aperçu de tes séries enregistrées, pas une note de performance.</p></div>
+ 
+ <div class="card muscle-card">
+  <div class="muscle-head"><h2>Carte musculaire</h2><div class="muscle-switch"><button id="frontBtn" class="active" onclick="setMuscleView('front')">Avant</button><button id="backBtn" onclick="setMuscleView('back')">Arrière</button></div></div>
+  <div class="muscle-visual" id="muscleVisual"></div>
+  <div class="muscle-legend"><span><i class="muscle-dot" style="background:#393940"></i>Non suivi</span><span><i class="muscle-dot" style="background:#71353a"></i>Léger</span><span><i class="muscle-dot" style="background:#d47748"></i>Modéré</span><span><i class="muscle-dot" style="background:#ff3942"></i>Élevé</span></div>
+  <div class="muscle-detail" id="muscleDetail"></div>
+  <div class="muscle-list" id="muscleList"></div>
+  <p class="small" style="margin:12px 0 0">Estimation basée sur tes séries enregistrées sur 28 jours. Elle montre le travail noté, pas la taille ni la force réelle du muscle.</p>
+ </div>
  <div class="card"><h2>Par exercice</h2><div id="exerciseStats" class="muted">Enregistre quelques séries pour voir tes repères.</div></div><div class="card"><h2>Charge récente</h2><div id="loadSummary" class="muted">Les entraînements de la semaine apparaîtront ici.</div></div>
  <div class="card"><h2>Sauvegarde</h2><p class="muted">Tes données restent sur cet appareil. Exporte-les de temps en temps pour en garder une copie.</p><div class="actions"><button class="secondary" onclick="exportData()">Exporter mes données</button><button class="ghost" onclick="document.getElementById('importFile').click()">Importer une sauvegarde</button></div><input id="importFile" type="file" accept="application/json" class="hide" onchange="importData(event)"></div>
 </section>
@@ -134,7 +172,7 @@ input,select,textarea{background:#111114;border-color:#38383f}
  <div class="card"><div class="eyebrow">RETOUR DU COACH</div><h2 id="adviceTitle">On ajuste selon tes sensations.</h2><p class="muted" id="adviceText">Enregistre ton état pour obtenir une recommandation.</p><div class="notice" id="nextStep">La régularité et la récupération passent avant la quantité.</div></div>
  <div class="card"><h2>Ce que le coach a pris en compte</h2><div id="coachFactors" class="muted">Tes dernières séances et ton état du jour seront résumés ici.</div></div><div class="card"><h2>Comment le coach décide</h2><p class="muted">ATHLETIX analyse les données enregistrées sur ton appareil : séances, répétitions, effort ressenti, fatigue, sommeil et hockey. Il adapte le programme avec des règles automatiques. Ce n'est pas une IA connectée à Internet et cela ne remplace pas ton entraîneur.</p></div>
 </section>
-<footer>ATHLETIX 3.4 · Tes données restent sur ton appareil</footer>
+<footer>ATHLETIX 3.5 · Tes données restent sur ton appareil</footer>
 </main>
 <nav class="tabs">
  <button class="tab active" data-page="home" onclick="go('home')">⌂<br>Accueil</button>
@@ -145,6 +183,7 @@ input,select,textarea{background:#111114;border-color:#38383f}
 </nav>
 <script>
 const DB='athletix30_data';
+let muscleView='front', selectedMuscle='chest';
 let data=loadData(), active=null;
 function loadData(){try{let saved=JSON.parse(localStorage.getItem(DB));if(saved&&Array.isArray(saved.entries))return saved;let oldSets=JSON.parse(localStorage.getItem('athletix_v2_sets')||'null')||JSON.parse(localStorage.getItem('athletix_entries_v1')||'[]')||[];let oldSessions=JSON.parse(localStorage.getItem('athletix_v2_sessions')||'[]')||[];let oldWell=JSON.parse(localStorage.getItem('athletix_v2_well')||'{}')||{};let migrated={entries:oldSets.map(x=>({exercise:x.e||x.exercise||'Exercice',sets:1,reps:Number(x.r||x.reps||0),load:Number(x.l||x.load||0),effort:'ok',date:x.date||new Date().toISOString().slice(0,10),iso:x.iso||new Date().toISOString(),sessionId:x.sid||null})),sessions:oldSessions.map(x=>({id:x.id||Date.now(),type:x.type||'Ancienne séance',date:x.date||new Date().toISOString().slice(0,10),entries:0})),wellness:Object.keys(oldWell).length?[{date:new Date().toISOString().slice(0,10),fatigue:oldWell.fatigue||'mid',sleep:Number(oldWell.sleep||0),pain:oldWell.pain||'no',hockey:'no'}]:[]};if(migrated.entries.length||migrated.sessions.length||migrated.wellness.length)localStorage.setItem(DB,JSON.stringify(migrated));return migrated}catch(e){return{entries:[],sessions:[],wellness:[]}}}
 function save(){localStorage.setItem(DB,JSON.stringify(data))}
@@ -180,7 +219,61 @@ function renderPlan(){let r=readiness();document.getElementById('readinessTag').
 function coachAdvice(){let r=readiness(),title='On garde le cap.',txt=r.reason,step='Fais les mouvements proprement, garde de la marge et arrête si quelque chose fait mal.';let weekEntries=recentEntries(7),weekSessions=recentSessions(7),hockeyDays=recentHockeyDays(7),hardCount=weekEntries.filter(e=>e.effort==='hard').length;let factors=document.getElementById('coachFactors');if(factors)factors.textContent='Sur 7 jours : '+weekSessions.length+' séance(s) terminée(s), '+weekEntries.reduce((n,e)=>n+e.sets,0)+' séries notées, '+hockeyDays+' jour(s) de hockey renseigné(s) et '+hardCount+' entrée(s) jugée(s) difficile(s).';
 let latest=data.entries[0];if(latest&&r.level==='normal'){let f=exerciseFeedback(latest.exercise);txt += ' Dernier repère pour '+latest.exercise+' : '+f.note;}if(r.level==='pain'){title='On ne force pas avec une douleur.';txt='Évite les mouvements douloureux et parle-en à un parent, ton entraîneur ou un professionnel de santé. Le programme ne doit pas passer avant ta santé.';step='Pas de séance de renforcement sur la zone douloureuse.'}else if(r.level==='easy'){title='Aujourd’hui, on fait plus léger.';txt='Ta récupération mérite la priorité. La séance est raccourcie et reste facile. Tu peux aussi choisir le repos si tu en as besoin.';step='Ne cherche pas à rattraper une séance manquée.'}else if(r.level==='ready'){title='Tu sembles disponible pour ta séance.';txt='Tes derniers retours sont plutôt positifs. Garde le programme prévu, avec une technique stable et sans aller à l’échec.'}document.getElementById('adviceTitle').textContent=title;document.getElementById('adviceText').textContent=txt;document.getElementById('nextStep').textContent=step;document.getElementById('coachHeadline').textContent=title;document.getElementById('coachSummary').textContent=txt}
 function renderWeek(){let target=document.getElementById('weekPlan');if(!target)return;let items=[['Lundi','Hockey ou repos selon ton club'],['Mardi','Renforcement · Séance A'],['Mercredi','Hockey ou récupération'],['Jeudi','Renforcement · Séance B'],['Vendredi','Repos ou activation légère avant match'],['Samedi','Match ou hockey selon calendrier'],['Dimanche','Récupération']];document.getElementById('weekPlan').innerHTML=items.map(x=>`<div class="item"><b>${x[0]}</b><span class="muted"> — ${x[1]}</span></div>`).join('')}
-function render(){let w=latestWell();document.getElementById('sessionsCount').textContent=data.sessions.length;document.getElementById('setsCount').textContent=data.entries.reduce((n,e)=>n+e.sets,0);document.getElementById('sleepStat').textContent=w&&w.sleep?w.sleep+' h':'—';let weekStart=new Date();weekStart.setDate(weekStart.getDate()-6);let activeDays=new Set(data.entries.filter(e=>new Date(e.iso)>=weekStart).map(e=>e.date));data.sessions.filter(s=>new Date(s.date)>=weekStart).forEach(s=>activeDays.add(s.date));document.getElementById('streakStat').textContent=activeDays.size;document.getElementById('entriesList').innerHTML=data.entries.slice(0,12).map(e=>`<div class="item"><b>${esc(e.exercise)}</b><div class="muted">${e.sets} séries · ${e.reps} reps · ${e.load} kg · effort : ${e.effort==='easy'?'facile':e.effort==='hard'?'difficile':'maîtrisé'} · ${e.date}</div></div>`).join('')||'Rien d’enregistré pour le moment.';document.getElementById('sessionHistory').innerHTML=data.sessions.slice(0,10).map(s=>`<div class="item"><b>${esc(s.type)}</b><div class="muted">${s.date} · ${s.entries} séries enregistrées</div></div>`).join('')||'Aucune séance terminée.';let vol=data.entries.reduce((n,e)=>n+e.sets*e.reps*e.load,0);document.getElementById('totalVolume').textContent=Math.round(vol).toLocaleString('fr-BE');let groups={};data.entries.forEach(e=>{groups[e.exercise]=(groups[e.exercise]||0)+1});document.getElementById('exerciseCount').textContent=Object.keys(groups).length;document.getElementById('exerciseStats').innerHTML=Object.entries(groups).map(([k,v])=>{let history=data.entries.filter(e=>e.exercise===k).slice(0,2),latest=history[0],previous=history[1],status=latest?(latest.effort==='hard'?'À alléger':latest.effort==='easy'?'Confortable':'Maîtrisé'):'—';return `<div class="item"><b>${esc(k)}</b><div class="muted">${v} entrées · dernier effort : ${status}${previous&&latest?' · précédent : '+previous.reps+' reps':''}</div></div>`}).join('')||'Enregistre quelques séries pour voir tes repères.';let loadEl=document.getElementById('loadSummary');if(loadEl){let re=recentEntries(7),rs=recentSessions(7),hd=recentHockeyDays(7),sets=re.reduce((n,e)=>n+e.sets,0);loadEl.textContent=rs.length+' séance(s) terminée(s), '+hd+' jour(s) de hockey renseigné(s) et '+sets+' séries notées sur les 7 derniers jours. '+(readiness().level==='easy'?'Le coach recommande de garder une semaine légère.':'Le coach surveille cette charge avec tes sensations.')}if(w){document.getElementById('fatigue').value=w.fatigue;document.getElementById('sleep').value=w.sleep||'';document.getElementById('pain').value=w.pain;document.getElementById('hockey').value=w.hockey}renderPlan();coachAdvice();renderWeek();drawChart()}
+
+const MUSCLES=[{id:'chest',name:'Pectoraux',view:'front'},{id:'shoulders',name:'Épaules',view:'front'},{id:'biceps',name:'Biceps',view:'front'},{id:'triceps',name:'Triceps',view:'back'},{id:'abs',name:'Abdominaux',view:'front'},{id:'back',name:'Dos',view:'back'},{id:'glutes',name:'Fessiers',view:'back'},{id:'quads',name:'Quadriceps',view:'front'},{id:'hamstrings',name:'Ischio-jambiers',view:'back'},{id:'calves',name:'Mollets',view:'back'}];
+function muscleScores(){
+ const scores=Object.fromEntries(MUSCLES.map(m=>[m.id,0]));
+ const cutoff=new Date();cutoff.setDate(cutoff.getDate()-27);
+ data.entries.filter(e=>e.date&&new Date(e.date+'T12:00:00')>=cutoff).forEach(e=>{
+  const n=(e.exercise||'').toLowerCase(),s=Number(e.sets)||1,add=(id,w=1)=>scores[id]+=s*w;
+  if(/pompe|push.?up|développ|developp|écarté|pec/.test(n)){add('chest');add('triceps',.35);add('shoulders',.25)}
+  if(/rowing|tirage|traction|pull.?up|dos/.test(n)){add('back');add('biceps',.35)}
+  if(/curl|biceps/.test(n))add('biceps');
+  if(/extension.*triceps|triceps|kick.?back/.test(n))add('triceps');
+  if(/élévation.*latérale|elevation.*laterale|développé épaules|developpe epaules|épaule|epaule/.test(n))add('shoulders');
+  if(/squat|fente|presse|step.?up/.test(n)){add('quads');add('glutes',.55);add('hamstrings',.2)}
+  if(/pont fessier|hip thrust|fessier|glute/.test(n)){add('glutes');add('hamstrings',.25)}
+  if(/soulevé|deadlift|ischio|leg curl/.test(n)){add('hamstrings');add('glutes',.35)}
+  if(/mollet|calf/.test(n))add('calves');
+  if(/gainage|planche|dead bug|abdo|crunch/.test(n))add('abs');
+  if(/équilibre|equilibre/.test(n)){add('calves',.25);add('quads',.15)}
+ });
+ return scores;
+}
+function muscleLevel(score){return score<=0?0:score<4?1:score<9?2:3}
+function muscleColor(level){return ['#393940','#71353a','#d47748','#ff3942'][level]}
+function setMuscleView(view){muscleView=view;document.getElementById('frontBtn').classList.toggle('active',view==='front');document.getElementById('backBtn').classList.toggle('active',view==='back');renderMuscles()}
+function bodySvg(view,scores){
+ const shapes=view==='front'?[
+ ['shoulders','<path d="M75 66 Q88 52 103 66 L98 88 Q84 83 75 91Z"/><path d="M117 66 Q132 52 145 66 L145 91 Q132 83 122 88Z"/>'],
+ ['chest','<path d="M83 91 Q98 78 109 92 L108 119 Q94 124 82 112Z"/><path d="M111 92 Q123 78 137 91 L138 112 Q125 124 111 119Z"/>'],
+ ['biceps','<path d="M65 91 Q73 84 80 91 L76 132 Q69 139 63 130Z"/><path d="M140 91 Q148 84 155 91 L157 130 Q150 139 144 132Z"/>'],
+ ['abs','<path d="M96 121 L124 121 L123 172 Q110 178 97 172Z"/>'],
+ ['quads','<path d="M91 183 Q105 179 109 188 L106 254 Q95 261 88 249Z"/><path d="M111 188 Q117 179 130 183 L133 249 Q126 261 114 254Z"/>'],
+ ['calves','<path d="M91 260 Q100 255 105 261 L102 316 L91 316Z"/><path d="M115 261 Q121 255 130 260 L130 316 L119 316Z"/>']
+ ]:[
+ ['shoulders','<path d="M75 66 Q88 52 103 66 L98 89 Q84 84 75 92Z"/><path d="M117 66 Q132 52 145 66 L145 92 Q132 84 122 89Z"/>'],
+ ['triceps','<path d="M65 91 Q73 84 80 91 L76 132 Q69 139 63 130Z"/><path d="M140 91 Q148 84 155 91 L157 130 Q150 139 144 132Z"/>'],
+ ['back','<path d="M83 91 Q110 78 137 91 L132 164 Q110 179 88 164Z"/>'],
+ ['glutes','<path d="M88 166 Q110 158 132 166 L131 202 Q110 214 89 202Z"/>'],
+ ['hamstrings','<path d="M91 205 Q105 200 109 207 L106 255 Q95 261 88 250Z"/><path d="M111 207 Q117 200 130 205 L133 250 Q126 261 114 255Z"/>'],
+ ['calves','<path d="M91 260 Q100 255 105 261 L102 316 L91 316Z"/><path d="M115 261 Q121 255 130 260 L130 316 L119 316Z"/>']
+ ];
+ const base='<circle class="body-base" cx="110" cy="31" r="17"/><path class="body-base" d="M94 51 Q77 52 72 69 L57 127 Q55 137 64 140 Q72 142 76 132 L87 98 L91 170 Q88 181 87 194 L82 252 Q81 264 91 265 Q101 266 103 254 L110 195 L117 254 Q119 266 129 265 Q139 264 138 252 L133 194 Q132 181 129 170 L133 98 L144 132 Q148 142 156 140 Q165 137 163 127 L148 69 Q143 52 126 51Z"/><path class="body-base" d="M91 265 Q82 275 84 294 L87 321 Q88 330 97 329 Q104 328 104 319 L110 276 L116 319 Q116 328 123 329 Q132 330 133 321 L136 294 Q138 275 129 265Z"/>';
+ const overlays=shapes.map(([id,paths])=>{const level=muscleLevel(scores[id]||0),name=MUSCLES.find(m=>m.id===id).name;return paths.replace(/<path /g,'<path tabindex="0" role="button" aria-label="'+name+'" data-muscle="'+id+'" class="muscle-zone '+(selectedMuscle===id?'selected':'')+'" fill="'+muscleColor(level)+'" ')}).join('');
+ return '<svg class="body-svg" viewBox="0 0 220 340" role="img" aria-label="Carte musculaire '+(view==='front'?'vue avant':'vue arrière')+'">'+base+overlays+'</svg>';
+}
+function renderMuscles(){
+ const scores=muscleScores(),visual=document.getElementById('muscleVisual');if(!visual)return;
+ const list=MUSCLES.filter(m=>m.view===muscleView);visual.innerHTML=bodySvg(muscleView,scores);
+ visual.onclick=e=>{let zone=e.target.closest('[data-muscle]');if(zone){selectedMuscle=zone.dataset.muscle;renderMuscles()}};
+ document.getElementById('muscleList').innerHTML=list.map(m=>{let level=muscleLevel(scores[m.id]),active=selectedMuscle===m.id;return '<button class="muscle-chip '+(active?'active':'')+'" onclick="selectMuscle(\''+m.id+'\')"><i class="muscle-dot" style="background:'+muscleColor(level)+'"></i>'+m.name+'</button>'}).join('');
+ const muscle=MUSCLES.find(m=>m.id===selectedMuscle)||MUSCLES[0],score=scores[muscle.id]||0,level=muscleLevel(score),names=['Non suivi','Léger','Modéré','Élevé'];
+ document.getElementById('muscleDetail').innerHTML='<div class="muscle-detail-top"><strong>'+muscle.name+'</strong><span class="level">'+names[level]+'</span></div><p>'+Math.round(score*10)/10+' séries équivalentes sur 28 jours. '+(level===0?'Ajoute tes exercices au journal pour commencer.':'Repère basé sur les exercices reconnus dans ton journal.')+'</p>';
+}
+function selectMuscle(id){selectedMuscle=id;let m=MUSCLES.find(x=>x.id===id);if(m&&m.view!==muscleView)setMuscleView(m.view);else renderMuscles()}
+
+function render(){let w=latestWell();document.getElementById('sessionsCount').textContent=data.sessions.length;document.getElementById('setsCount').textContent=data.entries.reduce((n,e)=>n+e.sets,0);document.getElementById('sleepStat').textContent=w&&w.sleep?w.sleep+' h':'—';let weekStart=new Date();weekStart.setDate(weekStart.getDate()-6);let activeDays=new Set(data.entries.filter(e=>new Date(e.iso)>=weekStart).map(e=>e.date));data.sessions.filter(s=>new Date(s.date)>=weekStart).forEach(s=>activeDays.add(s.date));document.getElementById('streakStat').textContent=activeDays.size;document.getElementById('entriesList').innerHTML=data.entries.slice(0,12).map(e=>`<div class="item"><b>${esc(e.exercise)}</b><div class="muted">${e.sets} séries · ${e.reps} reps · ${e.load} kg · effort : ${e.effort==='easy'?'facile':e.effort==='hard'?'difficile':'maîtrisé'} · ${e.date}</div></div>`).join('')||'Rien d’enregistré pour le moment.';document.getElementById('sessionHistory').innerHTML=data.sessions.slice(0,10).map(s=>`<div class="item"><b>${esc(s.type)}</b><div class="muted">${s.date} · ${s.entries} séries enregistrées</div></div>`).join('')||'Aucune séance terminée.';let vol=data.entries.reduce((n,e)=>n+e.sets*e.reps*e.load,0);document.getElementById('totalVolume').textContent=Math.round(vol).toLocaleString('fr-BE');let groups={};data.entries.forEach(e=>{groups[e.exercise]=(groups[e.exercise]||0)+1});document.getElementById('exerciseCount').textContent=Object.keys(groups).length;document.getElementById('exerciseStats').innerHTML=Object.entries(groups).map(([k,v])=>{let history=data.entries.filter(e=>e.exercise===k).slice(0,2),latest=history[0],previous=history[1],status=latest?(latest.effort==='hard'?'À alléger':latest.effort==='easy'?'Confortable':'Maîtrisé'):'—';return `<div class="item"><b>${esc(k)}</b><div class="muted">${v} entrées · dernier effort : ${status}${previous&&latest?' · précédent : '+previous.reps+' reps':''}</div></div>`}).join('')||'Enregistre quelques séries pour voir tes repères.';let loadEl=document.getElementById('loadSummary');if(loadEl){let re=recentEntries(7),rs=recentSessions(7),hd=recentHockeyDays(7),sets=re.reduce((n,e)=>n+e.sets,0);loadEl.textContent=rs.length+' séance(s) terminée(s), '+hd+' jour(s) de hockey renseigné(s) et '+sets+' séries notées sur les 7 derniers jours. '+(readiness().level==='easy'?'Le coach recommande de garder une semaine légère.':'Le coach surveille cette charge avec tes sensations.')}if(w){document.getElementById('fatigue').value=w.fatigue;document.getElementById('sleep').value=w.sleep||'';document.getElementById('pain').value=w.pain;document.getElementById('hockey').value=w.hockey}renderPlan();coachAdvice();renderWeek();drawChart();renderMuscles()}
 function drawChart(){let c=document.getElementById('chart');if(!c)return;let ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);let days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);days.push(d)}let vals=days.map(d=>data.entries.filter(e=>new Date(e.iso).toDateString()===d.toDateString()).reduce((n,e)=>n+e.sets,0)),max=Math.max(2,...vals);ctx.font='12px system-ui';ctx.textAlign='center';days.forEach((d,i)=>{let x=45+i*82,b=vals[i]/max*115;ctx.fillStyle='#ff3038';ctx.fillRect(x-13,145-b,26,b);ctx.fillStyle='#9aadb8';ctx.fillText(['D','L','M','M','J','V','S'][d.getDay()],x,169);if(vals[i])ctx.fillText(String(vals[i]),x,135-b)})}
 function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='athletix-3-sauvegarde.json';a.click();URL.revokeObjectURL(u)}
 function importData(ev){let f=ev.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{try{let d=JSON.parse(reader.result);if(!Array.isArray(d.entries)||!Array.isArray(d.sessions)||!Array.isArray(d.wellness))throw 0;data=d;save();render();alert('Sauvegarde importée.')}catch(e){alert('Ce fichier ne semble pas être une sauvegarde ATHLETIX valide.')}};reader.readAsText(f)}
