@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09090b">
-<link rel="manifest" href="manifest.webmanifest?v=3.6">
-<link rel="icon" href="icon-3-6.svg" type="image/svg+xml">
-<title>ATHLETIX 3.6.1</title>
+<link rel="manifest" href="manifest.webmanifest?v=3.7">
+<link rel="icon" href="athletix-37.svg?v=37" type="image/svg+xml">
+<title>ATHLETIX 3.7</title>
 <style>
 :root{color-scheme:dark;--bg:#09090b;--panel:#151518;--panel2:#202024;--line:#333338;--text:#f5f5f6;--muted:#a1a1aa;--mint:#ff3038;--blue:#ff777d;--orange:#ff9b72;--red:#ff4b52}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:0 0 calc(82px + env(safe-area-inset-bottom))}
@@ -36,7 +36,7 @@ footer{text-align:center;color:#718794;font-size:10px;padding:14px}.actions{disp
 body{background:radial-gradient(ellipse at 50% -18%,#351014 0,transparent 36%),var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:-.12px}
 header{background:#09090bf2;border-bottom:1px solid #28282d;padding:15px 19px}
 .brand{display:flex;align-items:center;gap:9px;font-size:18px;letter-spacing:1.8px}
-.brand-mark{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:9px;background:linear-gradient(145deg,#ff5961,#e91e2b);color:#fff;box-shadow:0 0 22px #ff30383b}.brand-mark svg{width:22px;height:22px;display:block}
+.brand-mark{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:9px;background:linear-gradient(145deg,#ff5961,#e91e2b);color:#fff;box-shadow:0 0 22px #ff30383b}.brand-mark img{width:30px;height:30px;display:block;object-fit:contain}
 .brand .version{margin-left:auto;font-size:10px;letter-spacing:1px;color:#8b8b92;border:1px solid #333339;border-radius:20px;padding:4px 7px}
 .sub{margin:5px 0 0 37px;font-size:9px;letter-spacing:2px}
 main{max-width:780px;padding:21px 17px 30px}
@@ -105,7 +105,7 @@ input,select,textarea{background:#111114;border-color:#38383f}
 </style>
 </head>
 <body>
-<header><div class="brand"><span class="brand-mark" aria-label="Logo ATHLETIX"><svg viewBox="0 0 32 32" role="img" aria-hidden="true"><path d="M3 28 12 4h7l10 24h-8l-5-16-6 16Z" fill="currentColor"/><path d="M8 19h16" stroke="#fff" stroke-width="2.7" stroke-linecap="round"/><path d="M5 30h22" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></span> ATHLETIX <span class="version">3.6.1</span></div><div class="sub">TON ESPACE D’ENTRAÎNEMENT</div></header>
+<header><div class="brand"><span class="brand-mark" aria-label="Logo ATHLETIX"><img src="athletix-37.svg?v=37" alt="" width="30" height="30"></span> ATHLETIX <span class="version">3.7</span></div><div class="sub">TON ESPACE D’ENTRAÎNEMENT</div></header>
 <main>
 <section id="home">
  <div class="home-intro"><div class="eyebrow">TON ESPACE · SAISON 2026</div><p class="home-greeting">Bienvenue sur ATHLETIX.</p></div>
@@ -172,7 +172,7 @@ input,select,textarea{background:#111114;border-color:#38383f}
  <div class="card"><div class="eyebrow">RETOUR DU COACH</div><h2 id="adviceTitle">On ajuste selon tes sensations.</h2><p class="muted" id="adviceText">Enregistre ton état pour obtenir une recommandation.</p><div class="notice" id="nextStep">La régularité et la récupération passent avant la quantité.</div></div>
  <div class="card"><h2>Ce que le coach a pris en compte</h2><div id="coachFactors" class="muted">Tes dernières séances et ton état du jour seront résumés ici.</div></div><div class="card"><h2>Comment le coach décide</h2><p class="muted">ATHLETIX analyse les données enregistrées sur ton appareil : séances, répétitions, effort ressenti, fatigue, sommeil et hockey. Il adapte le programme avec des règles automatiques. Ce n'est pas une IA connectée à Internet et cela ne remplace pas ton entraîneur.</p></div>
 </section>
-<footer>ATHLETIX 3.6.1 · Tes données restent sur ton appareil</footer>
+<footer>ATHLETIX 3.7 · Tes données restent sur ton appareil</footer>
 </main>
 <nav class="tabs">
  <button class="tab active" data-page="home" onclick="go('home')">⌂<br>Accueil</button>
@@ -296,7 +296,7 @@ function importData(ev){let f=ev.target.files[0];if(!f)return;let reader=new Fil
 if('serviceWorker'in navigator){
  let athletixRefreshing=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(athletixRefreshing)return;athletixRefreshing=true;window.location.reload()});
- window.addEventListener('load',async()=>{try{const registration=await navigator.serviceWorker.register('./sw.js?v=3.6.1',{updateViaCache:'none'});await registration.update()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
+ window.addEventListener('load',async()=>{try{const registration=await navigator.serviceWorker.register('./sw.js?v=3.7',{updateViaCache:'none'});await registration.update()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
 }
 render();
 </script>
