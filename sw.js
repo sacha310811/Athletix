@@ -1,5 +1,5 @@
-const CACHE='athletix-v3-5-1';
-const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg'];
+const CACHE='athletix-v3-6';
+const FILES=['./','./index.html','./manifest.webmanifest','./icon-3-6.svg'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting()));
 });
