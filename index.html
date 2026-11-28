@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101820">
+<meta name="theme-color" content="#09090b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
-<title>ATHLETIX 3.2</title>
+<title>ATHLETIX 3.3</title>
 <style>
 :root{color-scheme:dark;--bg:#09090b;--panel:#151518;--panel2:#202024;--line:#333338;--text:#f5f5f6;--muted:#a1a1aa;--mint:#ff3038;--blue:#ff777d;--orange:#ff9b72;--red:#ff4b52}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:0 0 calc(82px + env(safe-area-inset-bottom))}
@@ -30,23 +30,73 @@ label{display:block;color:var(--muted);font-size:11px;margin-top:8px}.row{displa
 canvas{width:100%;height:155px}.bar{height:7px;border-radius:10px;background:#38383f;overflow:hidden}.bar i{display:block;height:100%;background:var(--mint)}
 footer{text-align:center;color:#718794;font-size:10px;padding:14px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}
 @media(min-width:600px){main{padding:22px}.grid.four{grid-template-columns:repeat(4,1fr)}}
+
+/* ATHLETIX 3.3 — refonte visuelle Dark Premium */
+:root{--bg:#080809;--panel:#141416;--panel2:#1d1d20;--line:#2c2c31;--text:#f7f7f8;--muted:#99999f;--mint:#ff3038;--blue:#ff777d}
+body{background:radial-gradient(ellipse at 50% -18%,#351014 0,transparent 36%),var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:-.12px}
+header{background:#09090bf2;border-bottom:1px solid #28282d;padding:15px 19px}
+.brand{display:flex;align-items:center;gap:9px;font-size:18px;letter-spacing:1.8px}
+.brand-mark{display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:var(--mint);color:#fff;font-size:17px;font-weight:950;box-shadow:0 0 22px #ff30383b}
+.brand .version{margin-left:auto;font-size:10px;letter-spacing:1px;color:#8b8b92;border:1px solid #333339;border-radius:20px;padding:4px 7px}
+.sub{margin:5px 0 0 37px;font-size:9px;letter-spacing:2px}
+main{max-width:780px;padding:21px 17px 30px}
+.home-intro{margin:4px 2px 17px}.home-greeting{margin:5px 0 0;color:#b5b5bb;font-size:13px}
+.eyebrow{font-size:9px;letter-spacing:2px;color:#ff555c;font-weight:900}
+.hero{position:relative;overflow:hidden;padding:22px 19px 19px;border-radius:23px;border:1px solid #612127;background:radial-gradient(ellipse at 100% 0%,#6b171e 0,transparent 48%),linear-gradient(145deg,#241013 0%,#171416 56%,#111113 100%);box-shadow:0 18px 48px #0008}
+.hero:after{content:"";position:absolute;right:-42px;top:82px;width:175px;height:175px;border:1px solid #ffffff0b;border-radius:50%;box-shadow:0 0 0 22px #ffffff05,0 0 0 44px #ffffff03;pointer-events:none}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.hero-kicker,.hero-label{font-size:9px;letter-spacing:1.8px;font-weight:850;color:#c9a4a6}
+.live-dot{font-size:8px;letter-spacing:1.2px;color:#ff777d;border:1px solid #87333a;background:#50171d80;padding:5px 8px;border-radius:30px}
+.live-dot:before{content:"";display:inline-block;width:5px;height:5px;background:#ff4b52;border-radius:50%;margin:0 6px 1px 0}
+.hero-title{position:relative;z-index:1;font-size:clamp(31px,8vw,45px);line-height:.98;letter-spacing:-1.9px;margin:25px 0 12px;font-weight:950}
+.hero-title span{color:#ff555c}.hero-copy{max-width:390px;color:#bcb4b6;font-size:12px;line-height:1.6;margin:0 0 22px}
+.hero-session{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0 14px;border-top:1px solid #ffffff19}
+.hero-session h2{font-size:17px;margin:6px 0 3px}.hero-session p{margin:0;max-width:290px;font-size:11px}
+.hero-arrow{width:37px;height:37px;display:grid;place-items:center;flex:none;border-radius:12px;background:#ffffff12;color:#ff777d;font-size:20px}
+button.hero-cta{position:relative;z-index:1;width:100%;display:flex;align-items:center;justify-content:space-between;padding:15px 16px;border-radius:12px;background:#ff3038;color:white;font-size:10px;letter-spacing:1.1px;font-weight:900;box-shadow:0 7px 23px #ff30382c}
+button.hero-cta span{font-size:18px}
+.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:24px 2px 11px}.section-heading h2{margin:5px 0 0;font-size:17px;letter-spacing:-.4px}
+.text-action{background:none;box-shadow:none;color:#ff777d;padding:5px 0;font-size:10px}
+.grid{gap:9px}.stat{min-height:105px;background:linear-gradient(145deg,#1b1b1f,#121214);border:1px solid #2c2c31;border-radius:16px;padding:13px}
+.stat-label{display:block;color:#9a9aa1;font-size:8px;letter-spacing:1.2px;font-weight:800}.stat strong{font-size:28px;line-height:1.3;margin:7px 0 2px;color:#f5f5f6}.stat-foot{display:block;font-size:9px;color:#77777f}
+.coach-card{position:relative;margin-top:12px;padding:17px 16px 16px;background:linear-gradient(125deg,#19191d,#111113);border-color:#303036}
+.coach-symbol{float:right;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#391419;color:#ff6b72;font-size:17px}
+.coach-card h2{margin:8px 0 5px;font-size:17px}.coach-card p{max-width:520px;margin:0 0 13px}.coach-card button{box-shadow:none}
+button.secondary{background:#26262b;border:1px solid #3a3a41;color:#f1f1f3}
+.week-card{margin-top:12px;background:#131315;border-color:#29292f}.week-mark{font-size:8px;letter-spacing:1.2px;color:#77777f;border:1px solid #34343a;padding:5px 7px;border-radius:20px}
+.week-card .section-heading{margin:0 0 10px}.week-card .item{padding:10px 2px;border-color:#29292f;font-size:11px}.week-card .item b{display:inline-block;min-width:76px;color:#f1f1f3}.week-card .muted{font-size:10px}
+.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.quick-actions button{font-size:10px;padding:12px 8px}
+.card{border-radius:17px;background:linear-gradient(145deg,#19191d,#121214);border-color:#2d2d33;box-shadow:0 9px 28px #0003}
+.tabs{background:#101012f5;border-top:1px solid #2b2b30;padding-top:8px}.tab{font-size:9px;color:#85858d}.tab.active{background:#351216;color:#ff656c}
+button{transition:transform .16s ease,filter .16s ease}button:active{transform:scale(.98)}
+input,select,textarea{background:#111114;border-color:#38383f}
+.tag{background:#351519;color:#ff777d}
+.notice{background:#271417;border-color:#64252c}
+@media(min-width:600px){main{padding:25px 22px 34px}.hero{padding:27px 26px 23px}.hero-title{font-size:49px}.grid{gap:11px}}
+
 </style>
 </head>
 <body>
-<header><div class="brand">◈ ATHLETIX <span>3.2</span></div><div class="sub">ENTRAÎNEMENT · PROGRESSION · RÉCUPÉRATION</div></header>
+<header><div class="brand"><span class="brand-mark">A</span> ATHLETIX <span class="version">3.3</span></div><div class="sub">TON ESPACE D’ENTRAÎNEMENT</div></header>
 <main>
 <section id="home">
- <div class="eyebrow">ATHLETIX 3.2</div><h1>Salut. On avance à ton rythme.</h1>
- <div class="card hero"><div class="eyebrow">TON PROCHAIN RENDEZ-VOUS</div><h2 id="homeNextTitle" style="font-size:21px;margin:9px 0 5px">Mardi · Séance A</h2><p id="homeNextText" class="muted">Une séance simple, adaptée à tes sensations et à tes derniers résultats.</p><button onclick="go('program')">Voir ma séance</button></div>
- <div class="card"><div class="eyebrow">LE MOT DU COACH</div><h2 id="coachHeadline" style="margin-top:8px">On commence simplement.</h2><p id="coachSummary" class="muted">Enregistre tes séances et ton ressenti. Le programme s'ajustera progressivement.</p><button class="secondary" onclick="go('coach')">Mon état du jour</button></div>
- <div class="grid">
-  <div class="stat"><strong id="sessionsCount">0</strong><span>Séances terminées</span></div>
-  <div class="stat"><strong id="setsCount">0</strong><span>Séries enregistrées</span></div>
-  <div class="stat"><strong id="sleepStat">—</strong><span>Sommeil récent</span></div>
-  <div class="stat"><strong id="streakStat">0</strong><span>Jours actifs · 7 j</span></div>
+ <div class="home-intro"><div class="eyebrow">TON ESPACE · SAISON 2026</div><p class="home-greeting">Bienvenue sur ATHLETIX.</p></div>
+ <div class="card hero">
+  <div class="hero-top"><span class="hero-kicker">TON PROCHAIN OBJECTIF</span><span class="live-dot">EN ROUTE</span></div>
+  <h1 class="hero-title">PLUS FORT.<br><span>PLUS RÉGULIER.</span></h1>
+  <p class="hero-copy">Un entraînement construit autour de ton hockey, de ta progression et de ta récupération.</p>
+  <div class="hero-session"><div><span class="hero-label">PROCHAINE SÉANCE</span><h2 id="homeNextTitle">Mardi · Séance A</h2><p id="homeNextText" class="muted">Une séance adaptée à tes sensations et à tes derniers résultats.</p></div><div class="hero-arrow">↗</div></div>
+  <button class="hero-cta" onclick="go('program')">ACCÉDER À MA SÉANCE <span>→</span></button>
  </div>
- <div class="actions" style="margin-top:12px"><button class="ghost" onclick="go('progress')">Voir mes progrès</button><button class="ghost" onclick="go('workout')">Noter une séance</button></div>
- <div class="card" style="margin-top:12px"><h2>La semaine en bref</h2><div id="weekPlan"></div></div>
+ <div class="section-heading"><div><div class="eyebrow">TON SUIVI</div><h2>Les chiffres de ta semaine</h2></div><button class="text-action" onclick="go('progress')">Tout voir ↗</button></div>
+ <div class="grid">
+  <div class="stat"><span class="stat-label">SÉANCES TERMINÉES</span><strong id="sessionsCount">0</strong><span class="stat-foot">Depuis le début</span></div>
+  <div class="stat"><span class="stat-label">SÉRIES ENREGISTRÉES</span><strong id="setsCount">0</strong><span class="stat-foot">Travail réalisé</span></div>
+  <div class="stat"><span class="stat-label">SOMMEIL RÉCENT</span><strong id="sleepStat">—</strong><span class="stat-foot">Dernier point du jour</span></div>
+  <div class="stat"><span class="stat-label">JOURS ACTIFS · 7 J</span><strong id="streakStat">0</strong><span class="stat-foot">Régularité avant tout</span></div>
+ </div>
+ <div class="card coach-card"><div class="coach-symbol">✦</div><div class="eyebrow">LE POINT DU COACH</div><h2 id="coachHeadline">On commence simplement.</h2><p id="coachSummary" class="muted">Enregistre tes séances et ton ressenti. Le programme s'ajustera progressivement.</p><button class="secondary" onclick="go('coach')">Faire mon point du jour <span>→</span></button></div>
+ <div class="card week-card"><div class="section-heading"><div><div class="eyebrow">TON ORGANISATION</div><h2>La semaine en bref</h2></div><span class="week-mark">7 JOURS</span></div><div id="weekPlan"></div></div>
+ <div class="quick-actions"><button class="ghost" onclick="go('workout')">＋ Noter une séance</button><button class="ghost" onclick="go('progress')">↗ Ma progression</button></div>
 </section>
 <section id="program" class="hide">
  <div class="eyebrow">PROGRAMME ADAPTATIF</div><h1>Les séances prévues</h1>
@@ -84,7 +134,7 @@ footer{text-align:center;color:#718794;font-size:10px;padding:14px}.actions{disp
  <div class="card"><div class="eyebrow">RETOUR DU COACH</div><h2 id="adviceTitle">On ajuste selon tes sensations.</h2><p class="muted" id="adviceText">Enregistre ton état pour obtenir une recommandation.</p><div class="notice" id="nextStep">La régularité et la récupération passent avant la quantité.</div></div>
  <div class="card"><h2>Comment le coach décide</h2><p class="muted">ATHLETIX analyse les données enregistrées sur ton appareil : séances, répétitions, effort ressenti, fatigue, sommeil et hockey. Il adapte le programme avec des règles automatiques. Ce n'est pas une IA connectée à Internet et cela ne remplace pas ton entraîneur.</p></div>
 </section>
-<footer>ATHLETIX 3.2 · Tes données restent sur ton appareil</footer>
+<footer>ATHLETIX 3.3 · Tes données restent sur ton appareil</footer>
 </main>
 <nav class="tabs">
  <button class="tab active" data-page="home" onclick="go('home')">⌂<br>Accueil</button>
@@ -130,7 +180,11 @@ function render(){let w=latestWell();document.getElementById('sessionsCount').te
 function drawChart(){let c=document.getElementById('chart');if(!c)return;let ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);let days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);days.push(d)}let vals=days.map(d=>data.entries.filter(e=>new Date(e.iso).toDateString()===d.toDateString()).reduce((n,e)=>n+e.sets,0)),max=Math.max(2,...vals);ctx.font='12px system-ui';ctx.textAlign='center';days.forEach((d,i)=>{let x=45+i*82,b=vals[i]/max*115;ctx.fillStyle='#ff3038';ctx.fillRect(x-13,145-b,26,b);ctx.fillStyle='#9aadb8';ctx.fillText(['D','L','M','M','J','V','S'][d.getDay()],x,169);if(vals[i])ctx.fillText(String(vals[i]),x,135-b)})}
 function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='athletix-3-sauvegarde.json';a.click();URL.revokeObjectURL(u)}
 function importData(ev){let f=ev.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{try{let d=JSON.parse(reader.result);if(!Array.isArray(d.entries)||!Array.isArray(d.sessions)||!Array.isArray(d.wellness))throw 0;data=d;save();render();alert('Sauvegarde importée.')}catch(e){alert('Ce fichier ne semble pas être une sauvegarde ATHLETIX valide.')}};reader.readAsText(f)}
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if('serviceWorker'in navigator){
+ let athletixRefreshing=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(athletixRefreshing)return;athletixRefreshing=true;window.location.reload()});
+ window.addEventListener('load',async()=>{try{const registration=await navigator.serviceWorker.register('./sw.js?v=3.3',{updateViaCache:'none'});await registration.update()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
+}
 render();
 </script>
 </body></html>
