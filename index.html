@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09090b">
-<meta name="application-name" content="ATHLETIX 4.3.1">
-<link rel="manifest" href="manifest.webmanifest?v=4.3.1">
+<meta name="application-name" content="ATHLETIX 4.3.2">
+<link rel="manifest" href="manifest.webmanifest?v=4.3.2">
 <link rel="icon" href="athletix-37.svg?v=37" type="image/svg+xml">
-<title>ATHLETIX 4.3.1</title>
+<title>ATHLETIX 4.3.2</title>
 <style>
 :root{color-scheme:dark;--bg:#09090b;--panel:#151518;--panel2:#202024;--line:#333338;--text:#f5f5f6;--muted:#a1a1aa;--mint:#ff3038;--blue:#ff777d;--orange:#ff9b72;--red:#ff4b52}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:0 0 calc(82px + env(safe-area-inset-bottom))}
@@ -129,7 +129,7 @@ header{border-bottom-color:#512126;background:linear-gradient(90deg,#09090bf7,#1
 .tab.active{background:linear-gradient(135deg,#50151b,#2c1013);color:#fff;box-shadow:inset 0 0 0 1px #793038}
 button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
 @media(min-width:600px){.performance-grid strong{font-size:29px}}
-/* ATHLETIX 4.3.1 — mode entraînement guidé */
+/* ATHLETIX 4.3.2 — mode entraînement guidé */
 .guided-workout{border-color:#713039;background:linear-gradient(150deg,#241417,#141416)}
 .guided-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .guided-bar{margin:13px 0 17px;height:8px;background:#383037}
@@ -142,11 +142,12 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
 .guided-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 8px}
 .guided-actions button{min-width:0}
 .guided-complete{text-align:center;padding:12px 0}
+.session-clock{margin:12px 0;padding:13px;border:1px solid #633039;border-radius:13px;background:#170f11;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.session-clock strong{font-size:30px;font-variant-numeric:tabular-nums;color:#ff6269;letter-spacing:1px}.session-clock .small{width:100%}
 .guided-complete strong{display:block;font-size:24px;color:#ff6269;margin:8px 0}
 </style>
 </head>
 <body>
-<header><div class="brand"><span class="brand-mark" role="img" aria-label="Logo ATHLETIX"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 18h25M5 29h31M8 40h25" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="45" cy="31" r="11" fill="#fff"/><path d="M39 31h12" stroke="#e50919" stroke-width="3" stroke-linecap="round"/><path d="M18 51h29" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></span> ATHLETIX <span class="version">4.3.1</span></div><div class="sub">TON ESPACE D’ENTRAÎNEMENT</div></header>
+<header><div class="brand"><span class="brand-mark" role="img" aria-label="Logo ATHLETIX"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 18h25M5 29h31M8 40h25" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="45" cy="31" r="11" fill="#fff"/><path d="M39 31h12" stroke="#e50919" stroke-width="3" stroke-linecap="round"/><path d="M18 51h29" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></span> ATHLETIX <span class="version">4.3.2</span></div><div class="sub">TON ESPACE D’ENTRAÎNEMENT</div></header>
 <main>
 <section id="home">
  <div class="home-intro"><div class="eyebrow">TON ESPACE · SAISON 2026</div><p class="home-greeting">Bienvenue sur ATHLETIX.</p></div>
@@ -187,6 +188,7 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
 </section>
 <section id="workout" class="hide">
  <div class="eyebrow">CARNET D'ENTRAÎNEMENT</div><h1>Mes séances</h1>
+ <div class="card session-status-card"><h2>Séance en cours</h2><select id="sessionType"><option>Mardi — Séance A</option><option>Jeudi — Séance B</option><option>Autre entraînement</option><option>Hockey</option></select><button id="manualStartBtn" onclick="startSession()">Démarrer une séance</button><p class="muted" id="activeSession">Aucune séance en cours.</p><div id="sessionClockPanel" class="session-clock hide"><span class="eyebrow">TEMPS ÉCOULÉ</span><strong id="sessionClock">00:00</strong><span class="small">Chronomètre de la séance</span></div><button id="finishBtn" class="secondary hide" onclick="finishSession()">Terminer et enregistrer</button></div>
  <div id="guidedWorkout" class="card guided-workout hide">
   <div class="guided-top"><span class="eyebrow">MODE ENTRAÎNEMENT · GUIDÉ</span><span id="guidedProgress" class="tag">Exercice 1/7</span></div>
   <div class="bar guided-bar"><i id="guidedBar" style="width:0%"></i></div>
@@ -195,7 +197,6 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
   <div class="guided-actions"><button id="guidedDone" onclick="completeGuidedSet()">Valider la série</button><button class="secondary" onclick="skipGuidedExercise()">Passer l’exercice</button></div>
   <p class="small">Garde une technique propre. Si tu ressens une douleur, arrête l’exercice et préviens un adulte ou ton entraîneur.</p>
  </div>
- <div class="card"><h2>Séance en cours</h2><select id="sessionType"><option>Mardi — Séance A</option><option>Jeudi — Séance B</option><option>Autre entraînement</option><option>Hockey</option></select><button onclick="startSession()">Démarrer une séance</button><p class="muted" id="activeSession">Aucune séance en cours.</p><button id="finishBtn" class="secondary hide" onclick="finishSession()">Terminer et enregistrer</button></div>
  <div class="card"><h2>Ajouter ce que tu as fait</h2><label>Exercice</label><input id="exercise" list="exerciseList" placeholder="Ex. rowing avec haltère"><datalist id="exerciseList"><option>Squat au poids du corps</option><option>Fente arrière</option><option>Pompes inclinées</option><option>Rowing avec haltère</option><option>Tirage avec bande</option><option>Pont fessier</option><option>Dead bug</option><option>Gainage</option><option>Développé avec haltères</option><option>Tractions assistées</option><option>Équilibre sur une jambe</option></datalist>
  <div class="row"><div><label>Séries</label><input id="sets" type="number" min="1" max="10" value="2"></div><div><label>Répétitions</label><input id="reps" type="number" min="1" max="40" value="10"></div></div>
  <div class="row"><div><label>Charge totale (kg, si utilisée)</label><input id="load" type="number" min="0" max="100" step=".5" value="0"></div><div><label>Effort ressenti</label><select id="effort"><option value="easy">Facile</option><option value="ok" selected>Bien maîtrisé</option><option value="hard">Difficile</option></select></div></div>
@@ -204,7 +205,7 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
  <div class="card"><h2>Historique des séances</h2><div id="sessionHistory" class="muted">Aucune séance terminée.</div></div>
 </section>
 <section id="library" class="hide">
- <div class="eyebrow">ATHLETIX 4.3.1 · EXERCICES & ANATOMIE</div><h1>Bibliothèque</h1>
+ <div class="eyebrow">ATHLETIX 4.3.2 · EXERCICES & ANATOMIE</div><h1>Bibliothèque</h1>
  <div class="card">
   <div class="lib-switch">
    <button id="libExercisesTab" class="active" onclick="setLibraryMode('exercises')">Exercices</button>
@@ -252,7 +253,7 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
  <div class="card"><div class="eyebrow">PLAN DE JEU · DÉFENSE + MILIEU</div><h2>Le détail hockey du jour</h2><p class="muted" id="hockeyFocus">Le coach relie tes séances de renforcement à tes besoins sur le terrain.</p></div>
  <div class="card"><h2>Ce que le coach a pris en compte</h2><div id="coachFactors" class="muted">Tes dernières séances et ton état du jour seront résumés ici.</div></div><div class="card"><h2>Comment le coach décide</h2><p class="muted">ATHLETIX analyse les données enregistrées sur ton appareil : séances, répétitions, effort ressenti, fatigue, sommeil et hockey. Il adapte le programme avec des règles automatiques. Ce n'est pas une IA connectée à Internet et cela ne remplace pas ton entraîneur.</p></div>
 </section>
-<footer>ATHLETIX 4.3.1 · Tes données restent sur ton appareil</footer>
+<footer>ATHLETIX 4.3.2 · Tes données restent sur ton appareil</footer>
 </main>
 <nav class="tabs">
  <button class="tab active" data-page="home" onclick="go('home')">⌂<br>Accueil</button>
@@ -276,7 +277,7 @@ function recentEntries(days=7){return data.entries.filter(e=>e.date&&daysAgo(e.d
 function recentSessions(days=7){return data.sessions.filter(s=>s.date&&daysAgo(s.date)>=0&&daysAgo(s.date)<days)}
 function recentHockeyDays(days=7){let dates=new Set();data.wellness.filter(w=>w.hockey&&w.hockey!=='no'&&daysAgo(w.date)>=0&&daysAgo(w.date)<days).forEach(w=>dates.add(w.date));data.sessions.filter(x=>/hockey|match/i.test(x.type||'')&&daysAgo(x.date)>=0&&daysAgo(x.date)<days).forEach(x=>dates.add(x.date));return dates.size}
 function go(id){document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hide',s.id!==id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===id));render()}
-let guided=null,guidedTimerHandle=null,guidedSeconds=60;
+let guided=null,guidedTimerHandle=null,guidedSeconds=60,sessionClockHandle=null;
 function beginPlanned(name){document.getElementById('sessionType').value=name;go('workout');startGuidedSession(name)}
 function startGuidedSession(name){
  if(active){alert('Une séance est déjà en cours.');return}
@@ -294,7 +295,10 @@ function startGuidedSession(name){
  active={id:Date.now(),type:name,start:new Date().toISOString()};
  guided={exercises,index:0,effort:'ok',load:0,startedAt:Date.now()};
  document.getElementById('activeSession').textContent='En cours : '+active.type;
+ document.getElementById('manualStartBtn').classList.add('hide');
  document.getElementById('finishBtn').classList.remove('hide');
+ document.getElementById('sessionClockPanel').classList.remove('hide');
+ startSessionClock();
  document.getElementById('guidedWorkout').classList.remove('hide');
  renderGuidedExercise();
 }
@@ -341,14 +345,21 @@ function renderGuidedComplete(){
  document.getElementById('guidedDone').classList.add('hide');
  document.querySelector('.guided-actions button.secondary').classList.add('hide');
 }
-function startSession(){if(active){alert('Une séance est déjà en cours.');return}active={id:Date.now(),type:document.getElementById('sessionType').value,start:new Date().toISOString()};document.getElementById('activeSession').textContent='En cours : '+active.type;document.getElementById('finishBtn').classList.remove('hide')}
+function formatDuration(seconds){const s=Math.max(0,Math.floor(seconds||0));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function updateSessionClock(){if(!active)return;const start=Date.parse(active.start);const el=document.getElementById('sessionClock');if(el&&Number.isFinite(start))el.textContent=formatDuration((Date.now()-start)/1000)}
+function startSessionClock(){clearInterval(sessionClockHandle);updateSessionClock();sessionClockHandle=setInterval(updateSessionClock,1000)}
+function startSession(){if(active){alert('Une séance est déjà en cours.');return}active={id:Date.now(),type:document.getElementById('sessionType').value,start:new Date().toISOString()};document.getElementById('activeSession').textContent='En cours : '+active.type;document.getElementById('manualStartBtn').classList.add('hide');document.getElementById('sessionClockPanel').classList.remove('hide');document.getElementById('finishBtn').classList.remove('hide');startSessionClock()}
 function finishSession(){
  if(!active)return;
  clearInterval(guidedTimerHandle);guidedTimerHandle=null;
+ clearInterval(sessionClockHandle);sessionClockHandle=null;
+ const durationSeconds=Math.max(0,Math.floor((Date.now()-Date.parse(active.start))/1000));
  const count=data.entries.filter(e=>e.sessionId===active.id).length;
- data.sessions.unshift({id:active.id,type:active.type,date:today(),entries:count});
+ data.sessions.unshift({id:active.id,type:active.type,date:today(),entries:count,durationSeconds});
  save();active=null;guided=null;
- document.getElementById('activeSession').textContent='Séance terminée et enregistrée.';
+ document.getElementById('activeSession').textContent='Séance terminée et enregistrée · '+formatDuration(durationSeconds);
+ document.getElementById('manualStartBtn').classList.remove('hide');
+ document.getElementById('sessionClockPanel').classList.add('hide');
  document.getElementById('finishBtn').classList.add('hide');
  document.getElementById('guidedWorkout').classList.add('hide');
  document.getElementById('guidedDone').classList.remove('hide');
@@ -371,7 +382,7 @@ function exerciseFeedback(name){
  if(last.effort==='easy')return {sets:'2 séries maîtrisées',note:'La dernière séance semblait confortable : consolide la technique avant de changer quoi que ce soit.'};
  return {sets:'2 séries maîtrisées',note:'On garde le même repère et on observe tes sensations.'};
 }
-function adaptedPlan(which){let r=readiness(),base=plans[which];if(r.level==='pain')return [['Récupération et avis adulte','Pas de renforcement','Évite tout mouvement douloureux']];if(r.level==='easy')return base.slice(0,3).map(x=>[x[0],'1 série très facile',x[2]+' · priorité à la fraîcheur pour le hockey']);if(r.level==='normal'&&latestWell()?.nextMatch==='2days')return base.slice(0,4).map(x=>[x[0],'1 série maîtrisée',x[2]+' · séance courte, garde de la fraîcheur']);let prior=data.entries.filter(e=>e.exercise&&e.date&&daysAgo(e.date)<21),hard=prior.filter(e=>e.effort==='hard').length;if(hard>=3)return base.slice(0,4).map(x=>[x[0],'1 série facile',x[2]+' · on consolide avant d’augmenter']);return base.map(x=>{let f=exerciseFeedback(x[0]);return [x[0],f.sets,x[2]+' · '+f.note]})}
+function adaptedPlan(which){let r=readiness(),base=plans[which];if(r.level==='pain')return [['Récupération et avis adulte','Pas de renforcement','Évite tout mouvement douloureux']];if(r.level==='easy')return base.map(x=>[x[0],'1 série très facile',x[2]+' · volume réduit pour préserver la fraîcheur']);if(r.level==='normal'&&latestWell()?.nextMatch==='2days')return base.map(x=>[x[0],'1 série maîtrisée',x[2]+' · séance courte, garde de la fraîcheur']);let prior=data.entries.filter(e=>e.exercise&&e.date&&daysAgo(e.date)<21),hard=prior.filter(e=>e.effort==='hard').length;if(hard>=3)return base.map(x=>[x[0],'1 série facile',x[2]+' · on consolide avant d’augmenter']);return base.map(x=>{let f=exerciseFeedback(x[0]);return [x[0],f.sets,x[2]+' · '+f.note]})}
 function renderPlan(){let r=readiness();document.getElementById('readinessTag').textContent=r.label;document.getElementById('programReason').textContent=r.reason;document.getElementById('programTitle').textContent=r.level==='pain'?'Priorité à la récupération':r.level==='easy'?'On allège un peu':'Un programme à ton rythme';['A','B'].forEach(k=>{let el=document.getElementById(k==='A'?'tuesdayPlan':'thursdayPlan');el.innerHTML=adaptedPlan(k).map(x=>`<div class="exercise"><b>${esc(x[0])}</b><div class="meta">${esc(x[1])} · ${esc(x[2])}</div></div>`).join('')})}
 function coachAdvice(){let r=readiness(),title='On garde le cap.',txt=r.reason,step='Sur le terrain, cherche des appuis stables, une posture basse confortable et des déplacements contrôlés. La qualité passe avant la vitesse.';let weekEntries=recentEntries(7),weekSessions=recentSessions(7),hockeyDays=recentHockeyDays(7),hardCount=weekEntries.filter(e=>e.effort==='hard').length;let factors=document.getElementById('coachFactors');if(factors)factors.textContent='Sur 7 jours : '+weekSessions.length+' séance(s) terminée(s), '+weekEntries.reduce((n,e)=>n+e.sets,0)+' séries notées, '+hockeyDays+' jour(s) de hockey et '+hardCount+' entrée(s) jugée(s) difficile(s).';let latest=data.entries[0];if(latest&&r.level==='normal'){let f=exerciseFeedback(latest.exercise);txt+=' Dernier repère pour '+latest.exercise+' : '+f.note;}if(r.level==='pain'){title='On ne force pas avec une douleur.';txt='Évite les mouvements douloureux et parle-en à un parent, ton entraîneur ou un professionnel de santé. Le programme ne passe pas avant ta santé.';step='Pas de séance de renforcement sur la zone douloureuse. Préviens ton entraîneur.'}else if(r.level==='easy'){title='On garde les jambes fraîches.';step='Pas de séance intense aujourd’hui. Si tu as un match demain, laisse les efforts rapides et les consignes tactiques à ton entraînement encadré.'}else if(r.level==='ready'){title='Tu sembles disponible pour travailler.';step='Mouvements propres, appuis contrôlés et gainage stable. Termine chaque série en gardant plusieurs répétitions en réserve.'}let focus='Pour tes deux postes : en défense, priorité aux appuis stables, au freinage contrôlé, au placement et aux relances. Au milieu, priorité à l’endurance de match, aux déplacements répétés, aux changements de direction et à la récupération entre les efforts. Le travail physique doit soutenir les deux rôles sans accumuler de fatigue inutile.';if(latestWell()?.nextMatch==='tomorrow')focus='Match demain : priorité à la fraîcheur, au sommeil et à la préparation habituelle avec ton équipe. Pas besoin d’ajouter une séance physique.';else if(latestWell()?.nextMatch==='2days')focus='Match dans 2 jours : garde une charge légère. Travaille la qualité des appuis et la mobilité sans chercher à fatiguer les jambes.';else if(hockeyDays>=3)focus='Semaine déjà chargée en hockey : le meilleur progrès aujourd’hui peut être la récupération. Garde tes jambes disponibles.';else if(r.level==='pain')focus='La santé passe avant le hockey. Ne cherche pas à compenser une gêne : parle-en à ton parent et à ton entraîneur.';document.getElementById('adviceTitle').textContent=title;document.getElementById('adviceText').textContent=txt;document.getElementById('nextStep').textContent=step;document.getElementById('hockeyFocus').textContent=focus;document.getElementById('coachHeadline').textContent=title;document.getElementById('coachSummary').textContent=txt}
 function renderWeek(){let target=document.getElementById('weekPlan');if(!target)return;let items=[['Lundi','Hockey ou repos selon ton club'],['Mardi','Renforcement · Séance A'],['Mercredi','Hockey ou récupération'],['Jeudi','Renforcement · Séance B'],['Vendredi','Repos ou activation légère avant match'],['Samedi','Match ou hockey selon calendrier'],['Dimanche','Récupération']];document.getElementById('weekPlan').innerHTML=items.map(x=>`<div class="item"><b>${x[0]}</b><span class="muted"> — ${x[1]}</span></div>`).join('')}
@@ -694,7 +705,7 @@ function importData(ev){let f=ev.target.files[0];if(!f)return;let reader=new Fil
 if('serviceWorker'in navigator){
  let athletixRefreshing=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(athletixRefreshing)return;athletixRefreshing=true;window.location.reload()});
- window.addEventListener('load',async()=>{try{const registration=await navigator.serviceWorker.register('./sw.js?v=4.3.1',{updateViaCache:'none'});await registration.update()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
+ window.addEventListener('load',async()=>{try{const registration=await navigator.serviceWorker.register('./sw.js?v=4.3.2',{updateViaCache:'none'});await registration.update()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
 }
 loadExerciseLibrary();
 render();
