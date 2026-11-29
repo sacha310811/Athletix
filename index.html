@@ -277,7 +277,7 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
  <button class="tab active" data-page="home" onclick="go('home')">⌂<br>Accueil</button>
  <button class="tab" data-page="program" onclick="go('program')">▤<br>Programme</button>
  <button class="tab" data-page="workout" onclick="go('workout')">＋<br>Séance</button>
- <button class="tab" data-page="calendar" onclick="go(\'calendar\')">▦<br>Agenda</button><button class="tab" data-page="library" onclick="go(\'library\')">▤<br>Exos</button>
+ <button class="tab" data-page="calendar" onclick="go('calendar')">▦<br>Agenda</button><button class="tab" data-page="library" onclick="go('library')">▤<br>Exos</button>
  <button class="tab" data-page="progress" onclick="go('progress')">↗<br>Progrès</button>
  <button class="tab" data-page="coach" onclick="go('coach')">✦<br>Coach</button>
 </nav>
@@ -774,7 +774,7 @@ function drawChart(days=progressDays,entries=recentEntries(days),sessions=recent
  if(caption)caption.textContent=days===7?'Par jour':'Par semaine';
 }
 function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='athletix-3-sauvegarde.json';a.click();URL.revokeObjectURL(u)}
-function importData(ev){let f=ev.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{try{let d=JSON.parse(reader.result);if(!Array.isArray(d.entries)||!Array.isArray(d.sessions)||!Array.isArray(d.wellness))throw 0;data=d;save();render();alert('Sauvegarde importée.')}catch(e){alert('Ce fichier ne semble pas être une sauvegarde ATHLETIX valide.')}};reader.readAsText(f)}
+function importData(ev){let f=ev.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{try{let d=JSON.parse(reader.result);if(!Array.isArray(d.entries)||!Array.isArray(d.sessions)||!Array.isArray(d.wellness))throw 0;data=d;if(!Array.isArray(data.calendarEvents))data.calendarEvents=[];save();render();alert('Sauvegarde importée.')}catch(e){alert('Ce fichier ne semble pas être une sauvegarde ATHLETIX valide.')}};reader.readAsText(f)}
 if('serviceWorker'in navigator){
  let athletixRefreshing=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(athletixRefreshing)return;athletixRefreshing=true;window.location.reload()});
