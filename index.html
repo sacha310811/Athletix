@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09090b">
-<meta name="application-name" content="ATHLETIX 4.3.2">
-<link rel="manifest" href="manifest.webmanifest?v=4.3.2">
+<meta name="application-name" content="ATHLETIX 4.3.3">
+<link rel="manifest" href="manifest.webmanifest?v=4.3.3">
 <link rel="icon" href="athletix-37.svg?v=37" type="image/svg+xml">
-<title>ATHLETIX 4.3.2</title>
+<title>ATHLETIX 4.3.3</title>
 <style>
 :root{color-scheme:dark;--bg:#09090b;--panel:#151518;--panel2:#202024;--line:#333338;--text:#f5f5f6;--muted:#a1a1aa;--mint:#ff3038;--blue:#ff777d;--orange:#ff9b72;--red:#ff4b52}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:0 0 calc(82px + env(safe-area-inset-bottom))}
@@ -129,7 +129,18 @@ header{border-bottom-color:#512126;background:linear-gradient(90deg,#09090bf7,#1
 .tab.active{background:linear-gradient(135deg,#50151b,#2c1013);color:#fff;box-shadow:inset 0 0 0 1px #793038}
 button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
 @media(min-width:600px){.performance-grid strong{font-size:29px}}
-/* ATHLETIX 4.3.2 — mode entraînement guidé */
+/* ATHLETIX 4.3.3 — statistiques et progression */
+.progress-filter{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px}
+.progress-filter>div{display:grid;gap:4px;min-width:0}.progress-filter b{font-size:12px}
+.progress-filter select{width:auto;min-width:145px;margin:0;padding:9px 10px;font-size:11px}
+.progress-kpis{margin-top:10px}
+.progress-kpis .stat{min-height:91px;padding:11px}
+.progress-kpis .stat strong{font-size:25px}
+.progress-chart-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.progress-chart-head h2{margin:0}
+#chart{display:block;width:100%;height:180px;margin-top:8px}
+@media(max-width:370px){.progress-filter{align-items:flex-start;flex-direction:column}.progress-filter select{width:100%}.progress-kpis .stat strong{font-size:22px}}
+/* ATHLETIX 4.3.3 — mode entraînement guidé */
 .guided-workout{border-color:#713039;background:linear-gradient(150deg,#241417,#141416)}
 .guided-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .guided-bar{margin:13px 0 17px;height:8px;background:#383037}
@@ -205,7 +216,7 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
  <div class="card"><h2>Historique des séances</h2><div id="sessionHistory" class="muted">Aucune séance terminée.</div></div>
 </section>
 <section id="library" class="hide">
- <div class="eyebrow">ATHLETIX 4.3.2 · EXERCICES & ANATOMIE</div><h1>Bibliothèque</h1>
+ <div class="eyebrow">ATHLETIX 4.3.3 · EXERCICES & ANATOMIE</div><h1>Bibliothèque</h1>
  <div class="card">
   <div class="lib-switch">
    <button id="libExercisesTab" class="active" onclick="setLibraryMode('exercises')">Exercices</button>
@@ -225,8 +236,15 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
 </section>
 <section id="progress" class="hide">
  <div class="eyebrow">TES REPÈRES</div><h1>Ta progression</h1>
- <div class="grid"><div class="stat"><strong id="totalVolume">0</strong><span>Volume suivi (kg × reps)</span></div><div class="stat"><strong id="exerciseCount">0</strong><span>Exercices différents</span></div></div>
- <div class="card" style="margin-top:12px"><h2>Activité des 7 derniers jours</h2><canvas id="chart" width="600" height="180"></canvas><p class="small">Un aperçu de tes séries enregistrées, pas une note de performance.</p></div>
+ <div class="card progress-filter"><div><b>Vue d’ensemble</b><span class="small">Choisis la période à analyser</span></div><select id="statsRange" aria-label="Période des statistiques" onchange="progressDays=Number(this.value);renderProgressDashboard()"><option value="7">7 derniers jours</option><option value="28" selected>28 derniers jours</option><option value="90">90 derniers jours</option></select></div>
+ <div class="grid progress-kpis">
+  <div class="stat"><strong id="progressSessions">0</strong><span>Séances terminées</span></div>
+  <div class="stat"><strong id="progressSets">0</strong><span>Séries enregistrées</span></div>
+  <div class="stat"><strong id="progressDays">0</strong><span>Jours actifs</span></div>
+  <div class="stat"><strong id="progressMinutes">0</strong><span>Minutes de renforcement</span></div>
+ </div>
+ <div class="grid" style="margin-top:9px"><div class="stat"><strong id="totalVolume">0</strong><span>Volume suivi (kg × reps)</span></div><div class="stat"><strong id="exerciseCount">0</strong><span>Exercices différents</span></div></div>
+ <div class="card" style="margin-top:12px"><div class="progress-chart-head"><h2 id="chartTitle">Séries enregistrées</h2><span class="small" id="chartCaption">Par semaine</span></div><canvas id="chart" width="600" height="180"></canvas><p class="small">Ce graphique compte les séries que tu as enregistrées. Il montre ta régularité, pas une note de performance.</p></div>
  
  <div class="card muscle-card">
   <div class="muscle-head"><h2>Carte anatomique</h2><span class="tag">Avant + arrière</span></div>
@@ -253,7 +271,7 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
  <div class="card"><div class="eyebrow">PLAN DE JEU · DÉFENSE + MILIEU</div><h2>Le détail hockey du jour</h2><p class="muted" id="hockeyFocus">Le coach relie tes séances de renforcement à tes besoins sur le terrain.</p></div>
  <div class="card"><h2>Ce que le coach a pris en compte</h2><div id="coachFactors" class="muted">Tes dernières séances et ton état du jour seront résumés ici.</div></div><div class="card"><h2>Comment le coach décide</h2><p class="muted">ATHLETIX analyse les données enregistrées sur ton appareil : séances, répétitions, effort ressenti, fatigue, sommeil et hockey. Il adapte le programme avec des règles automatiques. Ce n'est pas une IA connectée à Internet et cela ne remplace pas ton entraîneur.</p></div>
 </section>
-<footer>ATHLETIX 4.3.2 · Tes données restent sur ton appareil</footer>
+<footer>ATHLETIX 4.3.3 · Tes données restent sur ton appareil</footer>
 </main>
 <nav class="tabs">
  <button class="tab active" data-page="home" onclick="go('home')">⌂<br>Accueil</button>
@@ -698,14 +716,67 @@ function renderAthletixOverview(){
  const note=document.getElementById('homePerformanceNote');
  if(note)note.textContent=sessions.length===0&&sets===0&&hockey===0?'Ajoute tes séances et tes activités de hockey pour suivre ta semaine.':'Sur les 7 derniers jours : '+sessions.length+' séance(s) enregistrée(s), '+sets+' séries et '+hockey+' jour(s) de hockey renseigné(s).';
 }
-function render(){let w=latestWell();renderAthletixOverview();document.getElementById('sessionsCount').textContent=data.sessions.length;document.getElementById('setsCount').textContent=data.entries.reduce((n,e)=>n+e.sets,0);document.getElementById('sleepStat').textContent=w&&w.sleep?w.sleep+' h':'—';let weekStart=new Date();weekStart.setDate(weekStart.getDate()-6);let activeDays=new Set(data.entries.filter(e=>new Date(e.iso)>=weekStart).map(e=>e.date));data.sessions.filter(s=>new Date(s.date)>=weekStart).forEach(s=>activeDays.add(s.date));document.getElementById('streakStat').textContent=activeDays.size;document.getElementById('entriesList').innerHTML=data.entries.slice(0,12).map(e=>`<div class="item"><b>${esc(e.exercise)}</b><div class="muted">${e.sets} séries · ${e.reps} reps · ${e.load} kg · effort : ${e.effort==='easy'?'facile':e.effort==='hard'?'difficile':'maîtrisé'} · ${e.date}</div></div>`).join('')||'Rien d’enregistré pour le moment.';document.getElementById('sessionHistory').innerHTML=data.sessions.slice(0,10).map(s=>`<div class="item"><b>${esc(s.type)}</b><div class="muted">${s.date} · ${s.entries} séries enregistrées</div></div>`).join('')||'Aucune séance terminée.';let vol=data.entries.reduce((n,e)=>n+e.sets*e.reps*e.load,0);document.getElementById('totalVolume').textContent=Math.round(vol).toLocaleString('fr-BE');let groups={};data.entries.forEach(e=>{groups[e.exercise]=(groups[e.exercise]||0)+1});document.getElementById('exerciseCount').textContent=Object.keys(groups).length;document.getElementById('exerciseStats').innerHTML=Object.entries(groups).map(([k,v])=>{let history=data.entries.filter(e=>e.exercise===k).slice(0,2),latest=history[0],previous=history[1],status=latest?(latest.effort==='hard'?'À alléger':latest.effort==='easy'?'Confortable':'Maîtrisé'):'—';return `<div class="item"><b>${esc(k)}</b><div class="muted">${v} entrées · dernier effort : ${status}${previous&&latest?' · précédent : '+previous.reps+' reps':''}</div></div>`}).join('')||'Enregistre quelques séries pour voir tes repères.';let loadEl=document.getElementById('loadSummary');if(loadEl){let re=recentEntries(7),rs=recentSessions(7),hd=recentHockeyDays(7),sets=re.reduce((n,e)=>n+e.sets,0);loadEl.textContent=rs.length+' séance(s) terminée(s), '+hd+' jour(s) de hockey renseigné(s) et '+sets+' séries notées sur les 7 derniers jours. '+(readiness().level==='easy'?'Le coach recommande de garder une semaine légère.':'Le coach surveille cette charge avec tes sensations.')}if(w){document.getElementById('fatigue').value=w.fatigue;document.getElementById('sleep').value=w.sleep||'';document.getElementById('pain').value=w.pain;document.getElementById('hockey').value=w.hockey;document.getElementById('nextMatch').value=w.nextMatch||'none'}renderPlan();coachAdvice();renderWeek();drawChart();renderMuscles();renderLibrary()}
-function drawChart(){let c=document.getElementById('chart');if(!c)return;let ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);let days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);days.push(d)}let vals=days.map(d=>data.entries.filter(e=>new Date(e.iso).toDateString()===d.toDateString()).reduce((n,e)=>n+e.sets,0)),max=Math.max(2,...vals);ctx.font='12px system-ui';ctx.textAlign='center';days.forEach((d,i)=>{let x=45+i*82,b=vals[i]/max*115;ctx.fillStyle='#ff3038';ctx.fillRect(x-13,145-b,26,b);ctx.fillStyle='#9aadb8';ctx.fillText(['D','L','M','M','J','V','S'][d.getDay()],x,169);if(vals[i])ctx.fillText(String(vals[i]),x,135-b)})}
+function render(){let w=latestWell();renderAthletixOverview();document.getElementById('sessionsCount').textContent=data.sessions.length;document.getElementById('setsCount').textContent=data.entries.reduce((n,e)=>n+e.sets,0);document.getElementById('sleepStat').textContent=w&&w.sleep?w.sleep+' h':'—';let weekStart=new Date();weekStart.setDate(weekStart.getDate()-6);let activeDays=new Set(data.entries.filter(e=>new Date(e.iso)>=weekStart).map(e=>e.date));data.sessions.filter(s=>new Date(s.date)>=weekStart).forEach(s=>activeDays.add(s.date));document.getElementById('streakStat').textContent=activeDays.size;document.getElementById('entriesList').innerHTML=data.entries.slice(0,12).map(e=>`<div class="item"><b>${esc(e.exercise)}</b><div class="muted">${e.sets} séries · ${e.reps} reps · ${e.load} kg · effort : ${e.effort==='easy'?'facile':e.effort==='hard'?'difficile':'maîtrisé'} · ${e.date}</div></div>`).join('')||'Rien d’enregistré pour le moment.';document.getElementById('sessionHistory').innerHTML=data.sessions.slice(0,10).map(s=>`<div class="item"><b>${esc(s.type)}</b><div class="muted">${s.date} · ${s.entries} séries enregistrées</div></div>`).join('')||'Aucune séance terminée.';let vol=data.entries.reduce((n,e)=>n+e.sets*e.reps*e.load,0);document.getElementById('totalVolume').textContent=Math.round(vol).toLocaleString('fr-BE');let groups={};data.entries.forEach(e=>{groups[e.exercise]=(groups[e.exercise]||0)+1});document.getElementById('exerciseCount').textContent=Object.keys(groups).length;document.getElementById('exerciseStats').innerHTML=Object.entries(groups).map(([k,v])=>{let history=data.entries.filter(e=>e.exercise===k).slice(0,2),latest=history[0],previous=history[1],status=latest?(latest.effort==='hard'?'À alléger':latest.effort==='easy'?'Confortable':'Maîtrisé'):'—';return `<div class="item"><b>${esc(k)}</b><div class="muted">${v} entrées · dernier effort : ${status}${previous&&latest?' · précédent : '+previous.reps+' reps':''}</div></div>`}).join('')||'Enregistre quelques séries pour voir tes repères.';let loadEl=document.getElementById('loadSummary');if(loadEl){let re=recentEntries(7),rs=recentSessions(7),hd=recentHockeyDays(7),sets=re.reduce((n,e)=>n+e.sets,0);loadEl.textContent=rs.length+' séance(s) terminée(s), '+hd+' jour(s) de hockey renseigné(s) et '+sets+' séries notées sur les 7 derniers jours. '+(readiness().level==='easy'?'Le coach recommande de garder une semaine légère.':'Le coach surveille cette charge avec tes sensations.')}if(w){document.getElementById('fatigue').value=w.fatigue;document.getElementById('sleep').value=w.sleep||'';document.getElementById('pain').value=w.pain;document.getElementById('hockey').value=w.hockey;document.getElementById('nextMatch').value=w.nextMatch||'none'}renderPlan();coachAdvice();renderWeek();renderProgressDashboard();renderMuscles();renderLibrary()}
+let progressDays=28;
+function renderProgressDashboard(){
+ const days=progressDays||28,entries=recentEntries(days),sessions=recentSessions(days);
+ const sets=entries.reduce((n,e)=>n+(Number(e.sets)||0),0);
+ const activeDates=new Set([...entries.map(e=>e.date),...sessions.map(s=>s.date)].filter(Boolean));
+ const minutes=Math.round(sessions.reduce((n,s)=>n+(Number(s.durationSeconds)||0),0)/60);
+ const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value};
+ put('progressSessions',sessions.length);put('progressSets',sets);put('progressDays',activeDates.size);put('progressMinutes',minutes);
+ const volume=data.entries.reduce((n,e)=>n+(Number(e.sets)||0)*(Number(e.reps)||0)*(Number(e.load)||0),0);
+ put('totalVolume',Math.round(volume).toLocaleString('fr-BE'));
+ const groups={};entries.forEach(e=>{const name=e.exercise||'Exercice';(groups[name]||(groups[name]=[])).push(e)});
+ put('exerciseCount',Object.keys(groups).length);
+ const stats=document.getElementById('exerciseStats');
+ if(stats){
+  const rows=Object.entries(groups).sort((a,b)=>b[1].length-a[1].length).map(([name,list])=>{
+   const ordered=list.slice().sort((a,b)=>String(b.iso||b.date).localeCompare(String(a.iso||a.date)));
+   const latest=ordered[0],previous=ordered[1];
+   const effort=latest.effort==='hard'?'Difficile':latest.effort==='easy'?'Facile':'Maîtrisé';
+   return '<div class="item"><b>'+esc(name)+'</b><div class="muted">'+list.length+' saisie(s) · dernière : '+(Number(latest.reps)||0)+' reps · effort : '+effort+(previous?' · avant : '+(Number(previous.reps)||0)+' reps':'')+'</div></div>';
+  });
+  stats.innerHTML=rows.join('')||'Enregistre quelques séries pour voir tes repères sur cette période.';
+ }
+ const loadEl=document.getElementById('loadSummary');
+ if(loadEl){
+  const hockey=recentHockeyDays(days);
+  loadEl.textContent=sessions.length+' séance(s) terminée(s), '+hockey+' jour(s) de hockey renseigné(s) et '+sets+' séries notées sur les '+days+' derniers jours. '+(readiness().level==='easy'?'Le coach recommande de garder une semaine légère.':'Le coach tient compte de cette activité et de tes sensations.');
+ }
+ drawChart(days,entries,sessions);
+}
+function drawChart(days=progressDays,entries=recentEntries(days),sessions=recentSessions(days)){
+ const c=document.getElementById('chart');if(!c)return;
+ const ctx=c.getContext('2d'),w=c.width,h=c.height;
+ ctx.clearRect(0,0,w,h);
+ const count=days===7?7:Math.ceil(days/7),bins=Array.from({length:count},()=>({sets:0,sessions:0,label:''}));
+ entries.forEach(e=>{const age=daysAgo(e.date);if(age<0||age>=days)return;const index=days===7?6-age:Math.min(count-1,Math.floor((days-1-age)/7));bins[index].sets+=Number(e.sets)||0});
+ sessions.forEach(s=>{const age=daysAgo(s.date);if(age<0||age>=days)return;const index=days===7?6-age:Math.min(count-1,Math.floor((days-1-age)/7));bins[index].sessions++});
+ bins.forEach((bin,i)=>{
+  const offset=days===7?6-i:(count-1-i)*7;
+  const d=new Date();d.setDate(d.getDate()-offset);
+  bin.label=days===7?['D','L','M','M','J','V','S'][d.getDay()]:String(d.getDate())+'/'+String(d.getMonth()+1);
+ });
+ const max=Math.max(2,...bins.map(b=>b.sets)),left=28,right=14,top=18,bottom=32,usableW=w-left-right,usableH=h-top-bottom,slot=usableW/count,barW=Math.max(8,Math.min(32,slot*.48));
+ ctx.strokeStyle='#393940';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(left,top+usableH);ctx.lineTo(w-right,top+usableH);ctx.stroke();
+ ctx.font='12px system-ui';ctx.textAlign='center';
+ bins.forEach((b,i)=>{
+  const x=left+slot*i+slot/2,bar=b.sets/max*usableH;
+  ctx.fillStyle='#ff3038';ctx.fillRect(x-barW/2,top+usableH-bar,barW,bar);
+  ctx.fillStyle='#a1a1aa';ctx.fillText(b.label,x,h-10);
+  if(b.sets){ctx.fillStyle='#f5f5f6';ctx.font='11px system-ui';ctx.fillText(String(b.sets),x,Math.max(12,top+usableH-bar-5));ctx.font='12px system-ui'}
+ });
+ const title=document.getElementById('chartTitle'),caption=document.getElementById('chartCaption');
+ if(title)title.textContent='Séries enregistrées';
+ if(caption)caption.textContent=days===7?'Par jour':'Par semaine';
+}
 function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='athletix-3-sauvegarde.json';a.click();URL.revokeObjectURL(u)}
 function importData(ev){let f=ev.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{try{let d=JSON.parse(reader.result);if(!Array.isArray(d.entries)||!Array.isArray(d.sessions)||!Array.isArray(d.wellness))throw 0;data=d;save();render();alert('Sauvegarde importée.')}catch(e){alert('Ce fichier ne semble pas être une sauvegarde ATHLETIX valide.')}};reader.readAsText(f)}
 if('serviceWorker'in navigator){
  let athletixRefreshing=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(athletixRefreshing)return;athletixRefreshing=true;window.location.reload()});
- window.addEventListener('load',async()=>{try{const registration=await navigator.serviceWorker.register('./sw.js?v=4.3.2',{updateViaCache:'none'});await registration.update()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
+ window.addEventListener('load',async()=>{try{const registration=await navigator.serviceWorker.register('./sw.js?v=4.3.3',{updateViaCache:'none'});await registration.update()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
 }
 loadExerciseLibrary();
 render();
