@@ -445,14 +445,38 @@ function gymExerciseDiagramHTML(ex){
   elliptical:['<circle cx="90" cy="24" r="7"/><path d="M90 31L90 62L90 80M90 43L73 55L63 42M90 43L107 55L117 42M90 80L75 104L69 113M90 80L106 99L119 107"/>','<circle cx="90" cy="24" r="7"/><path d="M90 31L90 62L90 80M90 43L73 55L63 42M90 43L107 55L117 42M90 80L77 99L68 105M90 80L105 104L117 113"/>'],
   rower:['<circle cx="43" cy="39" r="7"/><path d="M50 43L75 60L101 65M75 60L64 73M75 60L90 48M101 65L121 82L137 82M101 65L111 91L127 96"/>','<circle cx="43" cy="39" r="7"/><path d="M50 43L68 52L92 58M68 52L58 62M68 52L84 42M92 58L122 70L137 70M92 58L111 91L127 96"/>']
  };
- const machine='<g fill="none" stroke="#73737d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15V116M20 15H54M54 15V116M20 116H155"/><path d="M36 88H55M42 88V104M48 88V104"/></g>';
- const equipment={
-  legpress:'<path d="M18 20L57 20L77 50L55 70L18 70Z"/><path d="M45 73L70 100"/>',
-  squat:'<path d="M40 10V118M140 10V118M40 34H140"/><path d="M70 34V49M110 34V49"/>',
-  cable:'<path d="M30 12V116M30 12H150M150 12V116"/><circle cx="150" cy="30" r="6"/>',
-  cardio:'<path d="M35 105L55 55H125L145 105M40 105H145"/>'
+ const machineFrames={
+  legpress:'<path d="M18 23L45 23L76 59L62 75L18 75Z"/><path d="M45 23L68 12L84 26L62 42"/><path d="M20 110H155M48 78L68 105"/>',
+  squat:'<path d="M35 8V119M145 8V119M35 31H145M53 31V48M127 31V48"/><path d="M35 119H145"/>',
+  extension:'<path d="M30 36H104V47H30M38 47V105M99 47V105M98 68L129 88"/><circle cx="130" cy="88" r="6"/>',
+  curlleg:'<path d="M27 37H103V48H27M35 48V105M98 48V105M98 72L127 48"/><circle cx="128" cy="48" r="6"/>',
+  calf:'<path d="M38 15V110M38 15H139V110M52 91H124M64 91V73M111 91V73"/>',
+  hipmachine:'<path d="M25 35H145V47H25M34 47V110M136 47V110M60 63H110M60 63V86M110 63V86"/>',
+  hipthrust:'<path d="M20 105H155M35 105V60H65V105M65 70H135V83M125 83V105"/>',
+  press:'<path d="M32 22V112M32 22H140V112M55 48H115M55 48V67M115 48V67M50 112H125"/>',
+  fly:'<path d="M85 20V112M85 43L43 25M85 43L127 25M43 25L43 63M127 25L127 63M57 77H113"/>',
+  pulldown:'<path d="M25 12V112M25 12H145V112M62 36H108M62 36V54M108 36V54M50 112H120"/>',
+  row:'<path d="M20 32H68V44H20M28 44V105M62 44V105M67 76H145M145 76L135 68M145 76L135 84"/>',
+  pullup:'<path d="M28 12V115M28 12H145V115M45 27H128M45 27V39M128 27V39M50 115H125"/>',
+  dip:'<path d="M28 12V115M28 12H145V115M45 48H65V78M108 48H128V78M45 78H128"/>',
+  shoulderpress:'<path d="M32 25V112M32 25H140V112M52 46H120M52 46V30M120 46V30M50 112H122"/>',
+  lateral:'<path d="M30 28V112M30 28H142V112M53 53H119M53 53V74M119 53V74"/>',
+  facepull:'<path d="M30 15V112M30 15H145V112M145 32H117M117 32L105 42"/>',
+  pushdown:'<path d="M30 12V112M30 12H145V112M145 34H115M115 34V72"/>',
+  overheadtri:'<path d="M30 12V112M30 12H145V112M145 34H115M115 34V58"/>',
+  curlarm:'<path d="M30 25V112M30 25H145V112M52 70H123M52 70V95M123 70V95"/>',
+  backext:'<path d="M30 35H145V47H30M45 47V100M125 47V100M45 100H125"/>',
+  crunch:'<path d="M25 88H150M40 88V105M135 88V105M65 55H115V68H65"/>',
+  rotation:'<path d="M30 15V112M30 15H145V112M145 34H110M110 34V57"/>',
+  kickback:'<path d="M25 25V112M25 25H145V112M48 75H95M48 75V96M95 75V96"/>',
+  cableabduct:'<path d="M30 12V112M30 12H145V112M145 42H115M115 42V90"/>',
+  cableadduct:'<path d="M30 12V112M30 12H145V112M145 42H115M115 42V90"/>',
+  treadmill:'<path d="M25 106L53 55H129L150 106M25 106H150M54 55V34H105"/>',
+  bike:'<circle cx="59" cy="91" r="23"/><circle cx="127" cy="91" r="23"/><path d="M59 91L84 53L127 91L95 91L84 53M84 53H109M84 53L75 35"/>',
+  elliptical:'<path d="M40 108L58 34H124L142 108M45 108H138M68 58L112 91M112 58L68 91"/>',
+  rower:'<path d="M20 100H155M36 100V86M125 100V86M38 86L112 86M112 86L135 63M38 86L22 54"/>'
  };
- const machineMarkup=(family==='legpress'||family==='squat')?equipment[family]:/treadmill|bike|elliptical|rower/.test(family)?equipment.cardio:equipment.cable;
+ const machineMarkup='<g fill="none" stroke="#73737d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">'+(machineFrames[family]||machineFrames.row)+'</g>';
  const poses=people[family]||people.row;
  const title=esc(ex.name),steps=stageLabels[family]||['Position de départ','Mouvement terminé'];
  const panel=(pose,label,idx)=>'<g transform="translate('+(idx*190)+',0)"><rect x="3" y="3" width="184" height="139" rx="10" fill="#111114" stroke="#34343c"/><text x="95" y="17" text-anchor="middle" fill="#ff858a" font-size="9" font-weight="700">'+label+'</text><g opacity=".75" transform="translate(4,17)">'+machineMarkup+'</g><g transform="translate(4,17)" fill="none" stroke="#e4e4e7" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round">'+pose+'</g><path d="M155 66l12 0m-5 -5l5 5l-5 5" stroke="#ff5962" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>';
