@@ -397,7 +397,7 @@ function gymExerciseDiagramHTML(ex){
   /elliptical/.test(id)?'elliptical':
   /rowing-ergometer/.test(id)?'rower':
   /stair-climber/.test(id)?'stairs':'row';
- const labels={
+ const stageLabels={
   legpress:['Genoux fléchis','Jambes repoussées'],squat:['Position haute','Descente contrôlée'],
   extension:['Genoux pliés','Jambes tendues'],curlleg:['Jambes allongées','Genoux fléchis'],
   calf:['Talons bas','Sur la pointe des pieds'],hipmachine:['Jambes rapprochées','Jambes écartées'],
@@ -454,9 +454,9 @@ function gymExerciseDiagramHTML(ex){
  };
  const machineMarkup=(family==='legpress'||family==='squat')?equipment[family]:/treadmill|bike|elliptical|rower/.test(family)?equipment.cardio:equipment.cable;
  const poses=people[family]||people.row;
- const title=esc(ex.name),labels=labels[family]||['Position de départ','Mouvement terminé'];
+ const title=esc(ex.name),steps=stageLabels[family]||['Position de départ','Mouvement terminé'];
  const panel=(pose,label,idx)=>'<g transform="translate('+(idx*190)+',0)"><rect x="3" y="3" width="184" height="139" rx="10" fill="#111114" stroke="#34343c"/><text x="95" y="17" text-anchor="middle" fill="#ff858a" font-size="9" font-weight="700">'+label+'</text><g opacity=".75" transform="translate(4,17)">'+machineMarkup+'</g><g transform="translate(4,17)" fill="none" stroke="#e4e4e7" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round">'+pose+'</g><path d="M155 66l12 0m-5 -5l5 5l-5 5" stroke="#ff5962" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>';
- return '<div class="gym-diagram" role="img" aria-label="Schéma en deux étapes de '+title+'"><div class="gym-diagram-head"><span>COMMENT FAIRE · 2 ÉTAPES</span><b>'+esc(ex.equipmentLabel)+'</b></div><svg viewBox="0 0 380 145" role="img" aria-label="'+title+' : '+labels[0]+' puis '+labels[1]+'" style="display:block;width:100%;height:auto;max-height:190px">'+panel(poses[0],labels[0],0)+panel(poses[1],labels[1],1)+'</svg><p>'+esc(ex.instructions||'Effectue le mouvement lentement et avec contrôle.')+'</p><small>Illustration pédagogique simplifiée : les réglages et la forme exacte varient selon le modèle de machine. Demande à un encadrant de vérifier ton installation.</small></div>';
+ return '<div class="gym-diagram" role="img" aria-label="Schéma en deux étapes de '+title+'"><div class="gym-diagram-head"><span>COMMENT FAIRE · 2 ÉTAPES</span><b>'+esc(ex.equipmentLabel)+'</b></div><svg viewBox="0 0 380 145" role="img" aria-label="'+title+' : '+steps[0]+' puis '+steps[1]+'" style="display:block;width:100%;height:auto;max-height:190px">'+panel(poses[0],steps[0],0)+panel(poses[1],steps[1],1)+'</svg><p>'+esc(ex.instructions||'Effectue le mouvement lentement et avec contrôle.')+'</p><small>Illustration pédagogique simplifiée : les réglages et la forme exacte varient selon le modèle de machine. Demande à un encadrant de vérifier ton installation.</small></div>';
 }
 function exerciseImagesHTML(ex){
  const imgs=ex.images||{},first=imgs.start||imgs.hold||imgs.mid||imgs.end,second=imgs.end||imgs.mid||first;
