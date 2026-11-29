@@ -377,7 +377,7 @@ function gymExerciseDiagramHTML(ex){
   /chest-press/.test(id)?'press':
   /pec-deck|reverse-pec/.test(id)?'fly':
   /lat-pulldown/.test(id)?'pulldown':
-  /seated-row|row-machine/.test(id)?'row':
+  /seated-row|row-machine|cable-row|seated-cable-row/.test(id)?'row':
   /assisted-pull-up/.test(id)?'pullup':
   /assisted-dip/.test(id)?'dip':
   /shoulder-press/.test(id)?'shoulderpress':
@@ -476,7 +476,7 @@ function gymExerciseDiagramHTML(ex){
   treadmill:'<path d="M25 106L53 55H129L150 106M25 106H150M54 55V34H105"/>',
   bike:'<circle cx="59" cy="91" r="23"/><circle cx="127" cy="91" r="23"/><path d="M59 91L84 53L127 91L95 91L84 53M84 53H109M84 53L75 35"/>',
   elliptical:'<path d="M40 108L58 34H124L142 108M45 108H138M68 58L112 91M112 58L68 91"/>',
-  stairs:'<path d="M30 112H68V91H100V69H133V47H151M30 112H151"/>,
+  stairs:'<path d="M30 112H68V91H100V69H133V47H151M30 112H151"/>',
   rower:'<path d="M20 100H155M36 100V86M125 100V86M38 86L112 86M112 86L135 63M38 86L22 54"/>'
  };
  const machineMarkup='<g fill="none" stroke="#73737d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">'+(machineFrames[family]||machineFrames.row)+'</g>';
