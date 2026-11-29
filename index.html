@@ -366,6 +366,7 @@ function muscleName(id){const m=LIBRARY_MUSCLES.find(x=>x.id===id);return m?m.na
 function gymExerciseDiagramHTML(ex){
  const id=ex.id||'';
  const family=
+  /leg-press-calf-raise/.test(id)?'calf':
   /leg-press/.test(id)?'legpress':
   /hack-squat|smith-squat/.test(id)?'squat':
   /leg-extension/.test(id)?'extension':
@@ -412,7 +413,7 @@ function gymExerciseDiagramHTML(ex){
   kickback:['Jambe sous la hanche','Jambe vers l’arrière'],cableabduct:['Jambe rapprochée','Jambe écartée'],
   cableadduct:['Jambe écartée','Jambe ramenée'],treadmill:['Marche','Pas suivant'],
   bike:['Pédale haute','Pédale basse'],elliptical:['Jambe avant','Jambe arrière'],
-  rower:['Jambes fléchies','Jambes poussées']
+  rower:['Jambes fléchies','Jambes poussées'],stairs:['Appui sur une marche','Marche suivante']
  };
  const people={
   legpress:['<circle cx="55" cy="31" r="7"/><path d="M62 36L83 52L100 56M80 50L70 63M82 51L91 61M100 56L115 72L133 62M100 56L111 82L128 86"/>','<circle cx="55" cy="31" r="7"/><path d="M62 36L83 52L100 56M80 50L70 63M82 51L91 61M100 56L130 63L148 52M100 56L132 81L150 78"/>'],
@@ -443,6 +444,7 @@ function gymExerciseDiagramHTML(ex){
   treadmill:['<circle cx="90" cy="24" r="7"/><path d="M90 31L90 63L90 82M90 43L73 55L67 67M90 43L107 55L113 67M90 82L74 99L64 105M90 82L108 94L119 91"/>','<circle cx="90" cy="24" r="7"/><path d="M90 31L90 63L90 82M90 43L73 55L67 67M90 43L107 55L113 67M90 82L77 96L67 90M90 82L105 101L117 106"/>'],
   bike:['<circle cx="90" cy="24" r="7"/><path d="M90 31L88 60L105 76M88 60L68 70L58 70M88 60L107 49L119 52M105 76L93 103M105 76L127 91"/>','<circle cx="90" cy="24" r="7"/><path d="M90 31L88 60L105 76M88 60L68 70L58 70M88 60L107 49L119 52M105 76L115 99M105 76L91 88"/>'],
   elliptical:['<circle cx="90" cy="24" r="7"/><path d="M90 31L90 62L90 80M90 43L73 55L63 42M90 43L107 55L117 42M90 80L75 104L69 113M90 80L106 99L119 107"/>','<circle cx="90" cy="24" r="7"/><path d="M90 31L90 62L90 80M90 43L73 55L63 42M90 43L107 55L117 42M90 80L77 99L68 105M90 80L105 104L117 113"/>'],
+  stairs:['<circle cx="90" cy="24" r="7"/><path d="M90 31L90 63L90 82M90 43L73 55L67 67M90 43L107 55L113 67M90 82L78 101L68 101M90 82L108 92L118 92"/>','<circle cx="90" cy="24" r="7"/><path d="M90 31L90 63L90 82M90 43L73 55L67 67M90 43L107 55L113 67M90 82L79 95L70 95M90 82L109 103L120 103"/>'],
   rower:['<circle cx="43" cy="39" r="7"/><path d="M50 43L75 60L101 65M75 60L64 73M75 60L90 48M101 65L121 82L137 82M101 65L111 91L127 96"/>','<circle cx="43" cy="39" r="7"/><path d="M50 43L68 52L92 58M68 52L58 62M68 52L84 42M92 58L122 70L137 70M92 58L111 91L127 96"/>']
  };
  const machineFrames={
@@ -474,10 +476,11 @@ function gymExerciseDiagramHTML(ex){
   treadmill:'<path d="M25 106L53 55H129L150 106M25 106H150M54 55V34H105"/>',
   bike:'<circle cx="59" cy="91" r="23"/><circle cx="127" cy="91" r="23"/><path d="M59 91L84 53L127 91L95 91L84 53M84 53H109M84 53L75 35"/>',
   elliptical:'<path d="M40 108L58 34H124L142 108M45 108H138M68 58L112 91M112 58L68 91"/>',
+  stairs:'<path d="M30 112H68V91H100V69H133V47H151M30 112H151"/>,
   rower:'<path d="M20 100H155M36 100V86M125 100V86M38 86L112 86M112 86L135 63M38 86L22 54"/>'
  };
  const machineMarkup='<g fill="none" stroke="#73737d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">'+(machineFrames[family]||machineFrames.row)+'</g>';
- const poses=people[family]||people.row;
+ const poses=people[family]||people[family==='stairs'?'treadmill':'row'];
  const title=esc(ex.name),steps=stageLabels[family]||['Position de départ','Mouvement terminé'];
  const panel=(pose,label,idx)=>'<g transform="translate('+(idx*190)+',0)"><rect x="3" y="3" width="184" height="139" rx="10" fill="#111114" stroke="#34343c"/><text x="95" y="17" text-anchor="middle" fill="#ff858a" font-size="9" font-weight="700">'+label+'</text><g opacity=".75" transform="translate(4,17)">'+machineMarkup+'</g><g transform="translate(4,17)" fill="none" stroke="#e4e4e7" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round">'+pose+'</g><path d="M155 66l12 0m-5 -5l5 5l-5 5" stroke="#ff5962" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>';
  return '<div class="gym-diagram" role="img" aria-label="Schéma en deux étapes de '+title+'"><div class="gym-diagram-head"><span>COMMENT FAIRE · 2 ÉTAPES</span><b>'+esc(ex.equipmentLabel)+'</b></div><svg viewBox="0 0 380 145" role="img" aria-label="'+title+' : '+steps[0]+' puis '+steps[1]+'" style="display:block;width:100%;height:auto;max-height:190px">'+panel(poses[0],steps[0],0)+panel(poses[1],steps[1],1)+'</svg><p>'+esc(ex.instructions||'Effectue le mouvement lentement et avec contrôle.')+'</p><small>Illustration pédagogique simplifiée : les réglages et la forme exacte varient selon le modèle de machine. Demande à un encadrant de vérifier ton installation.</small></div>';
