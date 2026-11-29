@@ -1,9 +1,9 @@
 {
-  "version": "4.0",
+  "version": "4.2",
   "license": "CC0-1.0",
   "source": "https://github.com/MarvinNazari/exercise-images",
   "sourceNote": "Illustrations de référence. Certaines images sont générées par IA et n'ont pas été validées par un professionnel de santé ou un entraîneur.",
-  "count": 181,
+  "count": 227,
   "muscleLabels": {
     "chest": "Pectoraux",
     "shoulders": "Épaules",
@@ -30,7 +30,28 @@
     "bench": "Banc plat",
     "pull-up-bar": "Barre de traction",
     "wall": "Mur",
-    "towel": "Serviette"
+    "towel": "Serviette",
+    "leg-press": "Presse à cuisses",
+    "hack-squat": "Hack squat",
+    "leg-extension": "Extension des jambes",
+    "leg-curl": "Curl des jambes",
+    "calf-machine": "Machine mollets",
+    "hip-machine": "Abducteurs / adducteurs",
+    "glute-machine": "Hip thrust machine",
+    "chest-press": "Chest press",
+    "pec-deck": "Pec deck / reverse fly",
+    "lat-pulldown": "Tirage vertical",
+    "seated-row": "Tirage horizontal",
+    "row-machine": "Rowing machine",
+    "assisted-machine": "Tractions / dips assistés",
+    "shoulder-press": "Shoulder press",
+    "lateral-raise": "Élévations latérales machine",
+    "preacher-machine": "Curl pupitre machine",
+    "back-machine": "Extension du dos",
+    "ab-machine": "Machine abdos",
+    "smith-machine": "Smith machine",
+    "cable": "Poulie réglable",
+    "cardio-machine": "Machines cardio"
   },
   "exercises": [
     {
@@ -5111,6 +5132,1272 @@
         "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/zottman-curl/end.webp"
       },
       "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+    },
+    {
+      "id": "leg-press",
+      "name": "Presse à cuisses",
+      "nameOriginal": "Presse à cuisses",
+      "equipment": [
+        "leg-press"
+      ],
+      "equipmentLabel": "Presse à cuisses",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "compound",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Place les pieds à largeur confortable. Descends lentement sans décoller le bassin puis pousse sans verrouiller les genoux.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "hack-squat",
+      "name": "Hack squat guidé",
+      "nameOriginal": "Hack squat guidé",
+      "equipment": [
+        "hack-squat"
+      ],
+      "equipmentLabel": "Hack squat",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "compound",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Garde le dos contre le dossier et les pieds stables. Descends dans une amplitude confortable puis remonte sans à-coup.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "leg-extension",
+      "name": "Extension des jambes",
+      "nameOriginal": "Extension des jambes",
+      "equipment": [
+        "leg-extension"
+      ],
+      "equipmentLabel": "Extension des jambes",
+      "primary": [
+        "quads"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "isolation",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Ajuste l'axe au niveau du genou. Tends les jambes sans élan puis redescends lentement.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "seated-leg-curl",
+      "name": "Curl des jambes assis",
+      "nameOriginal": "Curl des jambes assis",
+      "equipment": [
+        "leg-curl"
+      ],
+      "equipmentLabel": "Curl des jambes",
+      "primary": [
+        "hamstrings"
+      ],
+      "secondary": [
+        "calves"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "isolation",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Plie les genoux pour ramener le rouleau puis reviens lentement en gardant les hanches contre le dossier.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "lying-leg-curl",
+      "name": "Curl des jambes allongé",
+      "nameOriginal": "Curl des jambes allongé",
+      "equipment": [
+        "leg-curl"
+      ],
+      "equipmentLabel": "Curl des jambes",
+      "primary": [
+        "hamstrings"
+      ],
+      "secondary": [
+        "calves"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "isolation",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Plie les genoux sans cambrer le dos puis contrôle le retour.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "standing-calf-machine",
+      "name": "Mollets debout à la machine",
+      "nameOriginal": "Mollets debout à la machine",
+      "equipment": [
+        "calf-machine"
+      ],
+      "equipmentLabel": "Machine mollets",
+      "primary": [
+        "calves"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "isolation",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Monte les talons puis redescends lentement sans rebond.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "seated-calf-raise",
+      "name": "Mollets assis à la machine",
+      "nameOriginal": "Mollets assis à la machine",
+      "equipment": [
+        "calf-machine"
+      ],
+      "equipmentLabel": "Machine mollets",
+      "primary": [
+        "calves"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "isolation",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Monte les talons puis redescends lentement en gardant les pieds parallèles.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "hip-abduction-machine",
+      "name": "Abduction des hanches",
+      "nameOriginal": "Abduction des hanches",
+      "equipment": [
+        "hip-machine"
+      ],
+      "equipmentLabel": "Abducteurs / adducteurs",
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "adductors"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "isolation",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Écarte les genoux doucement puis reviens en gardant le bassin stable.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "hip-adduction-machine",
+      "name": "Adduction des hanches",
+      "nameOriginal": "Adduction des hanches",
+      "equipment": [
+        "hip-machine"
+      ],
+      "equipmentLabel": "Abducteurs / adducteurs",
+      "primary": [
+        "adductors"
+      ],
+      "secondary": [
+        "glutes"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "isolation",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Rapproche les jambes progressivement puis reviens sans forcer l'amplitude.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "glute-drive-machine",
+      "name": "Hip thrust à la machine",
+      "nameOriginal": "Hip thrust à la machine",
+      "equipment": [
+        "glute-machine"
+      ],
+      "equipmentLabel": "Hip thrust machine",
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "compound",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Pousse les hanches vers le haut puis redescends. Garde les côtes basses et évite de cambrer le dos.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "chest-press-machine",
+      "name": "Développé poitrine à la machine",
+      "nameOriginal": "Développé poitrine à la machine",
+      "equipment": [
+        "chest-press"
+      ],
+      "equipmentLabel": "Chest press",
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "triceps",
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "compound",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Pousse les poignées devant toi puis reviens lentement. Garde les poignets alignés et les épaules basses.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "incline-chest-press-machine",
+      "name": "Développé incliné à la machine",
+      "nameOriginal": "Développé incliné à la machine",
+      "equipment": [
+        "chest-press"
+      ],
+      "equipmentLabel": "Chest press",
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "shoulders",
+        "triceps"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "compound",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Pousse les poignées en diagonale puis contrôle le retour sans cambrer exagérément.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "pec-deck",
+      "name": "Écarté à la machine pec deck",
+      "nameOriginal": "Écarté à la machine pec deck",
+      "equipment": [
+        "pec-deck"
+      ],
+      "equipmentLabel": "Pec deck / reverse fly",
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "isolation",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Rapproche les bras devant la poitrine puis ouvre lentement sans tirer trop loin derrière.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "lat-pulldown",
+      "name": "Tirage vertical à la poulie",
+      "nameOriginal": "Tirage vertical à la poulie",
+      "equipment": [
+        "lat-pulldown"
+      ],
+      "equipmentLabel": "Tirage vertical",
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "biceps",
+        "back"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "compound",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Tire la barre vers le haut de la poitrine puis remonte lentement. Ne tire pas derrière la nuque.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "close-grip-lat-pulldown",
+      "name": "Tirage vertical prise neutre",
+      "nameOriginal": "Tirage vertical prise neutre",
+      "equipment": [
+        "lat-pulldown"
+      ],
+      "equipmentLabel": "Tirage vertical",
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "biceps",
+        "back"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "compound",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Tire la poignée neutre vers le haut de la poitrine puis laisse les bras remonter sous contrôle.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "seated-cable-row",
+      "name": "Tirage horizontal assis",
+      "nameOriginal": "Tirage horizontal assis",
+      "equipment": [
+        "seated-row"
+      ],
+      "equipmentLabel": "Tirage horizontal",
+      "primary": [
+        "back",
+        "lats"
+      ],
+      "secondary": [
+        "biceps",
+        "traps"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "compound",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Tire la poignée vers les côtes puis reviens lentement. Garde le dos neutre et évite l'élan.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "chest-supported-row-machine",
+      "name": "Rowing avec poitrine appuyée",
+      "nameOriginal": "Rowing avec poitrine appuyée",
+      "equipment": [
+        "row-machine"
+      ],
+      "equipmentLabel": "Rowing machine",
+      "primary": [
+        "back",
+        "lats"
+      ],
+      "secondary": [
+        "biceps",
+        "traps"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "compound",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Garde la poitrine contre le support et tire les poignées vers les côtes sans hausser les épaules.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "assisted-pull-up",
+      "name": "Traction assistée",
+      "nameOriginal": "Traction assistée",
+      "equipment": [
+        "assisted-machine"
+      ],
+      "equipmentLabel": "Tractions / dips assistés",
+      "primary": [
+        "lats",
+        "back"
+      ],
+      "secondary": [
+        "biceps",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "compound",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Utilise l'assistance prévue, tire-toi vers les poignées puis redescends lentement sans balancement.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "assisted-dip",
+      "name": "Dips assistés à la machine",
+      "nameOriginal": "Dips assistés à la machine",
+      "equipment": [
+        "assisted-machine"
+      ],
+      "equipmentLabel": "Tractions / dips assistés",
+      "primary": [
+        "triceps",
+        "chest"
+      ],
+      "secondary": [
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "compound",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Utilise l'assistance et fléchis les coudes dans une amplitude confortable. Garde les épaules stables.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "shoulder-press-machine",
+      "name": "Développé épaules à la machine",
+      "nameOriginal": "Développé épaules à la machine",
+      "equipment": [
+        "shoulder-press"
+      ],
+      "equipmentLabel": "Shoulder press",
+      "primary": [
+        "shoulders"
+      ],
+      "secondary": [
+        "triceps"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "compound",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Pousse les poignées vers le haut puis redescends lentement sans cambrer le dos.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "lateral-raise-machine",
+      "name": "Élévations latérales à la machine",
+      "nameOriginal": "Élévations latérales à la machine",
+      "equipment": [
+        "lateral-raise"
+      ],
+      "equipmentLabel": "Élévations latérales machine",
+      "primary": [
+        "shoulders"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "isolation",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Lève les bras à une hauteur confortable puis redescends lentement sans hausser les épaules.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "reverse-pec-deck",
+      "name": "Oiseau à la machine",
+      "nameOriginal": "Oiseau à la machine",
+      "equipment": [
+        "pec-deck"
+      ],
+      "equipmentLabel": "Pec deck / reverse fly",
+      "primary": [
+        "shoulders",
+        "traps"
+      ],
+      "secondary": [
+        "back"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "isolation",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Ouvre les bras sur les côtés puis reviens doucement en gardant la poitrine contre le dossier.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "cable-face-pull",
+      "name": "Face pull à la poulie",
+      "nameOriginal": "Face pull à la poulie",
+      "equipment": [
+        "cable"
+      ],
+      "equipmentLabel": "Poulie réglable",
+      "primary": [
+        "shoulders",
+        "traps"
+      ],
+      "secondary": [
+        "back"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "compound",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Tire la corde vers le visage en écartant les mains. Garde les épaules basses.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "cable-triceps-pushdown",
+      "name": "Extension triceps à la poulie",
+      "nameOriginal": "Extension triceps à la poulie",
+      "equipment": [
+        "cable"
+      ],
+      "equipmentLabel": "Poulie réglable",
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "isolation",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Tends les bras vers le bas avec les coudes près du corps puis remonte lentement.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "overhead-cable-triceps",
+      "name": "Extension triceps au-dessus de la tête",
+      "nameOriginal": "Extension triceps au-dessus de la tête",
+      "equipment": [
+        "cable"
+      ],
+      "equipmentLabel": "Poulie réglable",
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "isolation",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Tends les bras au-dessus de la tête puis reviens lentement sans cambrer le dos.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "cable-biceps-curl",
+      "name": "Curl biceps à la poulie",
+      "nameOriginal": "Curl biceps à la poulie",
+      "equipment": [
+        "cable"
+      ],
+      "equipmentLabel": "Poulie réglable",
+      "primary": [
+        "biceps"
+      ],
+      "secondary": [
+        "forearms"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "isolation",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Plie les bras avec les coudes près du corps puis redescends lentement sans balancer le buste.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "preacher-curl-machine",
+      "name": "Curl pupitre à la machine",
+      "nameOriginal": "Curl pupitre à la machine",
+      "equipment": [
+        "preacher-machine"
+      ],
+      "equipmentLabel": "Curl pupitre machine",
+      "primary": [
+        "biceps"
+      ],
+      "secondary": [
+        "forearms"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "isolation",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Plie les coudes puis redescends sans tendre brutalement. Garde les bras sur le support.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "back-extension-machine",
+      "name": "Extension du dos à la machine",
+      "nameOriginal": "Extension du dos à la machine",
+      "equipment": [
+        "back-machine"
+      ],
+      "equipmentLabel": "Extension du dos",
+      "primary": [
+        "lower_back"
+      ],
+      "secondary": [
+        "glutes",
+        "hamstrings"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "isolation",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Reviens jusqu'à l'alignement du corps avec un mouvement contrôlé. Ne pars pas en hyperextension.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "ab-crunch-machine",
+      "name": "Crunch abdominal à la machine",
+      "nameOriginal": "Crunch abdominal à la machine",
+      "equipment": [
+        "ab-machine"
+      ],
+      "equipmentLabel": "Machine abdos",
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "obliques"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "isolation",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Enroule doucement le haut du corps puis reviens lentement sans tirer sur la nuque.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "rotary-torso-machine",
+      "name": "Rotation du buste à la machine",
+      "nameOriginal": "Rotation du buste à la machine",
+      "equipment": [
+        "ab-machine"
+      ],
+      "equipmentLabel": "Machine abdos",
+      "primary": [
+        "obliques"
+      ],
+      "secondary": [
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "isolation",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Tourne le buste sur une petite amplitude contrôlée. Garde le bassin stable.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "cable-woodchop",
+      "name": "Rotation diagonale à la poulie",
+      "nameOriginal": "Rotation diagonale à la poulie",
+      "equipment": [
+        "cable"
+      ],
+      "equipmentLabel": "Poulie réglable",
+      "primary": [
+        "obliques",
+        "core"
+      ],
+      "secondary": [
+        "shoulders"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "compound",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Guide la poignée en diagonale devant le corps. Garde le tronc gainé et évite les rotations brusques.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "smith-squat",
+      "name": "Squat guidé à la Smith machine",
+      "nameOriginal": "Squat guidé à la Smith machine",
+      "equipment": [
+        "smith-machine"
+      ],
+      "equipmentLabel": "Smith machine",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "compound",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Fais vérifier les sécurités et l'installation par un encadrant. Descends dans une amplitude confortable.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "smith-hip-thrust",
+      "name": "Hip thrust à la Smith machine",
+      "nameOriginal": "Hip thrust à la Smith machine",
+      "equipment": [
+        "smith-machine"
+      ],
+      "equipmentLabel": "Smith machine",
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "compound",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Fais vérifier l'installation, monte les hanches puis redescends sans creuser le bas du dos.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "cable-lateral-raise",
+      "name": "Élévation latérale à la poulie",
+      "nameOriginal": "Élévation latérale à la poulie",
+      "equipment": [
+        "cable"
+      ],
+      "equipmentLabel": "Poulie réglable",
+      "primary": [
+        "shoulders"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "isolation",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Lève le bras sur le côté jusqu'à une hauteur confortable. Garde le buste stable.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "cable-glute-kickback",
+      "name": "Extension de hanche à la poulie",
+      "nameOriginal": "Extension de hanche à la poulie",
+      "equipment": [
+        "cable"
+      ],
+      "equipmentLabel": "Poulie réglable",
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "isolation",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Pousse la jambe vers l'arrière puis reviens doucement sans cambrer le dos.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "cable-hip-abduction",
+      "name": "Abduction de hanche à la poulie",
+      "nameOriginal": "Abduction de hanche à la poulie",
+      "equipment": [
+        "cable"
+      ],
+      "equipmentLabel": "Poulie réglable",
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "adductors"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "isolation",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Écarte la jambe sur le côté puis reviens lentement en gardant le bassin stable.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "cable-hip-adduction",
+      "name": "Adduction de hanche à la poulie",
+      "nameOriginal": "Adduction de hanche à la poulie",
+      "equipment": [
+        "cable"
+      ],
+      "equipmentLabel": "Poulie réglable",
+      "primary": [
+        "adductors"
+      ],
+      "secondary": [
+        "glutes"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "isolation",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Ramène la jambe vers l'intérieur puis reviens doucement sans croiser exagérément.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "smith-calf-raise",
+      "name": "Mollets debout à la Smith machine",
+      "nameOriginal": "Mollets debout à la Smith machine",
+      "equipment": [
+        "smith-machine"
+      ],
+      "equipmentLabel": "Smith machine",
+      "primary": [
+        "calves"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "isolation",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Fais vérifier la barre et les sécurités. Monte sur l'avant des pieds puis redescends lentement.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "leg-press-calf-raise",
+      "name": "Mollets à la presse",
+      "nameOriginal": "Mollets à la presse",
+      "equipment": [
+        "leg-press"
+      ],
+      "equipmentLabel": "Presse à cuisses",
+      "primary": [
+        "calves"
+      ],
+      "secondary": [],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "isolation",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Demande à un encadrant de vérifier le placement puis réalise de petites flexions/extensions de chevilles contrôlées.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "cable-row-single-arm",
+      "name": "Tirage horizontal unilatéral",
+      "nameOriginal": "Tirage horizontal unilatéral",
+      "equipment": [
+        "seated-row"
+      ],
+      "equipmentLabel": "Tirage horizontal",
+      "primary": [
+        "back",
+        "lats"
+      ],
+      "secondary": [
+        "biceps",
+        "core"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "compound",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Tire une poignée vers les côtes puis reviens lentement. Garde le bassin face à l'avant.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "seated-row-wide",
+      "name": "Tirage horizontal prise large",
+      "nameOriginal": "Tirage horizontal prise large",
+      "equipment": [
+        "seated-row"
+      ],
+      "equipmentLabel": "Tirage horizontal",
+      "primary": [
+        "back",
+        "traps"
+      ],
+      "secondary": [
+        "lats",
+        "biceps"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "compound",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Tire la barre vers le haut du ventre puis reviens lentement sans tirer derrière le corps.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "incline-treadmill-walk",
+      "name": "Marche sur tapis incliné",
+      "nameOriginal": "Marche sur tapis incliné",
+      "equipment": [
+        "cardio-machine"
+      ],
+      "equipmentLabel": "Machines cardio",
+      "primary": [
+        "quads",
+        "glutes",
+        "calves"
+      ],
+      "secondary": [
+        "hamstrings"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "compound",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Commence par une marche facile et règle progressivement une inclinaison modérée.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "stationary-bike",
+      "name": "Vélo stationnaire",
+      "nameOriginal": "Vélo stationnaire",
+      "equipment": [
+        "cardio-machine"
+      ],
+      "equipmentLabel": "Machines cardio",
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "calves"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "compound",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Règle la selle pour garder une légère flexion du genou puis pédale à rythme régulier.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "elliptical",
+      "name": "Vélo elliptique",
+      "nameOriginal": "Vélo elliptique",
+      "equipment": [
+        "cardio-machine"
+      ],
+      "equipmentLabel": "Machines cardio",
+      "primary": [
+        "quads",
+        "glutes",
+        "calves"
+      ],
+      "secondary": [
+        "hamstrings"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "compound",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Commence à faible résistance et garde un rythme fluide sans verrouiller les genoux.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "rowing-ergometer",
+      "name": "Rameur",
+      "nameOriginal": "Rameur",
+      "equipment": [
+        "cardio-machine"
+      ],
+      "equipmentLabel": "Machines cardio",
+      "primary": [
+        "back",
+        "lats",
+        "quads"
+      ],
+      "secondary": [
+        "hamstrings",
+        "core",
+        "biceps"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "compound",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Pousse d'abord avec les jambes puis incline légèrement le buste et tire la poignée vers les côtes.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "stair-climber",
+      "name": "Escalier cardio",
+      "nameOriginal": "Escalier cardio",
+      "equipment": [
+        "cardio-machine"
+      ],
+      "equipmentLabel": "Machines cardio",
+      "primary": [
+        "quads",
+        "glutes",
+        "calves"
+      ],
+      "secondary": [
+        "hamstrings"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "compound",
+      "unilateral": false,
+      "pattern": "compound",
+      "frames": [],
+      "images": {},
+      "environment": "gym",
+      "instructions": "Commence à vitesse basse et monte les marches avec un appui stable.",
+      "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
+      "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
+      "source": "ATHLETIX · fiche technique originale"
     }
-  ]
+  ],
+  "environmentLabels": {
+    "home": "Maison",
+    "gym": "Salle de sport"
+  }
 }
