@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09090b">
-<link rel="manifest" href="manifest.webmanifest?v=4.2">
+<link rel="manifest" href="manifest.webmanifest?v=4.2.2">
 <link rel="icon" href="athletix-37.svg?v=37" type="image/svg+xml">
-<title>ATHLETIX 4.2.1</title>
+<title>ATHLETIX 4.2.2</title>
 <style>
 :root{color-scheme:dark;--bg:#09090b;--panel:#151518;--panel2:#202024;--line:#333338;--text:#f5f5f6;--muted:#a1a1aa;--mint:#ff3038;--blue:#ff777d;--orange:#ff9b72;--red:#ff4b52}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:0 0 calc(82px + env(safe-area-inset-bottom))}
@@ -103,7 +103,7 @@ input,select,textarea{background:#111114;border-color:#38383f}
 .sub,.home-greeting,.hero-copy,.stat-foot{display:none}
 @media(max-width:390px){.muscle-visual{gap:2px}.muscle-switch button{padding:7px 8px}}
  .muscle-reference-wrap{position:relative;width:100%;max-width:520px;aspect-ratio:520/475;margin:0 auto;border-radius:14px;overflow:hidden;border:1px solid #303036;box-shadow:0 12px 28px #0008}.muscle-reference-image{display:block;width:100%;height:auto;object-fit:contain;border-radius:14px}.muscle-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}.muscle-chip{display:flex;align-items:center;gap:8px;min-width:0;padding:9px;border:1px solid #303036;border-radius:10px;background:#17171a;color:#dddde1;text-align:left;box-shadow:none}.muscle-chip.active{border-color:#ff555c;background:#301317}.rank-number{display:grid;place-items:center;flex:none;width:21px;height:21px;border-radius:7px;background:#29292f;color:#aaa;font-size:10px;font-weight:800}.rank-copy{display:grid;gap:5px;flex:1;min-width:0}.rank-copy b{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rank-track{display:block;height:4px;background:#303036;border-radius:8px;overflow:hidden}.rank-track i{display:block;height:100%;background:#ff555c;border-radius:8px}.rank-value{font-size:9px;color:#999;min-width:17px;text-align:right}.muscle-visual{max-width:100%;padding:0;background:#09090b;overflow:hidden}.muscle-overlay .muscle-zone{fill-opacity:.82;stroke:#17171b;stroke-width:1.6;stroke-linejoin:round;cursor:pointer;pointer-events:all;transition:fill .2s,fill-opacity .2s,stroke-width .2s}.muscle-overlay .muscle-zone:hover{fill-opacity:.94}.muscle-overlay .muscle-zone.selected{stroke:#fff;stroke-width:2.8;fill-opacity:.96;filter:brightness(1.08)}.muscle-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:12px 0 15px}.muscle-legend span{display:flex;align-items:center;gap:5px;font-size:9px;color:#a5a5ac}.muscle-dot{width:9px;height:9px;border-radius:50%;display:inline-block}.muscle-visual{max-width:100%;padding:0;background:#09090b;overflow:hidden} 
-/* ATHLETIX 4.2.1 — schémas machines et séances maison */
+/* ATHLETIX 4.2.2 — schémas machines et séances maison */
 .gym-diagram{margin:10px 0;padding:12px;border:1px solid #3a3437;border-radius:13px;background:linear-gradient(145deg,#191719,#111214)}.gym-diagram-head{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#ff858a;font-size:9px;letter-spacing:1px}.gym-diagram-head b{color:#d7d7dc;font-size:10px;letter-spacing:0}.gym-diagram svg{display:block;width:100%;height:130px;margin:4px auto}.gym-diagram-foot{display:flex;align-items:center;justify-content:center;gap:9px;font-size:10px;color:#ddd}.gym-arrow{color:#ff5962;font-size:17px}.gym-diagram p{font-size:11px;line-height:1.45;color:#e3e3e7;margin:8px 0 5px}.gym-diagram small{font-size:9px;line-height:1.4;color:#9b9ba3;display:block}
 .lib-place-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 12px}.lib-place-switch button{background:#242429;color:#c8c8ce;border:1px solid #38383e;box-shadow:none}.lib-place-switch button.active{background:#ff3038;color:#fff;border-color:#ff3038}.lib-instructions{margin-top:12px;padding:12px;border:1px solid #3b3033;border-radius:12px;background:#141114}.lib-instructions h4{font-size:11px;letter-spacing:1px;color:#ff858a;margin:0 0 6px}.lib-instructions p{font-size:12px;line-height:1.55;margin:0 0 10px}.lib-instructions p:last-child{margin-bottom:0}.lib-no-image{padding:10px;border:1px dashed #393940;border-radius:10px;color:#999;font-size:10px;text-align:center;background:#101012}
 .lib-switch{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:14px}.lib-switch button{box-shadow:none}.lib-switch button.active{background:#ff3038;color:#fff}.lib-switch button:not(.active){background:#242429;color:#c8c8ce;border:1px solid #38383e}
@@ -112,7 +112,7 @@ input,select,textarea{background:#111114;border-color:#38383f}
 </style>
 </head>
 <body>
-<header><div class="brand"><span class="brand-mark" role="img" aria-label="Logo ATHLETIX"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 18h25M5 29h31M8 40h25" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="45" cy="31" r="11" fill="#fff"/><path d="M39 31h12" stroke="#e50919" stroke-width="3" stroke-linecap="round"/><path d="M18 51h29" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></span> ATHLETIX <span class="version">4.2</span></div><div class="sub">TON ESPACE D’ENTRAÎNEMENT</div></header>
+<header><div class="brand"><span class="brand-mark" role="img" aria-label="Logo ATHLETIX"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 18h25M5 29h31M8 40h25" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="45" cy="31" r="11" fill="#fff"/><path d="M39 31h12" stroke="#e50919" stroke-width="3" stroke-linecap="round"/><path d="M18 51h29" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></span> ATHLETIX <span class="version">4.2.2</span></div><div class="sub">TON ESPACE D’ENTRAÎNEMENT</div></header>
 <main>
 <section id="home">
  <div class="home-intro"><div class="eyebrow">TON ESPACE · SAISON 2026</div><p class="home-greeting">Bienvenue sur ATHLETIX.</p></div>
@@ -153,7 +153,7 @@ input,select,textarea{background:#111114;border-color:#38383f}
  <div class="card"><h2>Historique des séances</h2><div id="sessionHistory" class="muted">Aucune séance terminée.</div></div>
 </section>
 <section id="library" class="hide">
- <div class="eyebrow">ATHLETIX 4.2.1 · EXERCICES & ANATOMIE</div><h1>Bibliothèque</h1>
+ <div class="eyebrow">ATHLETIX 4.2.2 · EXERCICES & ANATOMIE</div><h1>Bibliothèque</h1>
  <div class="card">
   <div class="lib-switch">
    <button id="libExercisesTab" class="active" onclick="setLibraryMode('exercises')">Exercices</button>
@@ -201,7 +201,7 @@ input,select,textarea{background:#111114;border-color:#38383f}
  <div class="card"><div class="eyebrow">PLAN DE JEU · DÉFENSE + MILIEU</div><h2>Le détail hockey du jour</h2><p class="muted" id="hockeyFocus">Le coach relie tes séances de renforcement à tes besoins sur le terrain.</p></div>
  <div class="card"><h2>Ce que le coach a pris en compte</h2><div id="coachFactors" class="muted">Tes dernières séances et ton état du jour seront résumés ici.</div></div><div class="card"><h2>Comment le coach décide</h2><p class="muted">ATHLETIX analyse les données enregistrées sur ton appareil : séances, répétitions, effort ressenti, fatigue, sommeil et hockey. Il adapte le programme avec des règles automatiques. Ce n'est pas une IA connectée à Internet et cela ne remplace pas ton entraîneur.</p></div>
 </section>
-<footer>ATHLETIX 4.2.1 · Tes données restent sur ton appareil</footer>
+<footer>ATHLETIX 4.2.2 · Tes données restent sur ton appareil</footer>
 </main>
 <nav class="tabs">
  <button class="tab active" data-page="home" onclick="go('home')">⌂<br>Accueil</button>
@@ -532,7 +532,7 @@ function importData(ev){let f=ev.target.files[0];if(!f)return;let reader=new Fil
 if('serviceWorker'in navigator){
  let athletixRefreshing=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(athletixRefreshing)return;athletixRefreshing=true;window.location.reload()});
- window.addEventListener('load',async()=>{try{const registration=await navigator.serviceWorker.register('./sw.js?v=4.2.1',{updateViaCache:'none'});await registration.update()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
+ window.addEventListener('load',async()=>{try{const registration=await navigator.serviceWorker.register('./sw.js?v=4.2.2',{updateViaCache:'none'});await registration.update()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
 }
 loadExerciseLibrary();
 render();
