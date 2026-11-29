@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09090b">
-<link rel="manifest" href="manifest.webmanifest?v=4.1.1">
+<link rel="manifest" href="manifest.webmanifest?v=4.2">
 <link rel="icon" href="athletix-37.svg?v=37" type="image/svg+xml">
-<title>ATHLETIX 4.1.1</title>
+<title>ATHLETIX 4.2</title>
 <style>
 :root{color-scheme:dark;--bg:#09090b;--panel:#151518;--panel2:#202024;--line:#333338;--text:#f5f5f6;--muted:#a1a1aa;--mint:#ff3038;--blue:#ff777d;--orange:#ff9b72;--red:#ff4b52}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:0 0 calc(82px + env(safe-area-inset-bottom))}
@@ -103,14 +103,15 @@ input,select,textarea{background:#111114;border-color:#38383f}
 .sub,.home-greeting,.hero-copy,.stat-foot{display:none}
 @media(max-width:390px){.muscle-visual{gap:2px}.muscle-switch button{padding:7px 8px}}
  .muscle-reference-wrap{position:relative;width:100%;max-width:520px;aspect-ratio:520/475;margin:0 auto;border-radius:14px;overflow:hidden;border:1px solid #303036;box-shadow:0 12px 28px #0008}.muscle-reference-image{display:block;width:100%;height:auto;object-fit:contain;border-radius:14px}.muscle-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}.muscle-chip{display:flex;align-items:center;gap:8px;min-width:0;padding:9px;border:1px solid #303036;border-radius:10px;background:#17171a;color:#dddde1;text-align:left;box-shadow:none}.muscle-chip.active{border-color:#ff555c;background:#301317}.rank-number{display:grid;place-items:center;flex:none;width:21px;height:21px;border-radius:7px;background:#29292f;color:#aaa;font-size:10px;font-weight:800}.rank-copy{display:grid;gap:5px;flex:1;min-width:0}.rank-copy b{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rank-track{display:block;height:4px;background:#303036;border-radius:8px;overflow:hidden}.rank-track i{display:block;height:100%;background:#ff555c;border-radius:8px}.rank-value{font-size:9px;color:#999;min-width:17px;text-align:right}.muscle-visual{max-width:100%;padding:0;background:#09090b;overflow:hidden}.muscle-overlay .muscle-zone{fill-opacity:.82;stroke:#17171b;stroke-width:1.6;stroke-linejoin:round;cursor:pointer;pointer-events:all;transition:fill .2s,fill-opacity .2s,stroke-width .2s}.muscle-overlay .muscle-zone:hover{fill-opacity:.94}.muscle-overlay .muscle-zone.selected{stroke:#fff;stroke-width:2.8;fill-opacity:.96;filter:brightness(1.08)}.muscle-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:12px 0 15px}.muscle-legend span{display:flex;align-items:center;gap:5px;font-size:9px;color:#a5a5ac}.muscle-dot{width:9px;height:9px;border-radius:50%;display:inline-block}.muscle-visual{max-width:100%;padding:0;background:#09090b;overflow:hidden} 
-/* ATHLETIX 4.1.1 — bibliothèque */
+/* ATHLETIX 4.2 — bibliothèque maison + salle */
+.lib-place-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 12px}.lib-place-switch button{background:#242429;color:#c8c8ce;border:1px solid #38383e;box-shadow:none}.lib-place-switch button.active{background:#ff3038;color:#fff;border-color:#ff3038}.lib-instructions{margin-top:12px;padding:12px;border:1px solid #3b3033;border-radius:12px;background:#141114}.lib-instructions h4{font-size:11px;letter-spacing:1px;color:#ff858a;margin:0 0 6px}.lib-instructions p{font-size:12px;line-height:1.55;margin:0 0 10px}.lib-instructions p:last-child{margin-bottom:0}.lib-no-image{padding:10px;border:1px dashed #393940;border-radius:10px;color:#999;font-size:10px;text-align:center;background:#101012}
 .lib-switch{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:14px}.lib-switch button{box-shadow:none}.lib-switch button.active{background:#ff3038;color:#fff}.lib-switch button:not(.active){background:#242429;color:#c8c8ce;border:1px solid #38383e}
 .lib-card{padding:13px 0;border-top:1px solid #303036}.lib-card:first-child{border-top:0}.lib-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.lib-card-head button{padding:0;background:none;box-shadow:none;text-align:left;color:#f5f5f6;font-size:14px}.lib-card-head .lib-level{font-size:9px;color:#ff858a;white-space:nowrap}.lib-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0}.lib-images.single{grid-template-columns:minmax(0,1fr)}.lib-image{display:grid;place-items:center;min-height:112px;max-height:180px;overflow:hidden;border:1px solid #303036;border-radius:12px;background:#0b0b0e}.lib-image img{width:100%;height:160px;object-fit:contain;display:block}.lib-image small{padding:4px 7px;color:#85858d;font-size:9px}.lib-meta{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}.lib-tag{padding:5px 8px;border-radius:20px;background:#222227;color:#c7c7cd;font-size:10px}.lib-muscle-tag{border:1px solid #523035;background:#2b1418;color:#ff9ba0;cursor:pointer;box-shadow:none;padding:6px 9px;font-size:10px}.lib-actions{display:flex;gap:8px;align-items:center;margin-top:8px}.lib-actions button{flex:1}.lib-detail{padding:13px;margin:0 0 12px;border:1px solid #643039;border-radius:14px;background:linear-gradient(145deg,#241317,#151518)}.lib-detail h3{font-size:17px}.lib-muscle-chooser{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}.lib-muscle-chooser button{background:#202025;color:#ddd;border:1px solid #36363d;box-shadow:none;text-align:left}.lib-muscle-chooser button.active{border-color:#ff555c;background:#351519;color:#fff}.lib-anatomy{width:100%;max-height:260px;object-fit:contain;background:#0b0b0e;border:1px solid #303036;border-radius:13px;margin:8px 0}.lib-exercise-link{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-top:1px solid #303036}.lib-exercise-link button{padding:7px 10px;font-size:10px}.lib-empty{padding:18px;text-align:center;color:#999;font-size:12px}
 @media(min-width:560px){.lib-muscle-chooser{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<header><div class="brand"><span class="brand-mark" role="img" aria-label="Logo ATHLETIX"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 18h25M5 29h31M8 40h25" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="45" cy="31" r="11" fill="#fff"/><path d="M39 31h12" stroke="#e50919" stroke-width="3" stroke-linecap="round"/><path d="M18 51h29" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></span> ATHLETIX <span class="version">4.0</span></div><div class="sub">TON ESPACE D’ENTRAÎNEMENT</div></header>
+<header><div class="brand"><span class="brand-mark" role="img" aria-label="Logo ATHLETIX"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 18h25M5 29h31M8 40h25" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="45" cy="31" r="11" fill="#fff"/><path d="M39 31h12" stroke="#e50919" stroke-width="3" stroke-linecap="round"/><path d="M18 51h29" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></span> ATHLETIX <span class="version">4.2</span></div><div class="sub">TON ESPACE D’ENTRAÎNEMENT</div></header>
 <main>
 <section id="home">
  <div class="home-intro"><div class="eyebrow">TON ESPACE · SAISON 2026</div><p class="home-greeting">Bienvenue sur ATHLETIX.</p></div>
@@ -151,15 +152,16 @@ input,select,textarea{background:#111114;border-color:#38383f}
  <div class="card"><h2>Historique des séances</h2><div id="sessionHistory" class="muted">Aucune séance terminée.</div></div>
 </section>
 <section id="library" class="hide">
- <div class="eyebrow">ATHLETIX 4.1.1 · EXERCICES & ANATOMIE</div><h1>Bibliothèque</h1>
+ <div class="eyebrow">ATHLETIX 4.2 · EXERCICES & ANATOMIE</div><h1>Bibliothèque</h1>
  <div class="card">
   <div class="lib-switch">
    <button id="libExercisesTab" class="active" onclick="setLibraryMode('exercises')">Exercices</button>
    <button id="libMusclesTab" class="secondary" onclick="setLibraryMode('muscles')">Muscles</button>
   </div>
+  <div class="lib-place-switch"><button class="active" data-place="all" onclick="setLibraryPlace('all')">Tout</button><button data-place="home" onclick="setLibraryPlace('home')">Maison</button><button data-place="gym" onclick="setLibraryPlace('gym')">Salle</button></div>
   <div id="libExercises">
    <label for="libSearch">Rechercher un exercice</label><input id="libSearch" type="search" placeholder="Ex. squat, rowing, pompe…" oninput="filterLibrary()">
-   <div class="row"><div><label for="libMuscleFilter">Muscle</label><select id="libMuscleFilter" onchange="filterLibrary()"><option value="">Tous les muscles</option></select></div><div><label for="libEquipmentFilter">Matériel</label><select id="libEquipmentFilter" onchange="filterLibrary()"><option value="">Tout le matériel</option><option value="bodyweight">Poids du corps</option><option value="dumbbell">Haltères</option><option value="band">Élastique</option><option value="bench">Banc</option><option value="pull-up-bar">Barre de traction</option></select></div></div>
+   <div class="row"><div><label for="libMuscleFilter">Muscle</label><select id="libMuscleFilter" onchange="filterLibrary()"><option value="">Tous les muscles</option></select></div><div><label for="libEquipmentFilter">Matériel</label><select id="libEquipmentFilter" onchange="filterLibrary()"><option value="">Tout le matériel</option><option value="bodyweight">Poids du corps</option><option value="dumbbell">Haltères</option><option value="band">Élastique</option><option value="bench">Banc</option><option value="pull-up-bar">Barre de traction</option><option value="leg-press">Presse à cuisses</option><option value="hack-squat">Hack squat</option><option value="leg-extension">Extension des jambes</option><option value="leg-curl">Curl des jambes</option><option value="calf-machine">Machine mollets</option><option value="hip-machine">Abducteurs / adducteurs</option><option value="glute-machine">Hip thrust machine</option><option value="chest-press">Chest press</option><option value="pec-deck">Pec deck / reverse fly</option><option value="cable">Poulie</option><option value="lat-pulldown">Tirage vertical</option><option value="seated-row">Tirage horizontal</option><option value="assisted-machine">Tractions / dips assistés</option><option value="shoulder-press">Shoulder press</option><option value="smith-machine">Smith machine</option><option value="cardio-machine">Machines cardio</option></select></div></div>
    <p class="small" id="libCount">Chargement de la bibliothèque…</p>
    <div id="libSelectedExercise"></div><div id="libGrid"></div>
    <button id="libMore" class="secondary hide" style="width:100%;margin-top:12px" onclick="showMoreLibrary()">Afficher plus d'exercices</button>
@@ -198,7 +200,7 @@ input,select,textarea{background:#111114;border-color:#38383f}
  <div class="card"><div class="eyebrow">PLAN DE JEU · DÉFENSE + MILIEU</div><h2>Le détail hockey du jour</h2><p class="muted" id="hockeyFocus">Le coach relie tes séances de renforcement à tes besoins sur le terrain.</p></div>
  <div class="card"><h2>Ce que le coach a pris en compte</h2><div id="coachFactors" class="muted">Tes dernières séances et ton état du jour seront résumés ici.</div></div><div class="card"><h2>Comment le coach décide</h2><p class="muted">ATHLETIX analyse les données enregistrées sur ton appareil : séances, répétitions, effort ressenti, fatigue, sommeil et hockey. Il adapte le programme avec des règles automatiques. Ce n'est pas une IA connectée à Internet et cela ne remplace pas ton entraîneur.</p></div>
 </section>
-<footer>ATHLETIX 4.1.1 · Tes données restent sur ton appareil</footer>
+<footer>ATHLETIX 4.2 · Tes données restent sur ton appareil</footer>
 </main>
 <nav class="tabs">
  <button class="tab active" data-page="home" onclick="go('home')">⌂<br>Accueil</button>
@@ -339,7 +341,7 @@ function scoreMax(value,scores){const max=Math.max(1,...Object.values(scores));r
 function selectMuscle(id){selectedMuscle=id;const muscle=MUSCLES.find(m=>m.id===id);if(muscle&&muscle.view!=='both'&&muscle.view!==muscleView){muscleView=muscle.view;document.getElementById('frontBtn').classList.toggle('active',muscleView==='front');document.getElementById('backBtn').classList.toggle('active',muscleView==='back')}renderMuscles()}
 
 
-let libraryData=null,exerciseLibrary=[],libraryReady=false,libraryMode='exercises',selectedLibraryMuscle='chest',selectedExerciseId=null,libraryLimit=18;
+let libraryData=null,exerciseLibrary=[],libraryReady=false,libraryMode='exercises',libraryPlace='all',selectedLibraryMuscle='chest',selectedExerciseId=null,libraryLimit=18;
 const LIB_MUSCLE_TO_APP={chest:'chest',shoulders:'shoulders',biceps:'biceps',triceps:'triceps',forearms:'forearms',lats:'lats',back:'trapezius',traps:'trapezius',lower_back:'lowerback',core:'abs',obliques:'obliques',glutes:'glutes',quads:'quads',hamstrings:'hamstrings',calves:'calves',tibialis:'tibialis',adductors:'adductors'};
 const LIBRARY_MUSCLES=MUSCLES;
 const APP_TO_LIBRARY_MUSCLE={chest:'chest',shoulders:'shoulders',biceps:'biceps',triceps:'triceps',forearms:'forearms',lats:'lats',trapezius:'traps',lowerback:'lower_back',abs:'core',obliques:'obliques',glutes:'glutes',quads:'quads',hamstrings:'hamstrings',calves:'calves',tibialis:'tibialis',adductors:'adductors'};
@@ -352,6 +354,7 @@ function loadExerciseLibrary(){
  }).catch(()=>{const count=document.getElementById('libCount');if(count)count.textContent='Impossible de charger la bibliothèque. Vérifie ta connexion puis rouvre cette page.'});
 }
 function setLibraryMode(mode){libraryMode=mode;renderLibrary()}
+function setLibraryPlace(place){libraryPlace=place;libraryLimit=18;renderLibrary()}
 function filterLibrary(){libraryLimit=18;renderLibrary()}
 function showMoreLibrary(){libraryLimit+=18;renderLibrary()}
 function appMusclesForExercise(ex){
@@ -361,7 +364,7 @@ function appMusclesForExercise(ex){
 function muscleName(id){const m=LIBRARY_MUSCLES.find(x=>x.id===id);return m?m.name:id}
 function exerciseImagesHTML(ex){
  const imgs=ex.images||{},first=imgs.start||imgs.hold||imgs.mid||imgs.end,second=imgs.end||imgs.mid||first;
- if(!first)return '<div class="lib-empty">Illustration indisponible</div>';
+ if(!first)return '<div class="lib-no-image">Fiche technique détaillée disponible · démonstration à demander à un encadrant</div>';
  const urls=first===second?[first]:[first,second];
  return '<div class="lib-images '+(urls.length===1?'single':'')+'">'+urls.map((url,i)=>'<div class="lib-image"><img src="'+esc(url)+'" alt="'+esc(ex.name)+' — '+(i===0?'position de départ':'position finale')+'" loading="lazy" decoding="async" onerror="this.style.display=\'none\'"><small>'+(urls.length===1?'Illustration':i===0?'Départ':'Arrivée')+'</small></div>').join('')+'</div>';
 }
@@ -384,10 +387,13 @@ function renderLibrary(){
  if(libraryMode==='muscles'){renderLibraryMuscles();return}
  const q=(document.getElementById('libSearch')?.value||'').trim().toLocaleLowerCase('fr');
  const mf=document.getElementById('libMuscleFilter')?.value||'',eq=document.getElementById('libEquipmentFilter')?.value||'';
+ const placeButtons=document.querySelectorAll('.lib-place-switch button');placeButtons.forEach(b=>b.classList.toggle('active',b.dataset.place===libraryPlace));
  const filtered=exerciseLibrary.filter(ex=>{
   const all=appMusclesForExercise(ex);
-  const text=[ex.name,ex.nameOriginal,ex.equipmentLabel,...all.map(muscleName)].join(' ').toLocaleLowerCase('fr');
+  const text=[ex.name,ex.nameOriginal,ex.equipmentLabel,...all.map(muscleName),...(ex.instructions?[ex.instructions,...(ex.cues||[]),...(ex.mistakes||[])]:[])].join(' ').toLocaleLowerCase('fr');
   if(q&&!text.includes(q))return false;
+  if(libraryPlace==='gym'&&ex.environment!=='gym')return false;
+  if(libraryPlace==='home'&&ex.environment==='gym')return false;
   if(mf&&!all.includes(mf))return false;
   if(eq==='bodyweight'&&(ex.equipment||[]).length)return false;
   if(eq&&eq!=='bodyweight'&&!(ex.equipment||[]).includes(eq))return false;
@@ -399,7 +405,8 @@ function renderLibrary(){
  if(detail){
   if(selected){
    const tags=appMusclesForExercise(selected).map(id=>'<button class="lib-muscle-tag" onclick="selectLibraryMuscle(\''+id+'\')">'+esc(muscleName(id))+'</button>').join('');
-   detail.innerHTML='<div class="lib-detail"><div class="lib-card-head"><h3>'+esc(selected.name)+'</h3><span class="lib-level">'+(selected.level==='beginner'?'DÉBUTANT':'INTERMÉDIAIRE')+'</span></div>'+exerciseImagesHTML(selected)+'<p class="muted">'+esc(selected.equipmentLabel)+' · '+(selected.unilateral?'Un côté à la fois':'Mouvement bilatéral')+'</p><p class="small">Schéma des muscles sollicités</p><img class="lib-anatomy" src="'+exerciseMuscleDiagramURL(selected)+'" alt="Schéma anatomique des muscles sollicités" loading="lazy" onerror="this.style.display=\'none\'"><p class="small">Muscles sollicités</p><div class="lib-meta">'+tags+'</div><button style="width:100%;margin-top:7px" onclick="useLibraryExercise(\''+selected.id+'\')">Ajouter à ma séance</button></div>';
+   const guide=selected.instructions?'<div class="lib-instructions"><h4>COMMENT FAIRE</h4><p>'+esc(selected.instructions)+'</p><h4>REPÈRE TECHNIQUE</h4><p>'+esc(selected.cues||'')+'</p><h4>À ÉVITER</h4><p>'+esc(selected.mistakes||'')+'</p></div>':'';
+   detail.innerHTML='<div class="lib-detail"><div class="lib-card-head"><h3>'+esc(selected.name)+'</h3><span class="lib-level">'+(selected.level==='beginner'?'DÉBUTANT':'INTERMÉDIAIRE')+'</span></div>'+exerciseImagesHTML(selected)+guide+'<p class="muted">'+esc(selected.equipmentLabel)+' · '+(selected.unilateral?'Un côté à la fois':'Mouvement bilatéral')+'</p><p class="small">Schéma des muscles sollicités</p><img class="lib-anatomy" src="'+exerciseMuscleDiagramURL(selected)+'" alt="Schéma anatomique des muscles sollicités" loading="lazy" onerror="this.style.display=\'none\'"><p class="small">Muscles sollicités</p><div class="lib-meta">'+tags+'</div><button style="width:100%;margin-top:7px" onclick="useLibraryExercise(\''+selected.id+'\')">Ajouter à ma séance</button></div>';
   }else detail.innerHTML='';
  }
  const grid=document.getElementById('libGrid');
