@@ -364,27 +364,99 @@ function appMusclesForExercise(ex){
 }
 function muscleName(id){const m=LIBRARY_MUSCLES.find(x=>x.id===id);return m?m.name:id}
 function gymExerciseDiagramHTML(ex){
- const eq=(ex.equipment||[])[0]||'machine';
- const shapes={
-  'leg-press':'<rect x="30" y="38" width="13" height="58" rx="4"/><path d="M43 40L93 22L103 31L54 53Z"/><rect x="88" y="19" width="13" height="18" rx="3"/><path d="M53 62L82 62L95 76"/>',
-  'hack-squat':'<path d="M34 16V101M34 16L99 16M99 16V101"/><path d="M48 30L86 30L96 48"/><rect x="45" y="27" width="46" height="8" rx="3"/>',
-  'leg-extension':'<path d="M24 32H72V43H24ZM30 44V80M67 44V80"/><path d="M64 60L95 83"/><circle cx="96" cy="84" r="7"/>',
-  'leg-curl':'<path d="M24 32H72V43H24ZM30 44V80M67 44V80"/><path d="M64 60L90 43"/><circle cx="91" cy="42" r="7"/>',
-  'chest-press':'<path d="M22 30V95M22 30H92M92 30V95"/><path d="M48 51H79M48 51L42 42M48 51L42 60M79 51L86 42M79 51L86 60"/>',
-  'pec-deck':'<path d="M52 25V91M52 42L24 25M52 42L80 25M24 25L19 44M80 25L85 44"/><path d="M24 25L39 50M80 25L65 50"/>',
-  'lat-pulldown':'<path d="M23 15V96M23 15H87M87 15V96M43 34H68"/><path d="M43 34V51M68 34V51M43 51H68"/>',
-  'seated-row':'<path d="M18 28H50V37H18M25 37V84M48 37V84"/><path d="M49 58H88M88 58L80 51M88 58L80 65"/><path d="M18 84H96"/>',
-  'shoulder-press':'<path d="M24 92V27M24 27H86M86 27V92"/><path d="M43 47V20M67 47V20M43 20H67"/>',
-  'assisted-machine':'<path d="M20 15V100M20 15H88M88 15V100"/><path d="M36 31H72M54 31V56M34 70H74"/>',
-  'smith-machine':'<path d="M25 12V100M85 12V100M25 35H85"/><path d="M42 35V55M68 35V55"/>',
-  'cable':'<path d="M18 12V100M18 12H91M91 12V100"/><circle cx="91" cy="34" r="5"/><path d="M91 39L72 66L61 78"/>',
-  'hip-machine':'<path d="M24 28H82V40H24ZM32 40V88M74 40V88"/><path d="M51 47L29 66M51 47L73 66"/>',
-  'glute-machine':'<path d="M20 80H95M30 80V43H64V80"/><path d="M64 54L90 54L90 80"/>',
-  'cardio-machine':'<path d="M22 90L38 32H78L93 90M30 90H91M43 32V19H70V32"/><circle cx="55" cy="52" r="7"/>',
-  'calf-machine':'<path d="M25 18V95M25 18H83M83 18V95M35 74H74"/><path d="M43 74V57M66 74V57"/>'
+ const id=ex.id||'';
+ const family=
+  /leg-press/.test(id)?'legpress':
+  /hack-squat|smith-squat/.test(id)?'squat':
+  /leg-extension/.test(id)?'extension':
+  /leg-curl/.test(id)?'curlleg':
+  /calf/.test(id)?'calf':
+  /hip-abduction|hip-adduction/.test(id)?'hipmachine':
+  /glute-drive|smith-hip-thrust/.test(id)?'hipthrust':
+  /chest-press/.test(id)?'press':
+  /pec-deck|reverse-pec/.test(id)?'fly':
+  /lat-pulldown/.test(id)?'pulldown':
+  /seated-row|row-machine/.test(id)?'row':
+  /assisted-pull-up/.test(id)?'pullup':
+  /assisted-dip/.test(id)?'dip':
+  /shoulder-press/.test(id)?'shoulderpress':
+  /lateral-raise/.test(id)?'lateral':
+  /face-pull/.test(id)?'facepull':
+  /triceps-pushdown/.test(id)?'pushdown':
+  /overhead-cable-triceps/.test(id)?'overheadtri':
+  /biceps-curl|preacher-curl/.test(id)?'curlarm':
+  /back-extension/.test(id)?'backext':
+  /ab-crunch/.test(id)?'crunch':
+  /rotary-torso|woodchop/.test(id)?'rotation':
+  /glute-kickback/.test(id)?'kickback':
+  /cable-hip-abduction/.test(id)?'cableabduct':
+  /cable-hip-adduction/.test(id)?'cableadduct':
+  /smith-calf/.test(id)?'calf':
+  /treadmill/.test(id)?'treadmill':
+  /stationary-bike/.test(id)?'bike':
+  /elliptical/.test(id)?'elliptical':
+  /rowing-ergometer/.test(id)?'rower':
+  /stair-climber/.test(id)?'stairs':'row';
+ const labels={
+  legpress:['Genoux fléchis','Jambes repoussées'],squat:['Position haute','Descente contrôlée'],
+  extension:['Genoux pliés','Jambes tendues'],curlleg:['Jambes allongées','Genoux fléchis'],
+  calf:['Talons bas','Sur la pointe des pieds'],hipmachine:['Jambes rapprochées','Jambes écartées'],
+  hipthrust:['Hanches basses','Hanches remontées'],press:['Coudes pliés','Bras poussés devant'],
+  fly:['Bras ouverts','Bras rapprochés'],pulldown:['Bras tendus en haut','Barre vers la poitrine'],
+  row:['Bras tendus devant','Poignées vers les côtes'],pullup:['Bras allongés','Traction vers le haut'],
+  dip:['Bras tendus','Coudes fléchis'],shoulderpress:['Poignées aux épaules','Bras poussés vers le haut'],
+  lateral:['Bras le long du corps','Bras levés sur les côtés'],facepull:['Bras devant','Corde vers le visage'],
+  pushdown:['Coudes pliés','Bras tendus vers le bas'],overheadtri:['Coudes pliés','Bras tendus au-dessus'],
+  curlarm:['Bras allongés','Coudes pliés'],backext:['Buste incliné','Buste aligné'],
+  crunch:['Buste droit','Buste enroulé'],rotation:['Position de départ','Rotation contrôlée'],
+  kickback:['Jambe sous la hanche','Jambe vers l’arrière'],cableabduct:['Jambe rapprochée','Jambe écartée'],
+  cableadduct:['Jambe écartée','Jambe ramenée'],treadmill:['Marche','Pas suivant'],
+  bike:['Pédale haute','Pédale basse'],elliptical:['Jambe avant','Jambe arrière'],
+  rower:['Jambes fléchies','Jambes poussées']
  };
- const shape=shapes[eq]||shapes.cable;
- return '<div class="gym-diagram" role="img" aria-label="Schéma simplifié de '+esc(ex.name)+'"><div class="gym-diagram-head"><span>REPÈRE VISUEL</span><b>'+esc(ex.equipmentLabel)+'</b></div><svg viewBox="0 0 120 112" aria-hidden="true"><g fill="none" stroke="#9ca3af" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">'+shape+'</g><g fill="none" stroke="#ff5962" stroke-width="4" stroke-linecap="round"><circle cx="56" cy="22" r="7"/><path d="M56 30L56 58M56 39L39 50M56 39L73 50M56 58L43 83M56 58L70 83"/><path d="M78 53L91 53M85 47L91 53L85 59"/></g></svg><div class="gym-diagram-foot"><span>Position de départ</span><span class="gym-arrow">→</span><span>Mouvement contrôlé</span></div><p>'+esc(ex.instructions||'Effectue le mouvement lentement et avec contrôle.')+'</p><small>Schéma indicatif : demande une démonstration pour régler la machine correctement.</small></div>';
+ const people={
+  legpress:['<circle cx="55" cy="31" r="7"/><path d="M62 36L83 52L100 56M80 50L70 63M82 51L91 61M100 56L115 72L133 62M100 56L111 82L128 86"/>','<circle cx="55" cy="31" r="7"/><path d="M62 36L83 52L100 56M80 50L70 63M82 51L91 61M100 56L130 63L148 52M100 56L132 81L150 78"/>'],
+  squat:['<circle cx="91" cy="20" r="7"/><path d="M91 27L91 55L91 72M91 36L73 48L65 45M91 36L109 48L117 45M91 72L72 88L65 111M91 72L110 88L117 111"/>','<circle cx="91" cy="20" r="7"/><path d="M91 27L91 57L91 75M91 36L73 48L65 45M91 36L109 48L117 45M91 75L80 93L77 111M91 75L102 93L105 111"/>'],
+  extension:['<circle cx="60" cy="27" r="7"/><path d="M67 33L84 52L93 78M84 52L69 61M84 52L98 59M93 78L115 84L126 73M93 78L108 96L121 98"/>','<circle cx="60" cy="27" r="7"/><path d="M67 33L84 52L93 78M84 52L69 61M84 52L98 59M93 78L128 78L145 78M93 78L108 96L121 98"/>'],
+  curlleg:['<circle cx="34" cy="47" r="7"/><path d="M41 49L65 54L92 58L115 60L135 75M65 54L63 43M92 58L99 70M115 60L119 46"/>','<circle cx="34" cy="47" r="7"/><path d="M41 49L65 54L92 58L115 60L135 45M65 54L63 43M92 58L99 70M115 60L120 80"/>'],
+  calf:['<circle cx="91" cy="20" r="7"/><path d="M91 27L91 60L91 82M91 39L73 53L67 62M91 39L109 53L115 62M91 82L80 108L80 114M91 82L102 108L102 114"/>','<circle cx="91" cy="20" r="7"/><path d="M91 27L91 60L91 82M91 39L73 53L67 62M91 39L109 53L115 62M91 82L80 102L75 103M91 82L102 102L107 103"/>'],
+  hipmachine:['<circle cx="67" cy="28" r="7"/><path d="M74 34L88 53L91 77M88 53L74 60M88 53L102 60M91 77L82 104L82 112M91 77L100 104L100 112"/>','<circle cx="67" cy="28" r="7"/><path d="M74 34L88 53L91 77M88 53L74 60M88 53L102 60M91 77L62 98L60 108M91 77L121 98L123 108"/>'],
+  hipthrust:['<circle cx="37" cy="54" r="7"/><path d="M44 56L67 66L94 78L119 80M67 66L60 54M67 66L80 55M94 78L115 92L137 92M94 78L104 100L123 105"/>','<circle cx="37" cy="35" r="7"/><path d="M44 38L67 48L94 49L119 67M67 48L60 37M67 48L80 38M94 49L115 69L137 69M94 49L104 85L123 90"/>'],
+  press:['<circle cx="78" cy="26" r="7"/><path d="M78 33L78 65L78 85M78 43L59 48L52 64M78 43L97 48L104 64M78 85L66 108M78 85L90 108"/>','<circle cx="78" cy="26" r="7"/><path d="M78 33L78 65L78 85M78 43L48 39L39 35M78 43L108 39L117 35M78 85L66 108M78 85L90 108"/>'],
+  fly:['<circle cx="78" cy="26" r="7"/><path d="M78 33L78 65L78 85M78 43L48 34L29 48M78 43L108 34L127 48M78 85L66 108M78 85L90 108"/>','<circle cx="78" cy="26" r="7"/><path d="M78 33L78 65L78 85M78 43L65 45L61 62M78 43L91 45L95 62M78 85L66 108M78 85L90 108"/>'],
+  pulldown:['<circle cx="83" cy="49" r="7"/><path d="M83 56L83 82L83 98M83 62L66 48L58 29M83 62L100 48L108 29M83 98L72 116M83 98L94 116"/>','<circle cx="83" cy="49" r="7"/><path d="M83 56L83 82L83 98M83 62L68 62L63 51M83 62L98 62L103 51M83 98L72 116M83 98L94 116"/>'],
+  row:['<circle cx="80" cy="31" r="7"/><path d="M80 38L82 69L82 90M82 48L63 58L47 63M82 48L100 58L116 63M82 90L72 112M82 90L94 112"/>','<circle cx="80" cy="31" r="7"/><path d="M80 38L82 69L82 90M82 48L68 56L81 62M82 48L96 56L83 62M82 90L72 112M82 90L94 112"/>'],
+  pullup:['<circle cx="90" cy="35" r="7"/><path d="M90 42L90 70L90 94M90 49L69 20L59 16M90 49L111 20L121 16M90 94L78 116M90 94L102 116"/>','<circle cx="90" cy="22" r="7"/><path d="M90 29L90 56L90 80M90 36L73 19L65 18M90 36L107 19L115 18M90 80L78 104M90 80L102 104"/>'],
+  dip:['<circle cx="90" cy="24" r="7"/><path d="M90 31L90 61L90 85M90 39L70 55L62 55M90 39L110 55L118 55M90 85L78 109M90 85L102 109"/>','<circle cx="90" cy="34" r="7"/><path d="M90 41L90 68L90 91M90 49L70 65L63 55M90 49L110 65L117 55M90 91L78 113M90 91L102 113"/>'],
+  shoulderpress:['<circle cx="90" cy="28" r="7"/><path d="M90 35L90 68L90 91M90 45L72 52L70 67M90 45L108 52L110 67M90 91L78 114M90 91L102 114"/>','<circle cx="90" cy="28" r="7"/><path d="M90 35L90 68L90 91M90 45L72 28L70 10M90 45L108 28L110 10M90 91L78 114M90 91L102 114"/>'],
+  lateral:['<circle cx="90" cy="27" r="7"/><path d="M90 34L90 68L90 91M90 45L77 62L76 74M90 45L103 62L104 74M90 91L78 114M90 91L102 114"/>','<circle cx="90" cy="27" r="7"/><path d="M90 34L90 68L90 91M90 45L57 43L48 43M90 45L123 43L132 43M90 91L78 114M90 91L102 114"/>'],
+  facepull:['<circle cx="90" cy="27" r="7"/><path d="M90 34L90 68L90 91M90 45L69 55L54 58M90 45L111 55L126 58M90 91L78 114M90 91L102 114"/>','<circle cx="90" cy="27" r="7"/><path d="M90 34L90 68L90 91M90 45L76 37L83 30M90 45L104 37L97 30M90 91L78 114M90 91L102 114"/>'],
+  pushdown:['<circle cx="90" cy="27" r="7"/><path d="M90 34L90 68L90 91M90 45L75 57L78 72M90 45L105 57L102 72M90 91L78 114M90 91L102 114"/>','<circle cx="90" cy="27" r="7"/><path d="M90 34L90 68L90 91M90 45L75 57L75 82M90 45L105 57L105 82M90 91L78 114M90 91L102 114"/>'],
+  overheadtri:['<circle cx="90" cy="27" r="7"/><path d="M90 34L90 68L90 91M90 45L76 28L80 16M90 45L104 28L100 16M90 91L78 114M90 91L102 114"/>','<circle cx="90" cy="27" r="7"/><path d="M90 34L90 68L90 91M90 45L76 16L76 5M90 45L104 16L104 5M90 91L78 114M90 91L102 114"/>'],
+  curlarm:['<circle cx="90" cy="27" r="7"/><path d="M90 34L90 68L90 91M90 45L74 56L74 78M90 45L106 56L106 78M90 91L78 114M90 91L102 114"/>','<circle cx="90" cy="27" r="7"/><path d="M90 34L90 68L90 91M90 45L74 56L84 43M90 45L106 56L96 43M90 91L78 114M90 91L102 114"/>'],
+  backext:['<circle cx="56" cy="40" r="7"/><path d="M63 44L91 60L116 73M91 60L81 75M91 60L104 48M116 73L135 91M116 73L131 59"/>','<circle cx="56" cy="25" r="7"/><path d="M63 30L91 47L116 62M91 47L81 62M91 47L104 35M116 62L135 80M116 62L131 48"/>'],
+  crunch:['<circle cx="52" cy="47" r="7"/><path d="M59 50L88 68L115 76M88 68L76 83M88 68L102 82M115 76L132 95M115 76L128 63"/>','<circle cx="60" cy="38" r="7"/><path d="M67 42L87 61L115 76M87 61L76 76M87 61L102 75M115 76L132 95M115 76L128 63"/>'],
+  rotation:['<circle cx="90" cy="27" r="7"/><path d="M90 34L90 68L90 91M90 45L71 54L63 43M90 45L109 54L117 43M90 91L78 114M90 91L102 114"/>','<circle cx="90" cy="27" r="7"/><path d="M90 34L82 68L82 91M82 45L61 39L53 27M82 45L99 54L111 61M82 91L70 114M82 91L94 114"/>'],
+  kickback:['<circle cx="90" cy="27" r="7"/><path d="M90 34L90 68L90 82M90 45L74 57L68 70M90 45L106 57L112 70M90 82L80 104L80 114M90 82L105 96L126 91"/>','<circle cx="90" cy="27" r="7"/><path d="M90 34L90 68L90 82M90 45L74 57L68 70M90 45L106 57L112 70M90 82L80 104L80 114M90 82L116 85L139 75"/>'],
+  cableabduct:['<circle cx="90" cy="27" r="7"/><path d="M90 34L90 68L90 82M90 45L74 57L68 70M90 45L106 57L112 70M90 82L80 104L80 114M90 82L101 104L101 114"/>','<circle cx="90" cy="27" r="7"/><path d="M90 34L90 68L90 82M90 45L74 57L68 70M90 45L106 57L112 70M90 82L80 104L80 114M90 82L119 99L129 99"/>'],
+  cableadduct:['<circle cx="90" cy="27" r="7"/><path d="M90 34L90 68L90 82M90 45L74 57L68 70M90 45L106 57L112 70M90 82L80 104L80 114M90 82L119 99L129 99"/>','<circle cx="90" cy="27" r="7"/><path d="M90 34L90 68L90 82M90 45L74 57L68 70M90 45L106 57L112 70M90 82L80 104L80 114M90 82L101 104L101 114"/>'],
+  treadmill:['<circle cx="90" cy="24" r="7"/><path d="M90 31L90 63L90 82M90 43L73 55L67 67M90 43L107 55L113 67M90 82L74 99L64 105M90 82L108 94L119 91"/>','<circle cx="90" cy="24" r="7"/><path d="M90 31L90 63L90 82M90 43L73 55L67 67M90 43L107 55L113 67M90 82L77 96L67 90M90 82L105 101L117 106"/>'],
+  bike:['<circle cx="90" cy="24" r="7"/><path d="M90 31L88 60L105 76M88 60L68 70L58 70M88 60L107 49L119 52M105 76L93 103M105 76L127 91"/>','<circle cx="90" cy="24" r="7"/><path d="M90 31L88 60L105 76M88 60L68 70L58 70M88 60L107 49L119 52M105 76L115 99M105 76L91 88"/>'],
+  elliptical:['<circle cx="90" cy="24" r="7"/><path d="M90 31L90 62L90 80M90 43L73 55L63 42M90 43L107 55L117 42M90 80L75 104L69 113M90 80L106 99L119 107"/>','<circle cx="90" cy="24" r="7"/><path d="M90 31L90 62L90 80M90 43L73 55L63 42M90 43L107 55L117 42M90 80L77 99L68 105M90 80L105 104L117 113"/>'],
+  rower:['<circle cx="43" cy="39" r="7"/><path d="M50 43L75 60L101 65M75 60L64 73M75 60L90 48M101 65L121 82L137 82M101 65L111 91L127 96"/>','<circle cx="43" cy="39" r="7"/><path d="M50 43L68 52L92 58M68 52L58 62M68 52L84 42M92 58L122 70L137 70M92 58L111 91L127 96"/>']
+ };
+ const machine='<g fill="none" stroke="#73737d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15V116M20 15H54M54 15V116M20 116H155"/><path d="M36 88H55M42 88V104M48 88V104"/></g>';
+ const equipment={
+  legpress:'<path d="M18 20L57 20L77 50L55 70L18 70Z"/><path d="M45 73L70 100"/>',
+  squat:'<path d="M40 10V118M140 10V118M40 34H140"/><path d="M70 34V49M110 34V49"/>',
+  cable:'<path d="M30 12V116M30 12H150M150 12V116"/><circle cx="150" cy="30" r="6"/>',
+  cardio:'<path d="M35 105L55 55H125L145 105M40 105H145"/>'
+ };
+ const machineMarkup=(family==='legpress'||family==='squat')?equipment[family]:/treadmill|bike|elliptical|rower/.test(family)?equipment.cardio:equipment.cable;
+ const poses=people[family]||people.row;
+ const title=esc(ex.name),labels=labels[family]||['Position de départ','Mouvement terminé'];
+ const panel=(pose,label,idx)=>'<g transform="translate('+(idx*190)+',0)"><rect x="3" y="3" width="184" height="139" rx="10" fill="#111114" stroke="#34343c"/><text x="95" y="17" text-anchor="middle" fill="#ff858a" font-size="9" font-weight="700">'+label+'</text><g opacity=".75" transform="translate(4,17)">'+machineMarkup+'</g><g transform="translate(4,17)" fill="none" stroke="#e4e4e7" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round">'+pose+'</g><path d="M155 66l12 0m-5 -5l5 5l-5 5" stroke="#ff5962" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>';
+ return '<div class="gym-diagram" role="img" aria-label="Schéma en deux étapes de '+title+'"><div class="gym-diagram-head"><span>COMMENT FAIRE · 2 ÉTAPES</span><b>'+esc(ex.equipmentLabel)+'</b></div><svg viewBox="0 0 380 145" role="img" aria-label="'+title+' : '+labels[0]+' puis '+labels[1]+'" style="display:block;width:100%;height:auto;max-height:190px">'+panel(poses[0],labels[0],0)+panel(poses[1],labels[1],1)+'</svg><p>'+esc(ex.instructions||'Effectue le mouvement lentement et avec contrôle.')+'</p><small>Illustration pédagogique simplifiée : les réglages et la forme exacte varient selon le modèle de machine. Demande à un encadrant de vérifier ton installation.</small></div>';
 }
 function exerciseImagesHTML(ex){
  const imgs=ex.images||{},first=imgs.start||imgs.hold||imgs.mid||imgs.end,second=imgs.end||imgs.mid||first;
