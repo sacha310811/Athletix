@@ -1,5 +1,5 @@
 {
-  "version": "4.2.3",
+  "version": "4.2.4",
   "license": "CC0-1.0",
   "source": "https://github.com/MarvinNazari/exercise-images",
   "sourceNote": "Illustrations de référence. Certaines images sont générées par IA et n'ont pas été validées par un professionnel de santé ou un entraîneur.",
@@ -5153,10 +5153,13 @@
       "category": "compound",
       "unilateral": false,
       "pattern": "compound",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/leg-press/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/leg-press/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/leg-press/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/leg-press/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Place les pieds à largeur confortable. Descends lentement sans décoller le bassin puis pousse sans verrouiller les genoux.",
@@ -5184,10 +5187,13 @@
       "category": "compound",
       "unilateral": false,
       "pattern": "compound",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hack-squat/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hack-squat/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hack-squat/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hack-squat/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Garde le dos contre le dossier et les pieds stables. Descends dans une amplitude confortable puis remonte sans à-coup.",
@@ -5212,10 +5218,13 @@
       "category": "isolation",
       "unilateral": false,
       "pattern": "isolation",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/leg-extension/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/leg-extension/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/leg-extension/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/leg-extension/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Ajuste l'axe au niveau du genou. Tends les jambes sans élan puis redescends lentement.",
@@ -5242,10 +5251,13 @@
       "category": "isolation",
       "unilateral": false,
       "pattern": "isolation",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/seated-leg-curl/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/seated-leg-curl/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/seated-leg-curl/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/seated-leg-curl/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Plie les genoux pour ramener le rouleau puis reviens lentement en gardant les hanches contre le dossier.",
@@ -5272,10 +5284,13 @@
       "category": "isolation",
       "unilateral": false,
       "pattern": "isolation",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/leg-curl/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/leg-curl/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/leg-curl/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/leg-curl/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Plie les genoux sans cambrer le dos puis contrôle le retour.",
@@ -5300,10 +5315,13 @@
       "category": "isolation",
       "unilateral": false,
       "pattern": "isolation",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/standing-calf-raise-machine/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/standing-calf-raise-machine/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/standing-calf-raise-machine/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/standing-calf-raise-machine/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Monte les talons puis redescends lentement sans rebond.",
@@ -5328,10 +5346,13 @@
       "category": "isolation",
       "unilateral": false,
       "pattern": "isolation",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/seated-calf-raise-machine/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/seated-calf-raise-machine/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/seated-calf-raise-machine/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/seated-calf-raise-machine/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Monte les talons puis redescends lentement en gardant les pieds parallèles.",
@@ -5358,10 +5379,13 @@
       "category": "isolation",
       "unilateral": false,
       "pattern": "isolation",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hip-abduction-machine/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hip-abduction-machine/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hip-abduction-machine/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hip-abduction-machine/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Écarte les genoux doucement puis reviens en gardant le bassin stable.",
@@ -5388,10 +5412,13 @@
       "category": "isolation",
       "unilateral": false,
       "pattern": "isolation",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hip-adduction-machine/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hip-adduction-machine/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hip-adduction-machine/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hip-adduction-machine/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Rapproche les jambes progressivement puis reviens sans forcer l'amplitude.",
@@ -5418,10 +5445,13 @@
       "category": "compound",
       "unilateral": false,
       "pattern": "compound",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hip-thrust-machine/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hip-thrust-machine/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hip-thrust-machine/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hip-thrust-machine/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Pousse les hanches vers le haut puis redescends. Garde les côtes basses et évite de cambrer le dos.",
@@ -5449,10 +5479,13 @@
       "category": "compound",
       "unilateral": false,
       "pattern": "compound",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/chest-press-machine/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/chest-press-machine/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/chest-press-machine/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/chest-press-machine/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Pousse les poignées devant toi puis reviens lentement. Garde les poignets alignés et les épaules basses.",
@@ -5480,10 +5513,13 @@
       "category": "compound",
       "unilateral": false,
       "pattern": "compound",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/plate-loaded-incline-chest-press/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/plate-loaded-incline-chest-press/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/plate-loaded-incline-chest-press/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/plate-loaded-incline-chest-press/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Pousse les poignées en diagonale puis contrôle le retour sans cambrer exagérément.",
@@ -5510,10 +5546,13 @@
       "category": "isolation",
       "unilateral": false,
       "pattern": "isolation",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/pec-deck/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/pec-deck/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/pec-deck/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/pec-deck/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Rapproche les bras devant la poitrine puis ouvre lentement sans tirer trop loin derrière.",
@@ -5541,10 +5580,13 @@
       "category": "compound",
       "unilateral": false,
       "pattern": "compound",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/lat-pulldown/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/lat-pulldown/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/lat-pulldown/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/lat-pulldown/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Tire la barre vers le haut de la poitrine puis remonte lentement. Ne tire pas derrière la nuque.",
@@ -5572,10 +5614,13 @@
       "category": "compound",
       "unilateral": false,
       "pattern": "compound",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/close-grip-lat-pulldown/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/close-grip-lat-pulldown/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/close-grip-lat-pulldown/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/close-grip-lat-pulldown/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Tire la poignée neutre vers le haut de la poitrine puis laisse les bras remonter sous contrôle.",
@@ -5604,10 +5649,13 @@
       "category": "compound",
       "unilateral": false,
       "pattern": "compound",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/seated-cable-row/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/seated-cable-row/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/seated-cable-row/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/seated-cable-row/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Tire la poignée vers les côtes puis reviens lentement. Garde le dos neutre et évite l'élan.",
@@ -5636,10 +5684,13 @@
       "category": "compound",
       "unilateral": false,
       "pattern": "compound",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/machine-row/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/machine-row/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/machine-row/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/machine-row/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Garde la poitrine contre le support et tire les poignées vers les côtes sans hausser les épaules.",
@@ -5668,10 +5719,13 @@
       "category": "compound",
       "unilateral": false,
       "pattern": "compound",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/assisted-pull-up/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/assisted-pull-up/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/assisted-pull-up/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/assisted-pull-up/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Utilise l'assistance prévue, tire-toi vers les poignées puis redescends lentement sans balancement.",
@@ -5699,10 +5753,13 @@
       "category": "compound",
       "unilateral": false,
       "pattern": "compound",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/assisted-dip-machine/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/assisted-dip-machine/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/assisted-dip-machine/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/assisted-dip-machine/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Utilise l'assistance et fléchis les coudes dans une amplitude confortable. Garde les épaules stables.",
@@ -5729,10 +5786,13 @@
       "category": "compound",
       "unilateral": false,
       "pattern": "compound",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/shoulder-press-machine/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/shoulder-press-machine/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/shoulder-press-machine/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/shoulder-press-machine/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Pousse les poignées vers le haut puis redescends lentement sans cambrer le dos.",
@@ -5757,10 +5817,13 @@
       "category": "isolation",
       "unilateral": false,
       "pattern": "isolation",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/machine-lateral-raise/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/machine-lateral-raise/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/machine-lateral-raise/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/machine-lateral-raise/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Lève les bras à une hauteur confortable puis redescends lentement sans hausser les épaules.",
@@ -5788,10 +5851,13 @@
       "category": "isolation",
       "unilateral": false,
       "pattern": "isolation",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/reverse-pec-deck/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/reverse-pec-deck/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/reverse-pec-deck/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/reverse-pec-deck/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Ouvre les bras sur les côtés puis reviens doucement en gardant la poitrine contre le dossier.",
@@ -5819,10 +5885,13 @@
       "category": "compound",
       "unilateral": false,
       "pattern": "compound",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/face-pulls/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/face-pulls/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/face-pulls/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/face-pulls/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Tire la corde vers le visage en écartant les mains. Garde les épaules basses.",
@@ -5847,10 +5916,13 @@
       "category": "isolation",
       "unilateral": false,
       "pattern": "isolation",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/tricep-pushdowns/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/tricep-pushdowns/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/tricep-pushdowns/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/tricep-pushdowns/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Tends les bras vers le bas avec les coudes près du corps puis remonte lentement.",
@@ -5877,10 +5949,13 @@
       "category": "isolation",
       "unilateral": false,
       "pattern": "isolation",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/cable-overhead-triceps-extension/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/cable-overhead-triceps-extension/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/cable-overhead-triceps-extension/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/cable-overhead-triceps-extension/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Tends les bras au-dessus de la tête puis reviens lentement sans cambrer le dos.",
@@ -5907,10 +5982,13 @@
       "category": "isolation",
       "unilateral": false,
       "pattern": "isolation",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/cable-curl/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/cable-curl/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/cable-curl/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/cable-curl/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Plie les bras avec les coudes près du corps puis redescends lentement sans balancer le buste.",
@@ -5937,10 +6015,13 @@
       "category": "isolation",
       "unilateral": false,
       "pattern": "isolation",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/machine-preacher-curl/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/machine-preacher-curl/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/machine-preacher-curl/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/machine-preacher-curl/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Plie les coudes puis redescends sans tendre brutalement. Garde les bras sur le support.",
@@ -5968,10 +6049,13 @@
       "category": "isolation",
       "unilateral": false,
       "pattern": "isolation",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/back-extensions/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/back-extensions/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/back-extensions/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/back-extensions/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Reviens jusqu'à l'alignement du corps avec un mouvement contrôlé. Ne pars pas en hyperextension.",
@@ -5998,10 +6082,13 @@
       "category": "isolation",
       "unilateral": false,
       "pattern": "isolation",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/machine-abdominal-crunch/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/machine-abdominal-crunch/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/machine-abdominal-crunch/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/machine-abdominal-crunch/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Enroule doucement le haut du corps puis reviens lentement sans tirer sur la nuque.",
@@ -6028,10 +6115,13 @@
       "category": "isolation",
       "unilateral": false,
       "pattern": "isolation",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/horizontal-cable-twist/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/horizontal-cable-twist/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/horizontal-cable-twist/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/horizontal-cable-twist/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Tourne le buste sur une petite amplitude contrôlée. Garde le bassin stable.",
@@ -6059,10 +6149,13 @@
       "category": "compound",
       "unilateral": false,
       "pattern": "compound",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/cable-woodchopper/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/cable-woodchopper/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/cable-woodchopper/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/cable-woodchopper/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Guide la poignée en diagonale devant le corps. Garde le tronc gainé et évite les rotations brusques.",
@@ -6091,10 +6184,13 @@
       "category": "compound",
       "unilateral": false,
       "pattern": "compound",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/smith-machine-squat/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/smith-machine-squat/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/smith-machine-squat/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/smith-machine-squat/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Fais vérifier les sécurités et l'installation par un encadrant. Descends dans une amplitude confortable.",
@@ -6122,10 +6218,13 @@
       "category": "compound",
       "unilateral": false,
       "pattern": "compound",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/smith-machine-hip-thrust/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/smith-machine-hip-thrust/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/smith-machine-hip-thrust/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/smith-machine-hip-thrust/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Fais vérifier l'installation, monte les hanches puis redescends sans creuser le bas du dos.",
@@ -6150,10 +6249,13 @@
       "category": "isolation",
       "unilateral": false,
       "pattern": "isolation",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/cable-lateral-raise/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/cable-lateral-raise/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/cable-lateral-raise/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/cable-lateral-raise/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Lève le bras sur le côté jusqu'à une hauteur confortable. Garde le buste stable.",
@@ -6180,10 +6282,13 @@
       "category": "isolation",
       "unilateral": false,
       "pattern": "isolation",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/machine-glute-kickback/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/machine-glute-kickback/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/machine-glute-kickback/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/machine-glute-kickback/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Pousse la jambe vers l'arrière puis reviens doucement sans cambrer le dos.",
@@ -6210,10 +6315,13 @@
       "category": "isolation",
       "unilateral": false,
       "pattern": "isolation",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/standing-cable-hip-abduction/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/standing-cable-hip-abduction/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/standing-cable-hip-abduction/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/standing-cable-hip-abduction/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Écarte la jambe sur le côté puis reviens lentement en gardant le bassin stable.",
@@ -6240,10 +6348,13 @@
       "category": "isolation",
       "unilateral": false,
       "pattern": "isolation",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hip-adduction-machine/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hip-adduction-machine/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hip-adduction-machine/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/hip-adduction-machine/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Ramène la jambe vers l'intérieur puis reviens doucement sans croiser exagérément.",
@@ -6268,10 +6379,13 @@
       "category": "isolation",
       "unilateral": false,
       "pattern": "isolation",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/smith-machine-calf-raise/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/smith-machine-calf-raise/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/smith-machine-calf-raise/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/smith-machine-calf-raise/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Fais vérifier la barre et les sécurités. Monte sur l'avant des pieds puis redescends lentement.",
@@ -6296,10 +6410,13 @@
       "category": "isolation",
       "unilateral": false,
       "pattern": "isolation",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/leg-press-calf-raise/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/leg-press-calf-raise/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/leg-press-calf-raise/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/leg-press-calf-raise/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Demande à un encadrant de vérifier le placement puis réalise de petites flexions/extensions de chevilles contrôlées.",
@@ -6328,10 +6445,13 @@
       "category": "compound",
       "unilateral": false,
       "pattern": "compound",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/single-arm-cable-row/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/single-arm-cable-row/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/single-arm-cable-row/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/single-arm-cable-row/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Tire une poignée vers les côtes puis reviens lentement. Garde le bassin face à l'avant.",
@@ -6360,10 +6480,13 @@
       "category": "compound",
       "unilateral": false,
       "pattern": "compound",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/seated-cable-row/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/seated-cable-row/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/seated-cable-row/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/seated-cable-row/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Tire la barre vers le haut du ventre puis reviens lentement sans tirer derrière le corps.",
@@ -6448,10 +6571,13 @@
       "category": "compound",
       "unilateral": false,
       "pattern": "compound",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/elliptical/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/elliptical/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/elliptical/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/elliptical/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Commence à faible résistance et garde un rythme fluide sans verrouiller les genoux.",
@@ -6482,10 +6608,13 @@
       "category": "compound",
       "unilateral": false,
       "pattern": "compound",
-      "frames": [],
+      "frames": [
+        "start",
+        "end"
+      ],
       "images": {
-        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/rowing-machine/start.webp",
-        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/rowing-machine/end.webp"
+        "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/rowing-machine/start.webp?v=4.2.4",
+        "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/rowing-machine/end.webp?v=4.2.4"
       },
       "environment": "gym",
       "instructions": "Pousse d'abord avec les jambes puis incline légèrement le buste et tire la poignée vers les côtes.",
