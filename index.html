@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09090b">
-<meta name="application-name" content="ATHLETIX 4.4.2">
-<link rel="manifest" href="manifest.webmanifest?v=4.4.2">
-<link rel="icon" href="athletix-37.svg?v=442" type="image/svg+xml">
-<title>ATHLETIX 4.4.2</title>
+<meta name="application-name" content="ATHLETIX 4.4.3">
+<link rel="manifest" href="manifest.webmanifest?v=4.4.3">
+<link rel="icon" href="athletix-37.svg?v=443" type="image/svg+xml">
+<title>ATHLETIX 4.4.3</title>
 <style>
 :root{color-scheme:dark;--bg:#09090b;--panel:#151518;--panel2:#202024;--line:#333338;--text:#f5f5f6;--muted:#a1a1aa;--mint:#ff3038;--blue:#ff777d;--orange:#ff9b72;--red:#ff4b52}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:0 0 calc(82px + env(safe-area-inset-bottom))}
@@ -130,7 +130,13 @@ header{border-bottom-color:#512126;background:linear-gradient(90deg,#09090bf7,#1
 button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
 @media(min-width:600px){.performance-grid strong{font-size:29px}}
 
-/* ATHLETIX 4.4.2 — bilan de progression sur 4 semaines */
+/* ATHLETIX 4.4.3 — repères, repos et explications coach */
+.personal-best-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.personal-best{min-width:0;padding:11px;border:1px solid #383038;border-radius:12px;background:#111114}
+.personal-best b{display:block;font-size:19px;color:#ff7379;line-height:1.2}
+.personal-best span{display:block;margin-top:4px;font-size:10px;color:#aaa}
+.coach-plan-summary{padding:11px;border:1px solid #4b292e;background:#1b1215;border-radius:12px;margin-top:10px;font-size:11px;line-height:1.5;color:#d9cdd0}
+/* ATHLETIX 4.4.3 — bilan de progression sur 4 semaines */
 .four-week-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
 .four-week-col{min-width:0;padding:9px 6px;border:1px solid #343037;border-radius:11px;background:#101012;text-align:center}
 .four-week-col b{display:block;font-size:17px;color:#ff646b}
@@ -138,7 +144,7 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
 .four-week-col i{display:block;height:5px;border-radius:8px;background:#ff4149;margin-top:8px}
 .four-week-note{font-size:11px;line-height:1.5;color:#a1a1aa;margin:8px 0 0}
 
-/* ATHLETIX 4.4.2 — statistiques et progression */
+/* ATHLETIX 4.4.3 — statistiques et progression */
 .progress-filter{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px}
 .progress-filter>div{display:grid;gap:4px;min-width:0}.progress-filter b{font-size:12px}
 .progress-filter select{width:auto;min-width:145px;margin:0;padding:9px 10px;font-size:11px}
@@ -149,7 +155,7 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
 .progress-chart-head h2{margin:0}
 #chart{display:block;width:100%;height:180px;margin-top:8px}
 @media(max-width:370px){.progress-filter{align-items:flex-start;flex-direction:column}.progress-filter select{width:100%}.progress-kpis .stat strong{font-size:22px}}
-/* ATHLETIX 4.4.2 — mode entraînement guidé */
+/* ATHLETIX 4.4.3 — mode entraînement guidé */
 .guided-workout{border-color:#713039;background:linear-gradient(150deg,#241417,#141416)}
 .guided-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .guided-bar{margin:13px 0 17px;height:8px;background:#383037}
@@ -165,13 +171,13 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
 .session-clock{margin:12px 0;padding:13px;border:1px solid #633039;border-radius:13px;background:#170f11;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.session-clock strong{font-size:30px;font-variant-numeric:tabular-nums;color:#ff6269;letter-spacing:1px}.session-clock .small{width:100%}
 .guided-complete strong{display:block;font-size:24px;color:#ff6269;margin:8px 0}
 .calendar-weekbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.calendar-weekbar button{padding:9px 11px;font-size:11px}.calendar-day{padding:12px 0;border-top:1px solid #303036}.calendar-day:first-child{border-top:0}.calendar-day-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}.calendar-day-head b{font-size:12px}.calendar-event{display:flex;align-items:center;gap:9px;padding:10px;margin:6px 0;border:1px solid #37373d;border-radius:12px;background:#111114}.calendar-event-mark{width:4px;align-self:stretch;border-radius:8px;background:#ff555c;flex:none}.calendar-event-main{flex:1;min-width:0}.calendar-event-main b{display:block;font-size:12px;overflow-wrap:anywhere}.calendar-event-main span{display:block;margin-top:3px;color:#9999a1;font-size:10px}.calendar-event-actions{display:flex;gap:5px;flex:none}.calendar-event-actions button{padding:7px 8px;font-size:10px}.calendar-empty{padding:12px;border:1px dashed #38383f;border-radius:11px;color:#8f8f97;font-size:11px;text-align:center}.calendar-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.calendar-form-grid>div{min-width:0}.calendar-repeat{display:flex;align-items:center;gap:9px;padding:10px 0;color:#ddd;font-size:11px}.calendar-repeat input{width:18px;height:18px;margin:0;accent-color:#ff3038}.calendar-type{display:inline-block;padding:4px 7px;border-radius:20px;background:#321519;color:#ff8b91;font-size:9px;font-weight:800}@media(max-width:390px){.tabs{grid-template-columns:repeat(7,minmax(0,1fr))}.tab{font-size:8px}.calendar-event{padding:8px}.calendar-event-actions{flex-direction:column}}@media(min-width:391px){.tabs{grid-template-columns:repeat(7,minmax(0,1fr))}}
-/* ATHLETIX 4.4.2 — progression coach */
+/* ATHLETIX 4.4.3 — progression coach */
 .coach-progress-list{display:grid;gap:8px;margin-top:10px}.coach-progress-item{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 11px;border:1px solid #34343a;border-radius:11px;background:#101012}.coach-progress-item b{display:block;font-size:11px}.coach-progress-item span{display:block;color:#9999a1;font-size:10px;line-height:1.45;margin-top:4px}.coach-progress-state{flex:none;padding:5px 7px;border-radius:20px;background:#321519;color:#ff858a;font-size:9px;font-weight:800}
 
-/* ATHLETIX 4.4.2 — statistiques comparatives */
+/* ATHLETIX 4.4.3 — statistiques comparatives */
 .progress-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.progress-compare{padding:12px;border:1px solid #34343a;border-radius:12px;background:#111114}.progress-compare b{display:block;font-size:20px;letter-spacing:-.4px}.progress-compare span{display:block;color:#a1a1aa;font-size:10px;margin-top:4px}.progress-compare em{display:block;font-style:normal;font-size:10px;color:#b8b8c0;margin-top:6px}.progress-trend{display:grid;gap:8px;margin-top:10px}.progress-trend-row{padding:11px;border:1px solid #34343a;border-radius:11px;background:#111114}.progress-trend-row strong{display:block;font-size:12px}.progress-trend-row small{display:block;color:#a1a1aa;font-size:10px;line-height:1.45;margin-top:4px}
 
-/* ATHLETIX 4.4.2 — récupération intelligente */
+/* ATHLETIX 4.4.3 — récupération intelligente */
 .recovery-card{border-color:#593036;background:linear-gradient(145deg,#211518,#141416)}
 .recovery-status{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #443238;background:#171316;border-radius:13px;margin:10px 0}
 .recovery-indicator{width:10px;height:10px;border-radius:50%;background:#ff777d;box-shadow:0 0 12px #ff777d66;flex:none}
@@ -182,7 +188,7 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
 .recovery-factor b{display:block;font-size:11px;margin-top:5px;color:#e8e5e7;overflow-wrap:anywhere}
 .recovery-note{font-size:11px;line-height:1.5;color:#aaa4a8;margin:10px 1px 0}
 
-/* ATHLETIX 4.4.2 — bilan personnel hebdomadaire */
+/* ATHLETIX 4.4.3 — bilan personnel hebdomadaire */
 .weekly-coach-card{border-color:#493035;background:linear-gradient(145deg,#211719,#131315)}
 .weekly-coach-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}
 .weekly-coach-grid>div{padding:11px 8px;border:1px solid #383238;background:#111114;border-radius:11px;min-width:0}
@@ -192,7 +198,7 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
 .weekly-coach-next>span{font-size:9px;letter-spacing:1.3px;font-weight:900;color:#ff858a}
 .weekly-coach-next p{margin:6px 0 0;font-size:12px;line-height:1.5;color:#e5dfe1}
 
-/* ATHLETIX 4.4.2 — rendu allégé et navigation plus fluide */
+/* ATHLETIX 4.4.3 — rendu allégé et navigation plus fluide */
 @media(max-width:700px){
  header,.tabs{backdrop-filter:none;-webkit-backdrop-filter:none}
  .card,.hero{box-shadow:none}
@@ -205,7 +211,7 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
 </style>
 </head>
 <body>
-<header><div class="brand"><span class="brand-mark" role="img" aria-label="Logo ATHLETIX"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 53 27 10h10l18 43H43L32 27 21 53Z" fill="#fff"/><path d="M23 39h18" stroke="#ff3038" stroke-width="5" stroke-linecap="round"/></svg></span> ATHLETIX <span class="version">4.4.2</span></div><div class="sub">TON ESPACE D’ENTRAÎNEMENT</div></header>
+<header><div class="brand"><span class="brand-mark" role="img" aria-label="Logo ATHLETIX"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 53 27 10h10l18 43H43L32 27 21 53Z" fill="#fff"/><path d="M23 39h18" stroke="#ff3038" stroke-width="5" stroke-linecap="round"/></svg></span> ATHLETIX <span class="version">4.4.3</span></div><div class="sub">TON ESPACE D’ENTRAÎNEMENT</div></header>
 <main>
 <section id="home">
  <div class="home-intro"><div class="eyebrow">TON ESPACE · SAISON 2026</div><p class="home-greeting">Bienvenue sur ATHLETIX.</p></div>
@@ -251,7 +257,7 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
   <div class="guided-top"><span class="eyebrow">MODE ENTRAÎNEMENT · GUIDÉ</span><span id="guidedProgress" class="tag">Exercice 1/7</span></div>
   <div class="bar guided-bar"><i id="guidedBar" style="width:0%"></i></div>
   <div id="guidedContent"></div>
-  <div id="guidedRest" class="guided-rest hide"><span class="eyebrow">TEMPS DE REPOS</span><strong id="guidedTimer">01:00</strong><p class="muted">Prends le temps de récupérer avant la prochaine série.</p><button class="secondary" onclick="skipGuidedRest()">Passer le repos</button></div>
+  <div id="guidedRest" class="guided-rest hide"><span class="eyebrow">TEMPS DE REPOS</span><strong id="guidedTimer">01:00</strong><p class="muted" id="guidedRestAdvice">Prends le temps de récupérer avant la prochaine série.</p><button class="secondary" onclick="skipGuidedRest()">Passer le repos</button></div>
   <div class="guided-actions"><button id="guidedDone" onclick="completeGuidedSet()">Valider la série</button><button class="secondary" onclick="skipGuidedExercise()">Passer l’exercice</button></div>
   <p class="small">Garde une technique propre. Si tu ressens une douleur, arrête l’exercice et préviens un adulte ou ton entraîneur.</p>
  </div>
@@ -263,7 +269,7 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
  <div class="card"><h2>Historique des séances</h2><div id="sessionHistory" class="muted">Aucune séance terminée.</div></div>
 </section>
 <section id="library" class="hide">
- <div class="eyebrow">ATHLETIX 4.4.2 · EXERCICES & ANATOMIE</div><h1>Bibliothèque</h1>
+ <div class="eyebrow">ATHLETIX 4.4.3 · EXERCICES & ANATOMIE</div><h1>Bibliothèque</h1>
  <div class="card">
   <div class="lib-switch">
    <button id="libExercisesTab" class="active" onclick="setLibraryMode('exercises')">Exercices</button>
@@ -303,6 +309,7 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
   <div class="muscle-list" id="muscleList"></div>
   <p class="small" style="margin:12px 0 0">Estimation basée sur tes séries enregistrées sur 28 jours. Elle montre le travail noté, pas la taille ni la force réelle du muscle.</p>
  </div>
+ <div class="card"><h2>Tes meilleurs repères enregistrés</h2><p class="small">Meilleur nombre de répétitions enregistré par exercice. Le poids utilisé est indiqué quand il a été renseigné. Ce sont des repères historiques, pas des objectifs à battre.</p><div id="personalBestGrid" class="personal-best-grid"></div></div>
  <div class="card"><h2>Évolution par exercice</h2><p class="small">Comparaison des deux dernières saisies au même poids, lorsque les données le permettent.</p><div id="exerciseTrends" class="progress-trend muted">Enregistre quelques séries pour voir les tendances.</div></div><div class="card"><h2>Par exercice</h2><div id="exerciseStats" class="muted">Enregistre quelques séries pour voir tes repères.</div></div><div class="card"><h2>Charge récente</h2><div id="loadSummary" class="muted">Les entraînements de la semaine apparaîtront ici.</div></div>
  <div class="card"><h2>Sauvegarde</h2><p class="muted">Tes données restent sur cet appareil. Exporte-les de temps en temps pour en garder une copie.</p><div class="actions"><button class="secondary" onclick="exportData()">Exporter mes données</button><button class="ghost" onclick="document.getElementById('importFile').click()">Importer une sauvegarde</button></div><input id="importFile" type="file" accept="application/json" class="hide" onchange="importData(event)"></div>
 </section>
@@ -322,9 +329,9 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
  <div class="card recovery-card"><div class="eyebrow">RÉCUPÉRATION · ANALYSE DU JOUR</div><h2>Comment récupérer aujourd'hui ?</h2><div class="recovery-status"><span class="recovery-indicator"></span><div><strong id="recoveryTitle">En attente de tes données</strong><small id="recoverySubtitle">Le coach regarde ton état et ta charge récente.</small></div></div><div class="recovery-factors"><div class="recovery-factor"><span>Fatigue</span><b id="recoveryFatigue">À renseigner</b></div><div class="recovery-factor"><span>Sommeil</span><b id="recoverySleep">À renseigner</b></div><div class="recovery-factor"><span>Hockey</span><b id="recoveryHockey">À vérifier</b></div><div class="recovery-factor"><span>Charge · 7 jours</span><b id="recoveryLoad">À calculer</b></div></div><p class="recovery-note" id="recoveryAdvice">Renseigne ton état du jour pour obtenir une lecture plus utile.</p><p class="small">Repère indicatif basé sur les données saisies dans ATHLETIX, pas un score médical. Si tu as mal ou si tu te sens vraiment mal, parle-en à un parent et à ton entraîneur.</p></div>
  <div class="card"><div class="eyebrow">RETOUR DU COACH</div><h2 id="adviceTitle">On ajuste selon tes sensations.</h2><p class="muted" id="adviceText">Enregistre ton état pour obtenir une recommandation.</p><div class="notice" id="nextStep">La régularité et la récupération passent avant la quantité.</div></div>
  <div class="card"><div class="eyebrow">PLAN DE JEU · DÉFENSE + MILIEU</div><h2>Le détail hockey du jour</h2><p class="muted" id="hockeyFocus">Le coach relie tes séances de renforcement à tes besoins sur le terrain.</p></div>
- <div class="card"><h2>Ce que le coach a pris en compte</h2><div id="coachFactors" class="muted">Tes dernières séances et ton état du jour seront résumés ici.</div></div><div class="card"><div class="eyebrow">DÉCISION DU COACH</div><h2 id="coachDecisionTitle">Pourquoi ce programme ?</h2><p id="coachDecision" class="muted">Le coach expliquera les éléments qui influencent la séance.</p></div><div class="card"><div class="eyebrow">PROGRESSION PERSONNELLE</div><h2>Ce que le coach apprend de tes exercices</h2><p class="muted">Les recommandations évoluent à partir de tes dernières séances enregistrées, sans augmenter automatiquement les charges.</p><div id="coachProgressList" class="coach-progress-list"><div class="muted">Enregistre quelques séries pour construire tes repères.</div></div></div><div class="card"><h2>Comment le coach décide</h2><p class="muted">ATHLETIX analyse les données enregistrées sur ton appareil : séances, répétitions, effort ressenti, fatigue, sommeil et hockey. Il adapte le programme avec des règles automatiques. Ce n'est pas une IA connectée à Internet et cela ne remplace pas ton entraîneur.</p></div>
+ <div class="card"><h2>Ce que le coach a pris en compte</h2><div id="coachFactors" class="muted">Tes dernières séances et ton état du jour seront résumés ici.</div></div><div class="card"><div class="eyebrow">DÉCISION DU COACH<div id="coachPlanSummary" class="coach-plan-summary">Le coach détaillera les séries, les répétitions et le repos prévus.</div></div><h2 id="coachDecisionTitle">Pourquoi ce programme ?</h2><p id="coachDecision" class="muted">Le coach expliquera les éléments qui influencent la séance.</p></div><div class="card"><div class="eyebrow">PROGRESSION PERSONNELLE</div><h2>Ce que le coach apprend de tes exercices</h2><p class="muted">Les recommandations évoluent à partir de tes dernières séances enregistrées, sans augmenter automatiquement les charges.</p><div id="coachProgressList" class="coach-progress-list"><div class="muted">Enregistre quelques séries pour construire tes repères.</div></div></div><div class="card"><h2>Comment le coach décide</h2><p class="muted">ATHLETIX analyse les données enregistrées sur ton appareil : séances, répétitions, effort ressenti, fatigue, sommeil et hockey. Il adapte le programme avec des règles automatiques. Ce n'est pas une IA connectée à Internet et cela ne remplace pas ton entraîneur.</p></div>
 </section>
-<footer>ATHLETIX 4.4.2 · Tes données restent sur ton appareil</footer>
+<footer>ATHLETIX 4.4.3 · Tes données restent sur ton appareil</footer>
 </main>
 <nav class="tabs">
  <button class="tab active" data-page="home" onclick="go('home')">⌂<br>Accueil</button>
@@ -334,7 +341,7 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
  <button class="tab" data-page="progress" onclick="go('progress')">↗<br>Progrès</button>
  <button class="tab" data-page="coach" onclick="go('coach')">✦<br>Coach</button>
 </nav>
-<script src="calendar.js?v=4.4.2"></script>
+<script src="calendar.js?v=4.4.3"></script>
 <script>
 const DB='athletix30_data';
 let muscleView='front', selectedMuscle='chest';
@@ -363,7 +370,7 @@ function startGuidedSession(name){
   const prescription=base?base[1]:'8 répétitions';
   const setMatch=String(row[1]).match(/(\d+)/);
   const repMatch=String(row[3]||'').match(/(\d+)/)||String(prescription).match(/[×x]\s*(\d+)/i);
-  return {name:row[0],sets:setMatch?Math.max(1,Math.min(4,Number(setMatch[1]))):1,reps:repMatch?Number(repMatch[1]):8,prescription:row[1],detail:row[2],done:0};
+  return {name:row[0],sets:setMatch?Math.max(1,Math.min(2,Number(setMatch[1]))):1,reps:repMatch?Number(repMatch[1]):8,prescription:row[1],detail:row[2],restSeconds:/squat|fente|soulevé|rowing|tirage/i.test(row[0])?90:60,done:0};
  });
  active={id:Date.now(),type:name,start:new Date().toISOString()};
  guided={exercises,index:0,effort:'ok',load:0,startedAt:Date.now()};
@@ -382,6 +389,8 @@ function renderGuidedExercise(){
  document.getElementById('guidedProgress').textContent='Exercice '+(guided.index+1)+'/'+total;
  document.getElementById('guidedBar').style.width=progress+'%';
  document.getElementById('guidedContent').innerHTML='<div class="guided-step">EXERCICE '+(guided.index+1)+' · SÉRIE '+(item.done+1)+'/'+item.sets+'</div><div class="guided-exercise-name">'+esc(item.name)+'</div><div class="guided-prescription">'+esc(item.prescription)+' · '+item.reps+' répétitions environ</div><p class="muted">'+esc(item.detail)+'</p><label>Effort ressenti</label><select id="guidedEffort"><option value="easy">Facile</option><option value="ok" selected>Bien maîtrisé</option><option value="hard">Difficile</option></select>';
+ const restAdvice=document.getElementById('guidedRestAdvice');
+ if(restAdvice)restAdvice.textContent=item.restSeconds>=90?'Prends jusqu’à 90 secondes si nécessaire. Repars seulement quand tu te sens prêt.':'Environ 60 secondes, ou davantage si tu en as besoin. Pas besoin de te presser.';
  document.getElementById('guidedRest').classList.add('hide');
  document.getElementById('guidedDone').disabled=false;
  document.getElementById('guidedDone').textContent='Valider la série';
@@ -402,7 +411,7 @@ function completeGuidedSet(){
  }
 }
 function startGuidedRest(){
- clearInterval(guidedTimerHandle);guidedSeconds=60;
+ clearInterval(guidedTimerHandle);guidedSeconds=guided?.exercises[guided.index]?.restSeconds||60;
  document.getElementById('guidedRest').classList.remove('hide');
  const tick=()=>{const el=document.getElementById('guidedTimer');if(el)el.textContent='00:'+String(guidedSeconds).padStart(2,'0');if(guidedSeconds<=0){clearInterval(guidedTimerHandle);guidedTimerHandle=null;skipGuidedRest();return}guidedSeconds--};
  tick();guidedTimerHandle=setInterval(tick,1000);
@@ -497,10 +506,24 @@ function adaptedPlan(which){
  if(r.level==='easy')return base.map(x=>[x[0],'1 série très facile',x[2]+' · volume réduit pour préserver la fraîcheur',exerciseRepRange(x[1]).min]);
  if(r.level==='normal'&&latestWell()?.nextMatch==='2days')return base.map(x=>[x[0],'1 série maîtrisée',x[2]+' · séance courte, garde de la fraîcheur',exerciseRepRange(x[1]).min]);
  const prior=data.entries.filter(e=>e.exercise&&e.date&&daysAgo(e.date)<21),hard=prior.filter(e=>e.effort==='hard').length;
- if(hard>=3)return base.map(x=>[x[0],'1 série facile',x[2]+' · on consolide avant d’augmenter',exerciseRepRange(x[1]).min]);
+ if(hard>=3)return base.map(x=>[x[0],'1 série facile',x[2]+' · plusieurs efforts difficiles récemment, on consolide',exerciseRepRange(x[1]).min]);
  return base.map(x=>{const f=exerciseFeedback(x[0],x[1]);return [x[0],f.sets,x[2]+' · '+f.note,f.reps]});
 }
-function renderPlan(){let r=readiness();document.getElementById('readinessTag').textContent=r.label;document.getElementById('programReason').textContent=r.reason;document.getElementById('programTitle').textContent=r.level==='pain'?'Priorité à la récupération':r.level==='easy'?'On allège un peu':'Un programme à ton rythme';['A','B'].forEach(k=>{const rows=adaptedPlan(k),el=document.getElementById(k==='A'?'tuesdayPlan':'thursdayPlan'),duration=document.getElementById(k==='A'?'tuesdayDuration':'thursdayDuration');el.innerHTML=rows.map(x=>`<div class="exercise"><b>${esc(x[0])}</b><div class="meta">${esc(x[1])} · ${esc(x[2])}</div></div>`).join('');if(duration){const totalSets=rows.reduce((n,x)=>n+(Number(String(x[1]).match(/\d+/)?.[0])||0),0);const minutes=rows.some(x=>/récupération et avis/i.test(x[0]))?0:Math.round(totalSets*1.7+Math.max(0,totalSets-1)*1);duration.textContent=minutes?'Durée estimée : '+Math.max(15,minutes)+' à '+(Math.max(15,minutes)+8)+' min · '+totalSets+' séries au total':'Pas de renforcement aujourd’hui.'}})}
+function renderPlan(){
+ const r=readiness();
+ document.getElementById('readinessTag').textContent=r.label;
+ document.getElementById('programReason').textContent=r.reason;
+ document.getElementById('programTitle').textContent=r.level==='pain'?'Priorité à la récupération':r.level==='easy'?'On allège un peu':'Un programme à ton rythme';
+ ['A','B'].forEach(k=>{
+  const rows=adaptedPlan(k),el=document.getElementById(k==='A'?'tuesdayPlan':'thursdayPlan'),duration=document.getElementById(k==='A'?'tuesdayDuration':'thursdayDuration');
+  el.innerHTML=rows.map(x=>'<div class="exercise"><b>'+esc(x[0])+'</b><div class="meta">'+esc(x[1])+' · '+esc(x[2])+'</div></div>').join('');
+  if(duration){
+   const totalSets=rows.reduce((n,x)=>n+(Number(String(x[1]).match(/\d+/)?.[0])||0),0);
+   const minutes=rows.some(x=>/récupération et avis/i.test(x[0]))?0:Math.round(totalSets*2.2+Math.max(0,totalSets-1)*1.25);
+   duration.textContent=minutes?'Durée estimée : '+Math.max(15,minutes)+' à '+(Math.max(15,minutes)+10)+' min · '+totalSets+' séries au total':'Pas de renforcement aujourd’hui.';
+  }
+ });
+}
 function coachDecisionSummary(){
  const r=readiness(),w=latestWell(),entries=recentEntries(7),sessions=recentSessions(7),hockey=recentHockeyDays(7),hard=entries.filter(e=>e.effort==='hard').length;
  const matchDays=calendarMatchDays();
@@ -512,6 +535,12 @@ function coachDecisionSummary(){
  else if(!entries.length&&!sessions.length){title='On construit les premiers repères.';detail='Il manque encore des séances enregistrées pour comparer ta progression. Le programme reste simple et tu peux noter tes sensations après chaque séance.';}
  else if(hockey>=3){title='Le hockey compte dans ta charge.';detail='Plusieurs jours de hockey sont déjà notés cette semaine. Le coach tient compte de cette activité et évite d’ajouter du travail inutile.';}
  const facts='Analyse sur 7 jours : '+sessions.length+' séance(s) terminée(s), '+entries.reduce((n,e)=>n+(Number(e.sets)||0),0)+' série(s) enregistrée(s), '+hockey+' jour(s) de hockey et '+hard+' effort(s) difficile(s).';
+ const which=/jeudi/i.test(document.getElementById('sessionType')?.value||'')?'B':'A';
+ const plan=r.level==='pain'?[]:adaptedPlan(which);
+ const plannedSets=plan.reduce((n,x)=>n+(Number(String(x[1]).match(/\d+/)?.[0])||0),0);
+ const reduced=plan.some(x=>/1 série/.test(x[1]));
+ const planText=plan.length?'Pour la prochaine séance : '+plannedSets+' séries prévues au total. '+(reduced?'Le volume est réduit pour préserver ta récupération. ':'Chaque exercice reste limité à 1 ou 2 séries. ')+'Le repos guidé varie d’environ 60 à 90 secondes selon le mouvement. Les estimations restent indicatives : la technique et tes sensations passent avant le chronomètre.':'Aucune séance de renforcement proposée aujourd’hui. En cas de douleur, préviens un parent et ton entraîneur.';
+ const planEl=document.getElementById('coachPlanSummary');if(planEl)planEl.textContent=planText;
  return {title,detail,facts};
 }
 function renderWeeklyCoachFocus(){
@@ -906,6 +935,21 @@ function renderProgressComparison(days){
   return '<div class="progress-compare"><b>'+now+'</b><span>'+label+'</span><em>'+esc(note)+'</em></div>';
  }).join('');
 }
+function renderPersonalBestReperes(entries){
+ const target=document.getElementById('personalBestGrid');if(!target)return;
+ const groups={};
+ entries.forEach(e=>{
+  if(!e.exercise)return;
+  const key=String(e.exercise).toLowerCase();
+  if(!groups[key])groups[key]={name:e.exercise,records:[]};
+  groups[key].records.push({reps:Number(e.reps)||0,load:Number(e.load)||0,date:e.date||''});
+ });
+ const rows=Object.values(groups).map(g=>{
+  const best=g.records.slice().sort((a,b)=>b.reps-a.reps)[0];
+  return {name:g.name,...best};
+ }).sort((a,b)=>b.reps-a.reps).slice(0,8);
+ target.innerHTML=rows.length?rows.map(r=>'<div class="personal-best"><b>'+r.reps+' reps</b><span>'+esc(r.name)+'</span><span>'+(r.load>0?esc(String(r.load))+' kg':'Poids non renseigné')+' · '+esc(r.date)+'</span></div>').join(''):'<div class="muted">Tes meilleurs repères apparaîtront après quelques saisies.</div>';
+}
 function renderExerciseTrends(entries){
  const target=document.getElementById('exerciseTrends');if(!target)return;
  const groups={};entries.forEach(e=>{if(!e.exercise)return;(groups[e.exercise]||(groups[e.exercise]=[])).push(e)});
@@ -960,7 +1004,7 @@ function renderProgressDashboard(){
   const hockey=recentHockeyDays(days);
   loadEl.textContent=sessions.length+' séance(s) terminée(s), '+hockey+' jour(s) de hockey renseigné(s) et '+sets+' séries notées sur les '+days+' derniers jours. '+(readiness().level==='easy'?'Le coach recommande de garder une semaine légère.':'Le coach tient compte de cette activité et de tes sensations.');
  }
- renderFourWeekProgress();renderProgressComparison(days);renderExerciseTrends(entries);
+ renderFourWeekProgress();renderProgressComparison(days);renderPersonalBestReperes(entries);renderExerciseTrends(entries);
  drawChart(days,entries,sessions);
 }
 function drawChart(days=progressDays,entries=recentEntries(days),sessions=recentSessions(days)){
@@ -993,7 +1037,7 @@ function importData(ev){let f=ev.target.files[0];if(!f)return;let reader=new Fil
 if('serviceWorker'in navigator){
  let athletixRefreshing=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(athletixRefreshing)return;athletixRefreshing=true;window.location.reload()});
- window.addEventListener('load',async()=>{try{const registration=await navigator.serviceWorker.register('./sw.js?v=4.4.2',{updateViaCache:'none'});await registration.update()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
+ window.addEventListener('load',async()=>{try{const registration=await navigator.serviceWorker.register('./sw.js?v=4.4.3',{updateViaCache:'none'});await registration.update()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
 }
 loadExerciseLibrary();
 resetCalendarForm();
