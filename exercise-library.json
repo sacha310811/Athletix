@@ -3,7 +3,7 @@
   "license": "CC0-1.0",
   "source": "https://github.com/MarvinNazari/exercise-images",
   "sourceNote": "Illustrations de référence. Certaines images sont générées par IA et n'ont pas été validées par un professionnel de santé ou un entraîneur.",
-  "count": 227,
+  "count": 229,
   "muscleLabels": {
     "chest": "Pectoraux",
     "shoulders": "Épaules",
@@ -658,7 +658,10 @@
         "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-pallof-press/start.webp",
         "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-pallof-press/end.webp"
       },
-      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)",
+      "instructions": "Place l’élastique à hauteur de poitrine, fixé solidement sur le côté. Tiens-le devant toi, éloigne les mains de la poitrine puis ramène-les. Le buste reste tourné vers l’avant.",
+      "cues": "Garde les pieds stables et résiste à la rotation.",
+      "mistakes": "Ne laisse pas les épaules ou le bassin pivoter. Vérifie que l’élastique est bien fixé."
     },
     {
       "id": "band-pull-apart",
@@ -719,7 +722,10 @@
         "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-row/start.webp",
         "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/band-row/end.webp"
       },
-      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)",
+      "instructions": "Assieds-toi ou tiens-toi debout avec l’élastique placé devant toi et solidement fixé. Tire les coudes vers l’arrière, puis tends les bras lentement.",
+      "cues": "Garde le buste stable et les épaules basses.",
+      "mistakes": "Ne balance pas le corps et ne hausse pas les épaules."
     },
     {
       "id": "band-squat",
@@ -917,7 +923,10 @@
         "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/bird-dog/start.webp",
         "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/bird-dog/end.webp"
       },
-      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)",
+      "instructions": "À quatre pattes, tends doucement un bras et la jambe opposée. Garde le bassin stable, reviens au centre et change de côté.",
+      "cues": "Allonge-toi dans deux directions sans cambrer le dos.",
+      "mistakes": "Évite de tourner le bassin ou de lever la jambe trop haut."
     },
     {
       "id": "bodyweight-good-mornings",
@@ -1002,7 +1011,10 @@
         "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/bodyweight-squat/start.webp",
         "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/bodyweight-squat/end.webp"
       },
-      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)",
+      "instructions": "Place tes pieds à peu près à la largeur des épaules. Plie les hanches et les genoux pour descendre comme si tu allais t’asseoir, puis remonte tranquillement. Garde les pieds au sol et le mouvement confortable.",
+      "cues": "Regarde devant toi, garde le dos naturel et les genoux orientés dans la direction des orteils.",
+      "mistakes": "Ne laisse pas les genoux s’effondrer vers l’intérieur et ne cherche pas à descendre plus bas que ce que ta mobilité permet."
     },
     {
       "id": "box-squat",
@@ -1444,7 +1456,10 @@
         "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dead-bug/start.webp",
         "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dead-bug/end.webp"
       },
-      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)",
+      "instructions": "Allonge-toi sur le dos, bras vers le plafond et hanches et genoux pliés. Éloigne lentement un bras et la jambe opposée, puis reviens et alterne.",
+      "cues": "Garde le bassin stable et le bas du dos dans une position confortable.",
+      "mistakes": "Réduis l’amplitude si le dos se creuse ou si tu perds le contrôle."
     },
     {
       "id": "dead-hang",
@@ -2008,7 +2023,10 @@
         "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-romanian-deadlift/start.webp",
         "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-romanian-deadlift/end.webp"
       },
-      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)",
+      "instructions": "Debout, tiens les haltères légers devant les cuisses. Déplace les hanches vers l’arrière en gardant les genoux légèrement fléchis et les haltères proches des jambes. Redresse-toi en ramenant les hanches sous le buste.",
+      "cues": "Le mouvement vient des hanches ; garde le dos naturel et les haltères près du corps.",
+      "mistakes": "Ne cherche pas à descendre bas et ne transforme pas le mouvement en squat."
     },
     {
       "id": "dumbbell-row",
@@ -2040,7 +2058,10 @@
         "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-row/start.webp",
         "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/dumbbell-row/end.webp"
       },
-      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)",
+      "instructions": "Pose une main sur un banc stable et penche légèrement le buste en gardant le dos naturel. Avec l’autre main, tire l’haltère vers le côté du bassin, puis redescends lentement. Change de côté.",
+      "cues": "Garde l’épaule éloignée de l’oreille et évite de tourner le buste.",
+      "mistakes": "Ne donne pas d’élan avec le dos et ne tire pas l’haltère vers l’épaule."
     },
     {
       "id": "dumbbell-scaption",
@@ -2522,7 +2543,10 @@
         "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/glute-bridge/start.webp",
         "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/glute-bridge/end.webp"
       },
-      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)",
+      "instructions": "Allonge-toi sur le dos, genoux pliés et pieds au sol. Contracte doucement les fessiers pour soulever le bassin, puis redescends avec contrôle.",
+      "cues": "Garde les côtes calmes et pousse dans les pieds.",
+      "mistakes": "Ne cambre pas exagérément le bas du dos et ne pousse pas sur la nuque."
     },
     {
       "id": "glute-bridge-march",
@@ -2884,7 +2908,10 @@
         "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/incline-push-up/start.webp",
         "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/incline-push-up/end.webp"
       },
-      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)",
+      "instructions": "Place les mains sur un banc stable, un peu plus écartées que les épaules. Garde le corps aligné, plie les coudes pour rapprocher la poitrine du banc, puis repousse.",
+      "cues": "Serre légèrement le tronc et garde la tête dans le prolongement du dos.",
+      "mistakes": "Ne creuse pas le bas du dos et ne laisse pas les coudes partir complètement sur les côtés."
     },
     {
       "id": "knee-plank",
@@ -3039,7 +3066,10 @@
         "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/lateral-lunge/start.webp",
         "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/lateral-lunge/end.webp"
       },
-      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)",
+      "instructions": "Debout, fais un pas assez large sur le côté. Plie la hanche et le genou de la jambe qui reçoit le poids tandis que l’autre jambe reste plus tendue. Repousse le sol pour revenir au centre.",
+      "cues": "Garde le pied de la jambe pliée au sol et le bassin contrôlé.",
+      "mistakes": "Ne force pas l’amplitude et évite que le genou rentre vers l’intérieur."
     },
     {
       "id": "lateral-raises",
@@ -3784,7 +3814,10 @@
         "start": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/reverse-lunge/start.webp",
         "end": "https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/images/reverse-lunge/end.webp"
       },
-      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)"
+      "source": "MarvinNazari / Open Exercise Illustrations (CC0 1.0)",
+      "instructions": "Debout, fais un pas vers l’arrière. Plie doucement les deux genoux, puis pousse dans le pied avant pour revenir debout. Alterne les jambes.",
+      "cues": "Garde le bassin stable et le pied avant bien posé.",
+      "mistakes": "Évite de perdre l’équilibre, de laisser le genou avant partir vers l’intérieur ou de descendre trop bas."
     },
     {
       "id": "reverse-nordic",
@@ -6649,6 +6682,48 @@
       "cues": "Effectue le mouvement lentement, avec une amplitude confortable et une charge facile à maîtriser.",
       "mistakes": "Évite les à-coups, les compensations et toute douleur. Demande à un encadrant de te montrer le réglage de la machine.",
       "source": "ATHLETIX · fiche technique originale"
+    },
+    {
+      "id": "bodyweight-calf-raise",
+      "name": "Mollets debout au poids du corps",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "calves"
+      ],
+      "secondary": [
+        "tibialis"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "isolation",
+      "unilateral": false,
+      "pattern": "calf",
+      "instructions": "Debout près d’un support stable, monte lentement sur la pointe des pieds, marque une courte pause puis redescends doucement.",
+      "cues": "Garde les chevilles alignées et répartis le poids sur l’avant du pied.",
+      "mistakes": "Évite de rebondir ou de rouler les chevilles vers l’extérieur.",
+      "source": "ATHLETIX · fiche technique pédagogique"
+    },
+    {
+      "id": "single-leg-balance",
+      "name": "Équilibre sur une jambe",
+      "equipment": [],
+      "equipmentLabel": "Poids du corps",
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "calves"
+      ],
+      "alsoTargets": [],
+      "level": "beginner",
+      "category": "stability",
+      "unilateral": true,
+      "pattern": "balance",
+      "instructions": "Place-toi près d’un mur ou d’un support stable. Décolle un pied du sol et tiens l’équilibre sur l’autre jambe, puis change de côté.",
+      "cues": "Regarde un point fixe et garde le genou légèrement souple.",
+      "mistakes": "Ne cherche pas à tenir à tout prix : pose le pied si tu perds l’équilibre.",
+      "source": "ATHLETIX · fiche technique pédagogique"
     }
   ],
   "environmentLabels": {
