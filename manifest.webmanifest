@@ -1,15 +1,15 @@
 {
-  "name": "ATHLETIX 4.4.3",
+  "name": "ATHLETIX 4.4.4",
   "short_name": "ATHLETIX",
   "id": "./",
-  "start_url": "./?v=443",
+  "start_url": "./?v=444",
   "scope": "./",
   "display": "standalone",
   "background_color": "#080809",
   "theme_color": "#080809",
   "icons": [
     {
-      "src": "athletix-app-38.svg?v=443",
+      "src": "athletix-app-38.svg?v=444",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
