@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09090b">
-<meta name="application-name" content="ATHLETIX 4.4.4">
-<link rel="manifest" href="manifest.webmanifest?v=4.4.4">
-<link rel="icon" href="athletix-37.svg?v=444" type="image/svg+xml">
-<title>ATHLETIX 4.4.4</title>
+<meta name="application-name" content="ATHLETIX 4.4.5">
+<link rel="manifest" href="manifest.webmanifest?v=4.4.5">
+<link rel="icon" href="athletix-37.svg?v=445" type="image/svg+xml">
+<title>ATHLETIX 4.4.5</title>
 <style>
 :root{color-scheme:dark;--bg:#09090b;--panel:#151518;--panel2:#202024;--line:#333338;--text:#f5f5f6;--muted:#a1a1aa;--mint:#ff3038;--blue:#ff777d;--orange:#ff9b72;--red:#ff4b52}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:0 0 calc(82px + env(safe-area-inset-bottom))}
@@ -130,17 +130,17 @@ header{border-bottom-color:#512126;background:linear-gradient(90deg,#09090bf7,#1
 button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
 @media(min-width:600px){.performance-grid strong{font-size:29px}}
 
-/* ATHLETIX 4.4.4 — accès direct aux fiches depuis le programme */
+/* ATHLETIX 4.4.5 — accès direct aux fiches depuis le programme */
 .coach-exercise-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .coach-exercise-row .exercise{flex:1;min-width:0}
 .coach-exercise-link{flex-shrink:0;padding:7px 10px!important;font-size:10px!important}
-/* ATHLETIX 4.4.4 — repères, repos et explications coach */
+/* ATHLETIX 4.4.5 — repères, repos et explications coach */
 .personal-best-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
 .personal-best{min-width:0;padding:11px;border:1px solid #383038;border-radius:12px;background:#111114}
 .personal-best b{display:block;font-size:19px;color:#ff7379;line-height:1.2}
 .personal-best span{display:block;margin-top:4px;font-size:10px;color:#aaa}
 .coach-plan-summary{padding:11px;border:1px solid #4b292e;background:#1b1215;border-radius:12px;margin-top:10px;font-size:11px;line-height:1.5;color:#d9cdd0}
-/* ATHLETIX 4.4.4 — bilan de progression sur 4 semaines */
+/* ATHLETIX 4.4.5 — bilan de progression sur 4 semaines */
 .four-week-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
 .four-week-col{min-width:0;padding:9px 6px;border:1px solid #343037;border-radius:11px;background:#101012;text-align:center}
 .four-week-col b{display:block;font-size:17px;color:#ff646b}
@@ -148,7 +148,7 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
 .four-week-col i{display:block;height:5px;border-radius:8px;background:#ff4149;margin-top:8px}
 .four-week-note{font-size:11px;line-height:1.5;color:#a1a1aa;margin:8px 0 0}
 
-/* ATHLETIX 4.4.4 — statistiques et progression */
+/* ATHLETIX 4.4.5 — statistiques et progression */
 .progress-filter{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px}
 .progress-filter>div{display:grid;gap:4px;min-width:0}.progress-filter b{font-size:12px}
 .progress-filter select{width:auto;min-width:145px;margin:0;padding:9px 10px;font-size:11px}
@@ -159,7 +159,7 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
 .progress-chart-head h2{margin:0}
 #chart{display:block;width:100%;height:180px;margin-top:8px}
 @media(max-width:370px){.progress-filter{align-items:flex-start;flex-direction:column}.progress-filter select{width:100%}.progress-kpis .stat strong{font-size:22px}}
-/* ATHLETIX 4.4.4 — mode entraînement guidé */
+/* ATHLETIX 4.4.5 — mode entraînement guidé */
 .guided-workout{border-color:#713039;background:linear-gradient(150deg,#241417,#141416)}
 .guided-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .guided-bar{margin:13px 0 17px;height:8px;background:#383037}
@@ -175,13 +175,13 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
 .session-clock{margin:12px 0;padding:13px;border:1px solid #633039;border-radius:13px;background:#170f11;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.session-clock strong{font-size:30px;font-variant-numeric:tabular-nums;color:#ff6269;letter-spacing:1px}.session-clock .small{width:100%}
 .guided-complete strong{display:block;font-size:24px;color:#ff6269;margin:8px 0}
 .calendar-weekbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.calendar-weekbar button{padding:9px 11px;font-size:11px}.calendar-day{padding:12px 0;border-top:1px solid #303036}.calendar-day:first-child{border-top:0}.calendar-day-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}.calendar-day-head b{font-size:12px}.calendar-event{display:flex;align-items:center;gap:9px;padding:10px;margin:6px 0;border:1px solid #37373d;border-radius:12px;background:#111114}.calendar-event-mark{width:4px;align-self:stretch;border-radius:8px;background:#ff555c;flex:none}.calendar-event-main{flex:1;min-width:0}.calendar-event-main b{display:block;font-size:12px;overflow-wrap:anywhere}.calendar-event-main span{display:block;margin-top:3px;color:#9999a1;font-size:10px}.calendar-event-actions{display:flex;gap:5px;flex:none}.calendar-event-actions button{padding:7px 8px;font-size:10px}.calendar-empty{padding:12px;border:1px dashed #38383f;border-radius:11px;color:#8f8f97;font-size:11px;text-align:center}.calendar-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.calendar-form-grid>div{min-width:0}.calendar-repeat{display:flex;align-items:center;gap:9px;padding:10px 0;color:#ddd;font-size:11px}.calendar-repeat input{width:18px;height:18px;margin:0;accent-color:#ff3038}.calendar-type{display:inline-block;padding:4px 7px;border-radius:20px;background:#321519;color:#ff8b91;font-size:9px;font-weight:800}@media(max-width:390px){.tabs{grid-template-columns:repeat(7,minmax(0,1fr))}.tab{font-size:8px}.calendar-event{padding:8px}.calendar-event-actions{flex-direction:column}}@media(min-width:391px){.tabs{grid-template-columns:repeat(7,minmax(0,1fr))}}
-/* ATHLETIX 4.4.4 — progression coach */
+/* ATHLETIX 4.4.5 — progression coach */
 .coach-progress-list{display:grid;gap:8px;margin-top:10px}.coach-progress-item{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 11px;border:1px solid #34343a;border-radius:11px;background:#101012}.coach-progress-item b{display:block;font-size:11px}.coach-progress-item span{display:block;color:#9999a1;font-size:10px;line-height:1.45;margin-top:4px}.coach-progress-state{flex:none;padding:5px 7px;border-radius:20px;background:#321519;color:#ff858a;font-size:9px;font-weight:800}
 
-/* ATHLETIX 4.4.4 — statistiques comparatives */
+/* ATHLETIX 4.4.5 — statistiques comparatives */
 .progress-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.progress-compare{padding:12px;border:1px solid #34343a;border-radius:12px;background:#111114}.progress-compare b{display:block;font-size:20px;letter-spacing:-.4px}.progress-compare span{display:block;color:#a1a1aa;font-size:10px;margin-top:4px}.progress-compare em{display:block;font-style:normal;font-size:10px;color:#b8b8c0;margin-top:6px}.progress-trend{display:grid;gap:8px;margin-top:10px}.progress-trend-row{padding:11px;border:1px solid #34343a;border-radius:11px;background:#111114}.progress-trend-row strong{display:block;font-size:12px}.progress-trend-row small{display:block;color:#a1a1aa;font-size:10px;line-height:1.45;margin-top:4px}
 
-/* ATHLETIX 4.4.4 — récupération intelligente */
+/* ATHLETIX 4.4.5 — récupération intelligente */
 .recovery-card{border-color:#593036;background:linear-gradient(145deg,#211518,#141416)}
 .recovery-status{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #443238;background:#171316;border-radius:13px;margin:10px 0}
 .recovery-indicator{width:10px;height:10px;border-radius:50%;background:#ff777d;box-shadow:0 0 12px #ff777d66;flex:none}
@@ -192,7 +192,7 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
 .recovery-factor b{display:block;font-size:11px;margin-top:5px;color:#e8e5e7;overflow-wrap:anywhere}
 .recovery-note{font-size:11px;line-height:1.5;color:#aaa4a8;margin:10px 1px 0}
 
-/* ATHLETIX 4.4.4 — bilan personnel hebdomadaire */
+/* ATHLETIX 4.4.5 — bilan personnel hebdomadaire */
 .weekly-coach-card{border-color:#493035;background:linear-gradient(145deg,#211719,#131315)}
 .weekly-coach-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}
 .weekly-coach-grid>div{padding:11px 8px;border:1px solid #383238;background:#111114;border-radius:11px;min-width:0}
@@ -202,7 +202,7 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
 .weekly-coach-next>span{font-size:9px;letter-spacing:1.3px;font-weight:900;color:#ff858a}
 .weekly-coach-next p{margin:6px 0 0;font-size:12px;line-height:1.5;color:#e5dfe1}
 
-/* ATHLETIX 4.4.4 — rendu allégé et navigation plus fluide */
+/* ATHLETIX 4.4.5 — rendu allégé et navigation plus fluide */
 @media(max-width:700px){
  header,.tabs{backdrop-filter:none;-webkit-backdrop-filter:none}
  .card,.hero{box-shadow:none}
@@ -215,7 +215,7 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
 </style>
 </head>
 <body>
-<header><div class="brand"><span class="brand-mark" role="img" aria-label="Logo ATHLETIX"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 53 27 10h10l18 43H43L32 27 21 53Z" fill="#fff"/><path d="M23 39h18" stroke="#ff3038" stroke-width="5" stroke-linecap="round"/></svg></span> ATHLETIX <span class="version">4.4.4</span></div><div class="sub">TON ESPACE D’ENTRAÎNEMENT</div></header>
+<header><div class="brand"><span class="brand-mark" role="img" aria-label="Logo ATHLETIX"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 53 27 10h10l18 43H43L32 27 21 53Z" fill="#fff"/><path d="M23 39h18" stroke="#ff3038" stroke-width="5" stroke-linecap="round"/></svg></span> ATHLETIX <span class="version">4.4.5</span></div><div class="sub">TON ESPACE D’ENTRAÎNEMENT</div></header>
 <main>
 <section id="home">
  <div class="home-intro"><div class="eyebrow">TON ESPACE · SAISON 2026</div><p class="home-greeting">Bienvenue sur ATHLETIX.</p></div>
@@ -273,7 +273,7 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
  <div class="card"><h2>Historique des séances</h2><div id="sessionHistory" class="muted">Aucune séance terminée.</div></div>
 </section>
 <section id="library" class="hide">
- <div class="eyebrow">ATHLETIX 4.4.4 · EXERCICES & ANATOMIE</div><h1>Bibliothèque</h1>
+ <div class="eyebrow">ATHLETIX 4.4.5 · EXERCICES & ANATOMIE</div><h1>Bibliothèque</h1>
  <div class="card">
   <div class="lib-switch">
    <button id="libExercisesTab" class="active" onclick="setLibraryMode('exercises')">Exercices</button>
@@ -317,7 +317,7 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
  <div class="card"><h2>Évolution par exercice</h2><p class="small">Comparaison des deux dernières saisies au même poids, lorsque les données le permettent.</p><div id="exerciseTrends" class="progress-trend muted">Enregistre quelques séries pour voir les tendances.</div></div><div class="card"><h2>Par exercice</h2><div id="exerciseStats" class="muted">Enregistre quelques séries pour voir tes repères.</div></div><div class="card"><h2>Charge récente</h2><div id="loadSummary" class="muted">Les entraînements de la semaine apparaîtront ici.</div></div>
  <div class="card"><h2>Sauvegarde</h2><p class="muted">Tes données restent sur cet appareil. Exporte-les de temps en temps pour en garder une copie.</p><div class="actions"><button class="secondary" onclick="exportData()">Exporter mes données</button><button class="ghost" onclick="document.getElementById('importFile').click()">Importer une sauvegarde</button></div><input id="importFile" type="file" accept="application/json" class="hide" onchange="importData(event)"></div>
 </section>
-<section id="calendar" class="hide"><div class="eyebrow">ORGANISATION SPORTIVE</div><h1>Mon calendrier</h1><p class="muted">Tes entraînements de hockey, tes matchs et tes autres activités. Une répétition hebdomadaire reste un seul événement enregistré : aucune copie en double.</p><div class="card"><div class="calendar-weekbar"><button class="secondary" onclick="shiftCalendarWeek(-7)">←</button><div style="text-align:center;flex:1"><b id="calendarWeekLabel">Cette semaine</b><div class="small">Vue sur 7 jours</div></div><button class="secondary" onclick="shiftCalendarWeek(7)">→</button></div><button class="ghost" style="width:100%;margin-bottom:10px" onclick="calendarGoToday()">Revenir à cette semaine</button><div id="calendarWeekList"></div></div><div class="card" id="calendarFormCard"><div class="eyebrow">AJOUTER AU PLANNING</div><h2 id="calendarFormTitle">Nouvel événement</h2><form onsubmit="return saveCalendarEvent(event)"><label>Nom de l'événement</label><input id="calendarTitle" maxlength="60" required placeholder="Ex. Entraînement avec le club"><div class="calendar-form-grid"><div><label>Type</label><select id="calendarType"><option value="hockey">Entraînement hockey</option><option value="match">Match</option><option value="strength">Renforcement ATHLETIX</option><option value="recovery">Récupération</option><option value="other">Autre</option></select></div><div><label>Date</label><input id="calendarDate" type="date" required></div><div><label>Heure (facultatif)</label><input id="calendarTime" type="time"></div><div><label>Durée (minutes, facultatif)</label><input id="calendarDuration" type="number" min="0" max="600" step="5" placeholder="Ex. 90"></div></div><label class="calendar-repeat"><input id="calendarRepeat" type="checkbox" onchange="toggleCalendarRepeat()"> Répéter chaque semaine</label><div id="calendarRepeatEndWrap" class="hide"><label>Répéter jusqu'au (facultatif)</label><input id="calendarRepeatEnd" type="date"></div><div class="actions" style="margin-top:8px"><button type="submit" id="calendarSaveBtn">Ajouter au calendrier</button><button type="button" class="secondary hide" id="calendarCancelBtn" onclick="resetCalendarForm()">Annuler</button></div></form></div><div class="card"><h2>Le coach et ton planning</h2><p class="muted">Le coach consulte les prochains matchs et entraînements de hockey inscrits ici pour tenir compte de ta charge prévue. Le calendrier ne marque pas automatiquement une activité comme réalisée : note-la après l'avoir faite.</p></div></section><section id="coach" class="hide">
+<section id="calendar" class="hide"><div class="eyebrow">ORGANISATION SPORTIVE</div><h1>Mon calendrier</h1><p class="muted">Tes entraînements de hockey, tes matchs et tes autres activités. Une répétition hebdomadaire reste un seul événement enregistré : aucune copie en double.</p><div class="card"><div class="calendar-weekbar"><button class="secondary" onclick="shiftCalendarWeek(-7)">←</button><div style="text-align:center;flex:1"><b id="calendarWeekLabel">Cette semaine</b><div class="small">Vue sur 7 jours</div></div><button class="secondary" onclick="shiftCalendarWeek(7)">→</button></div><button class="ghost" style="width:100%;margin-bottom:10px" onclick="calendarGoToday()">Revenir à cette semaine</button><div id="calendarWeekList"></div></div><div class="card" id="calendarFormCard"><div class="eyebrow">AJOUTER AU PLANNING</div><h2 id="calendarFormTitle">Nouvel événement</h2><form onsubmit="return saveCalendarEvent(event)"><label>Nom de l'événement</label><input id="calendarTitle" maxlength="60" required placeholder="Ex. Entraînement avec le club"><div class="calendar-form-grid"><div><label>Type</label><select id="calendarType"><option value="hockey">Entraînement hockey</option><option value="match">Match</option><option value="strength">Renforcement ATHLETIX</option><option value="recovery">Récupération</option><option value="other">Autre</option></select></div><div><label>Date</label><input id="calendarDate" type="date" required></div><div><label>Heure (facultatif)</label><input id="calendarTime" type="time"></div><div><label>Durée (minutes, facultatif)</label><input id="calendarDuration" type="number" min="0" max="600" step="5" placeholder="Ex. 90"></div></div><label class="calendar-repeat"><input id="calendarRepeat" type="checkbox" onchange="toggleCalendarRepeat()"> Répéter chaque semaine</label><div id="calendarRepeatEndWrap" class="hide"><label>Répéter jusqu'au (facultatif)</label><input id="calendarRepeatEnd" type="date"></div><div class="actions" style="margin-top:8px"><button type="submit" id="calendarSaveBtn">Ajouter au calendrier</button><button type="button" class="secondary hide" id="calendarCancelBtn" onclick="resetCalendarForm()">Annuler</button></div></form></div><div class="card" id="notificationCard"><div class="eyebrow">RAPPELS · TON PLANNING</div><h2>Notifications les jours de séance</h2><p class="muted">Reçois un rappel les jours où tu as prévu un entraînement de hockey ou une séance de renforcement ATHLETIX.</p><div class="row" style="align-items:end"><div><label for="sessionReminderTime">Heure du rappel</label><input id="sessionReminderTime" type="time" value="08:00"></div><div style="display:flex;align-items:end"><button id="enableSessionReminders" type="button" style="width:100%" onclick="enableSessionReminders()">Activer les rappels</button></div></div><p class="small" id="notificationStatus" aria-live="polite">Les rappels sont désactivés.</p><p class="small">Important : sur cette version, ATHLETIX peut envoyer le rappel quand l’application est ouverte ou active. Il ne peut pas garantir une notification si le navigateur ou l’application est complètement fermé.</p></div><div class="card"><h2>Le coach et ton planning</h2><p class="muted">Le coach consulte les prochains matchs et entraînements de hockey inscrits ici pour tenir compte de ta charge prévue. Le calendrier ne marque pas automatiquement une activité comme réalisée : note-la après l'avoir faite.</p></div></section><section id="coach" class="hide">
  <div class="eyebrow">TON POINT DU JOUR</div><h1>Comment tu te sens ?</h1>
  <div class="card"><p class="muted">Quelques infos rapides pour adapter ta séance du jour.</p>
  <label>Fatigue générale</label><select id="fatigue"><option value="low">Plutôt en forme</option><option value="mid" selected>Fatigue normale</option><option value="high">Très fatigué</option></select>
@@ -335,7 +335,7 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
  <div class="card"><div class="eyebrow">PLAN DE JEU · DÉFENSE + MILIEU</div><h2>Le détail hockey du jour</h2><p class="muted" id="hockeyFocus">Le coach relie tes séances de renforcement à tes besoins sur le terrain.</p></div>
  <div class="card"><h2>Ce que le coach a pris en compte</h2><div id="coachFactors" class="muted">Tes dernières séances et ton état du jour seront résumés ici.</div></div><div class="card"><div class="eyebrow">DÉCISION DU COACH<div id="coachPlanSummary" class="coach-plan-summary">Le coach détaillera les séries, les répétitions et le repos prévus.</div></div><h2 id="coachDecisionTitle">Pourquoi ce programme ?</h2><p id="coachDecision" class="muted">Le coach expliquera les éléments qui influencent la séance.</p></div><div class="card"><div class="eyebrow">PROGRESSION PERSONNELLE</div><h2>Ce que le coach apprend de tes exercices</h2><p class="muted">Les recommandations évoluent à partir de tes dernières séances enregistrées, sans augmenter automatiquement les charges.</p><div id="coachProgressList" class="coach-progress-list"><div class="muted">Enregistre quelques séries pour construire tes repères.</div></div></div><div class="card"><h2>Comment le coach décide</h2><p class="muted">ATHLETIX analyse les données enregistrées sur ton appareil : séances, répétitions, effort ressenti, fatigue, sommeil et hockey. Il adapte le programme avec des règles automatiques. Ce n'est pas une IA connectée à Internet et cela ne remplace pas ton entraîneur.</p></div>
 </section>
-<footer>ATHLETIX 4.4.4 · Tes données restent sur ton appareil</footer>
+<footer>ATHLETIX 4.4.5 · Tes données restent sur ton appareil</footer>
 </main>
 <nav class="tabs">
  <button class="tab active" data-page="home" onclick="go('home')">⌂<br>Accueil</button>
@@ -345,7 +345,7 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
  <button class="tab" data-page="progress" onclick="go('progress')">↗<br>Progrès</button>
  <button class="tab" data-page="coach" onclick="go('coach')">✦<br>Coach</button>
 </nav>
-<script src="calendar.js?v=4.4.4"></script>
+<script src="calendar.js?v=4.4.5"></script>
 <script>
 const DB='athletix30_data';
 let muscleView='front', selectedMuscle='chest';
@@ -713,7 +713,7 @@ const LIB_MUSCLE_TO_APP={chest:'chest',shoulders:'shoulders',biceps:'biceps',tri
 const LIBRARY_MUSCLES=MUSCLES;
 const APP_TO_LIBRARY_MUSCLE={chest:'chest',shoulders:'shoulders',biceps:'biceps',triceps:'triceps',forearms:'forearms',lats:'lats',trapezius:'traps',lowerback:'lower_back',abs:'core',obliques:'obliques',glutes:'glutes',quads:'quads',hamstrings:'hamstrings',calves:'calves',tibialis:'tibialis',adductors:'adductors'};
 function loadExerciseLibrary(){
- fetch('./exercise-library.json?v=4.4.4').then(r=>{if(!r.ok)throw new Error('Bibliothèque indisponible');return r.json()}).then(json=>{
+ fetch('./exercise-library.json?v=4.4.5').then(r=>{if(!r.ok)throw new Error('Bibliothèque indisponible');return r.json()}).then(json=>{
   libraryData=json;exerciseLibrary=Array.isArray(json.exercises)?json.exercises:[];libraryReady=true;
   const filter=document.getElementById('libMuscleFilter');
   if(filter&&filter.options.length===1)LIBRARY_MUSCLES.forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=m.name;filter.appendChild(o)});
@@ -1049,13 +1049,81 @@ function drawChart(days=progressDays,entries=recentEntries(days),sessions=recent
 }
 function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='athletix-3-sauvegarde.json';a.click();URL.revokeObjectURL(u)}
 function importData(ev){let f=ev.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{try{let d=JSON.parse(reader.result);if(!Array.isArray(d.entries)||!Array.isArray(d.sessions)||!Array.isArray(d.wellness))throw 0;data=d;if(!Array.isArray(data.calendarEvents))data.calendarEvents=[];save();render();alert('Sauvegarde importée.')}catch(e){alert('Ce fichier ne semble pas être une sauvegarde ATHLETIX valide.')}};reader.readAsText(f)}
+
+/* ATHLETIX 4.4.5 — rappels locaux pour les jours de séance */
+const SESSION_REMINDER_KEY='athletix_session_reminders_v1';
+let athletixSWRegistration=null,sessionReminderTimer=null;
+function getSessionReminderSettings(){try{return JSON.parse(localStorage.getItem(SESSION_REMINDER_KEY))||{enabled:false,time:'08:00',sent:[]}}catch(e){return{enabled:false,time:'08:00',sent:[]}}}
+function saveSessionReminderSettings(settings){localStorage.setItem(SESSION_REMINDER_KEY,JSON.stringify(settings))}
+function renderSessionReminderSettings(){
+ const settings=getSessionReminderSettings(),time=document.getElementById('sessionReminderTime'),button=document.getElementById('enableSessionReminders'),status=document.getElementById('notificationStatus');
+ if(time)time.value=settings.time||'08:00';
+ if(button)button.textContent=settings.enabled?'Désactiver les rappels':'Activer les rappels';
+ if(status){
+  if(!('Notification'in window))status.textContent='Les notifications ne sont pas prises en charge par ce navigateur.';
+  else if(settings.enabled&&Notification.permission==='granted')status.textContent='Rappels activés · chaque jour de hockey ou de renforcement prévu, à '+(settings.time||'08:00')+'.';
+  else if(Notification.permission==='denied')status.textContent='Les notifications sont bloquées dans les réglages du navigateur. Tu peux les autoriser depuis les paramètres du site.';
+  else status.textContent=settings.enabled?'Autorisation des notifications nécessaire.':'Les rappels sont désactivés.';
+ }
+}
+async function enableSessionReminders(){
+ const settings=getSessionReminderSettings(),button=document.getElementById('enableSessionReminders');
+ if(settings.enabled){settings.enabled=false;saveSessionReminderSettings(settings);renderSessionReminderSettings();return}
+ if(!('Notification'in window)){alert('Ce navigateur ne prend pas en charge les notifications.');return}
+ if(!window.isSecureContext){alert('Les notifications nécessitent une connexion sécurisée HTTPS.');return}
+ try{
+  const permission=await Notification.requestPermission();
+  if(permission!=='granted'){renderSessionReminderSettings();alert('Autorisation non accordée. Tu peux la modifier dans les paramètres du navigateur.');return}
+  settings.enabled=true;settings.time=document.getElementById('sessionReminderTime')?.value||'08:00';saveSessionReminderSettings(settings);
+  renderSessionReminderSettings();checkSessionReminders();
+ }catch(error){console.warn('Activation des rappels impossible',error);alert('Impossible d’activer les notifications sur cet appareil.')}
+}
+function updateSessionReminderTime(){
+ const settings=getSessionReminderSettings();settings.time=document.getElementById('sessionReminderTime')?.value||'08:00';saveSessionReminderSettings(settings);renderSessionReminderSettings();
+}
+function sessionReminderEventsForToday(){
+ const todayKey=localDateKey(new Date());
+ return calendarOccurrences(new Date(todayKey+'T12:00:00'),new Date(todayKey+'T12:00:00')).filter(ev=>ev.occurrenceDate===todayKey&&(ev.type==='hockey'||ev.type==='strength'));
+}
+async function sendSessionReminder(ev){
+ const title=ev.type==='strength'?'Séance de renforcement ATHLETIX':'Entraînement de hockey';
+ const body=(ev.title||title)+(ev.time?' · prévu à '+ev.time:'')+'. Pense à préparer tes affaires et à écouter tes sensations.';
+ try{
+  if(athletixSWRegistration&&athletixSWRegistration.showNotification){
+   await athletixSWRegistration.showNotification(title,{body,icon:'./athletix-app-38.svg?v=445',badge:'./athletix-37.svg?v=445',tag:'athletix-session-'+ev.id+'-'+ev.occurrenceDate,data:{url:'./?v=445'}});
+  }else new Notification(title,{body,tag:'athletix-session-'+ev.id+'-'+ev.occurrenceDate});
+ }catch(error){console.warn('Notification ATHLETIX non envoyée',error)}
+}
+function checkSessionReminders(){
+ const settings=getSessionReminderSettings();if(!settings.enabled||!('Notification'in window)||Notification.permission!=='granted')return;
+ const [hour,minute]=(settings.time||'08:00').split(':').map(Number),now=new Date(),target=new Date(now.getFullYear(),now.getMonth(),now.getDate(),hour||0,minute||0,0,0);
+ if(now<target||now-target>3*60*60*1000)return;
+ const sent=new Set(settings.sent||[]),todayKey=localDateKey(now);
+ sessionReminderEventsForToday().forEach(ev=>{
+  const key=ev.id+'@'+ev.occurrenceDate;
+  if(sent.has(key))return;
+  sent.add(key);sendSessionReminder(ev);
+ });
+ settings.sent=[...sent].slice(-60);saveSessionReminderSettings(settings);
+}
+function startSessionReminderChecks(){
+ renderSessionReminderSettings();
+ const time=document.getElementById('sessionReminderTime');
+ if(time&&!time.dataset.bound){time.dataset.bound='1';time.addEventListener('change',updateSessionReminderTime)}
+ if(sessionReminderTimer)clearInterval(sessionReminderTimer);
+ checkSessionReminders();sessionReminderTimer=setInterval(checkSessionReminders,30000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkSessionReminders()});
+ window.addEventListener('focus',checkSessionReminders);
+}
+
 if('serviceWorker'in navigator){
  let athletixRefreshing=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(athletixRefreshing)return;athletixRefreshing=true;window.location.reload()});
- window.addEventListener('load',async()=>{try{const registration=await navigator.serviceWorker.register('./sw.js?v=4.4.4',{updateViaCache:'none'});await registration.update()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
+ window.addEventListener('load',async()=>{try{athletixSWRegistration=await navigator.serviceWorker.register('./sw.js?v=4.4.5',{updateViaCache:'none'});await athletixSWRegistration.update();checkSessionReminders()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
 }
 loadExerciseLibrary();
 resetCalendarForm();
 render();
+startSessionReminderChecks();
 </script>
 </body></html>
