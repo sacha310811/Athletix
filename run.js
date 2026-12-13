@@ -94,6 +94,6 @@ function saveRunGoal(){const date=document.getElementById('runTargetDate').value
 function startNewRunGoal(){if(runData.goal&&runGoalExpired()){runData.goals.push({...runData.goal,completedAt:runTodayKey(),status:'date passée'});runData.goal=null;runSaveData()}document.getElementById('runTargetDate').value='';document.getElementById('runTargetName').value='Nouvel objectif de course';document.getElementById('runTargetDate').focus();renderRun()}
 function saveRunSession(){const date=document.getElementById('runDate').value,distance=Number(document.getElementById('runDistance').value),minutes=Number(document.getElementById('runMinutes').value),feeling=document.getElementById('runFeeling').value;if(!date||date>runTodayKey()||!Number.isFinite(distance)||distance<=0||distance>30||!Number.isFinite(minutes)||minutes<=0||minutes>300){alert('Vérifie la date, la distance et la durée.');return}runData.sessions.push({id:'run-'+Date.now(),date,distance,minutes,feeling});if(!runData.planStart)runData.planStart=date;runSaveData();document.getElementById('runDistance').value='';document.getElementById('runMinutes').value='';renderRun()}
 document.addEventListener('DOMContentLoaded',()=>{renderRun();if(window.sessionReminderTimer){}});
-if(typeof sessionReminderTimer!=='undefined'&&sessionReminderTimer)clearInterval(sessionReminderTimer);
+
 setInterval(checkRunReminders,30000);
 renderRun();
