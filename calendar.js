@@ -1,4 +1,4 @@
-const CALENDAR_TYPES={hockey:'Entraînement hockey',match:'Match',strength:'Renforcement ATHLETIX',recovery:'Récupération',other:'Autre'};
+const CALENDAR_TYPES={hockey:'Entraînement hockey',match:'Match',strength:'Renforcement ATHLETIX',running:'Course à pied',recovery:'Récupération',other:'Autre'};
 let calendarWeekStart=calendarMonday(new Date()),calendarEditingId=null;
 function localDateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function calendarMonday(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate(),12);x.setDate(x.getDate()-(x.getDay()+6)%7);return x}
