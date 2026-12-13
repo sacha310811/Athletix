@@ -3,7 +3,8 @@ name: ATHLETIX 5.1 validation and Android build
 on:
   push:
     branches:
-      - android-migration\n      - athletix-5-1-10k-40min
+      - android-migration
+      - athletix-5-1-10k-40min
   workflow_dispatch:
 
 permissions:
