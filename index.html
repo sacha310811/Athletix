@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09090b">
-<meta name="application-name" content="ATHLETIX 5.0">
-<link rel="manifest" href="manifest.webmanifest?v=5.0">
+<meta name="application-name" content="ATHLETIX 5.1">
+<link rel="manifest" href="manifest.webmanifest?v=5.1">
 <link rel="icon" href="athletix-37.svg?v=445" type="image/svg+xml">
 <title>ATHLETIX 5.0</title>
 <style>
@@ -392,7 +392,7 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
   <button type="button" onclick="startNewRunGoal()">Créer un nouvel objectif</button>
  </div>
  <div class="card">
-  <div class="eyebrow">TA PRÉPARATION</div><h2>Plan progressif 10 km</h2>
+  <div class="eyebrow">TA PRÉPARATION</div><h2>Plan progressif vers 10 km</h2>
   <p class="muted">Deux sorties faciles par semaine au départ : une courte et une un peu plus longue. Les semaines peuvent être répétées ou allégées selon tes sensations et ta charge de hockey. Pas de séance rapide obligatoire.</p>
   <div id="runPlan"></div>
  </div>
@@ -412,7 +412,7 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
   <p class="muted">Quand la date de ton objectif est passée, ATHLETIX te propose un bilan et la création d'un nouvel objectif : améliorer ton temps, découvrir une autre distance ou revenir à un objectif de course plus général.</p>
  </div>
 </section>
-<footer>ATHLETIX 5.0 · Tes données restent sur ton appareil</footer>
+<footer>ATHLETIX 5.1 · Tes données restent sur ton appareil</footer>
 </main>
 <nav class="tabs">
  <button class="tab active" data-page="home" onclick="go('home')">⌂<br>Accueil</button>
@@ -422,7 +422,7 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
  <button class="tab" data-page="progress" onclick="go('progress')">↗<br>Progrès</button>
  <button class="tab" data-page="coach" onclick="go('coach')">✦<br>Coach</button>
 </nav>
-<script src="calendar.js?v=5.0"></script>
+<script src="calendar.js?v=5.1"></script>
 <script>
 const DB='athletix30_data';
 let muscleView='front', selectedMuscle='chest';
@@ -1196,12 +1196,12 @@ function startSessionReminderChecks(){
 if('serviceWorker'in navigator){
  let athletixRefreshing=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(athletixRefreshing)return;athletixRefreshing=true;window.location.reload()});
- window.addEventListener('load',async()=>{try{athletixSWRegistration=await navigator.serviceWorker.register('./sw.js?v=5.0',{updateViaCache:'none'});await athletixSWRegistration.update();checkSessionReminders()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
+ window.addEventListener('load',async()=>{try{athletixSWRegistration=await navigator.serviceWorker.register('./sw.js?v=5.1',{updateViaCache:'none'});await athletixSWRegistration.update();checkSessionReminders()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
 }
 loadExerciseLibrary();
 resetCalendarForm();
 render();
 startSessionReminderChecks();
 </script>
-<script src="run.js?v=5.0"></script>
+<script src="run.js?v=5.1"></script>
 </body></html>
