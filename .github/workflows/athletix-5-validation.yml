@@ -1,0 +1,57 @@
+name: ATHLETIX 5.0 validation and Android build
+
+on:
+  push:
+    branches:
+      - android-migration
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout prototype branch
+        uses: actions/checkout@v4
+        with:
+          ref: android-migration
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Validate source files and JavaScript
+        run: node scripts/validate.mjs
+
+      - name: Install Capacitor dependencies
+        run: npm install
+
+      - name: Prepare web assets
+        run: npm run prepare:web
+
+      - name: Add Android platform
+        run: npx cap add android
+
+      - name: Sync Capacitor plugins and assets
+        run: npx cap sync android
+
+      - name: Build Android debug APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ATHLETIX-5.0-android-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
