@@ -437,7 +437,7 @@ function daysAgo(date){return Math.floor((new Date(today()+'T12:00:00')-new Date
 function recentEntries(days=7){return data.entries.filter(e=>e.date&&daysAgo(e.date)>=0&&daysAgo(e.date)<days)}
 function recentSessions(days=7){return data.sessions.filter(s=>s.date&&daysAgo(s.date)>=0&&daysAgo(s.date)<days)}
 function recentHockeyDays(days=7){let dates=new Set();data.wellness.filter(w=>w.hockey&&w.hockey!=='no'&&daysAgo(w.date)>=0&&daysAgo(w.date)<days).forEach(w=>dates.add(w.date));data.sessions.filter(x=>/hockey|match/i.test(x.type||'')&&daysAgo(x.date)>=0&&daysAgo(x.date)<days).forEach(x=>dates.add(x.date));return dates.size}
-function go(id){document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hide',s.id!==id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===id));render();if(id==='library')renderLibrary()}
+function go(id){document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hide',s.id!==id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===id));const runningMode=id==='running';document.querySelector('.tabs')?.classList.toggle('hide',runningMode);document.getElementById('menuStrength')?.classList.toggle('active',!runningMode);document.getElementById('menuRunning')?.classList.toggle('active',runningMode);render();if(id==='library')renderLibrary();if(runningMode)renderRun?.()}
 let guided=null,guidedTimerHandle=null,guidedSeconds=60,sessionClockHandle=null;
 function beginPlanned(name){document.getElementById('sessionType').value=name;go('workout');startGuidedSession(name)}
 function startGuidedSession(name){
