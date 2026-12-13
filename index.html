@@ -399,7 +399,7 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
   <label for="runWednesday">Mercredi matin</label><select id="runWednesday" onchange="saveRunSchedule()"><option value="off">Pas de footing</option><option value="short">Petit footing facultatif (moins de 4 km)</option></select>
   <div id="runCoachSchedule" class="notice" style="margin-top:12px" aria-live="polite"></div>
   <div class="run-form-grid" style="margin-top:12px">
-   <div><label for="runReminderTime">Heure du rappel course</label><input id="runReminderTime" type="time" value="08:00"></div>
+   <div><label for="runReminderTime">Heure du rappel course</label><input id="runReminderTime" type="time" value="08:00" onchange="updateRunReminderTime()"></div>
    <div style="display:flex;align-items:end"><button type="button" id="runReminderButton" onclick="toggleRunReminders()" style="width:100%">Activer les rappels course</button></div>
   </div>
   <p id="runReminderStatus" class="small" aria-live="polite">Les rappels course sont désactivés.</p>
