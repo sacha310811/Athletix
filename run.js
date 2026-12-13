@@ -62,7 +62,7 @@ async function toggleRunReminders(){
  runPrefs.reminders=true;runPrefs.time=document.getElementById('runReminderTime')?.value||'08:00';runPrefs.sent=runPrefs.sent||[];runSavePrefs();renderRunSchedule();checkRunReminders();
  }catch(e){alert('Impossible d’activer les rappels sur cet appareil.')}
 }
-function runReminderDays(){const days=[];if(['run','both'].includes(runPrefs.tuesday))days.push(2);if(runPrefs.wednesday==='short')days.push(3);if(['run','both'].includes(runPrefs.thursday))days.push(4);return days}
+function updateRunReminderTime(){runPrefs.time=document.getElementById('runReminderTime')?.value||'08:00';runSavePrefs();renderRunSchedule()}\nfunction runReminderDays(){const days=[];if(['run','both'].includes(runPrefs.tuesday))days.push(2);if(runPrefs.wednesday==='short')days.push(3);if(['run','both'].includes(runPrefs.thursday))days.push(4);return days}
 function checkRunReminders(){
  if(!runPrefs.reminders||!('Notification'in window)||Notification.permission!=='granted')return;
  const now=new Date(),[hh,mm]=(runPrefs.time||'08:00').split(':').map(Number),target=new Date(now.getFullYear(),now.getMonth(),now.getDate(),hh||0,mm||0);
