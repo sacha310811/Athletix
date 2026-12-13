@@ -1,4 +1,4 @@
-# ATHLETIX — migration Android
+# ATHLETIX 5.0 — migration Android
 
 ## Objectif
 Créer une application Android installable nommée **ATHLETIX**, à partir de l'application web existante, avec les notifications locales Android programmées 30 minutes avant les séances.
@@ -13,6 +13,11 @@ L'export ATHLETIX de cette branche crée une sauvegarde JSON complète :
 - paramètres de rappels existants.
 
 L'import accepte également les anciennes sauvegardes ATHLETIX au format historique.
+
+## ATHLETIX 5.0 — musculation et course
+La navigation principale propose deux espaces : musculation (expérience ATHLETIX existante) et course à pied. Le nouvel espace course comprend un plan progressif indicatif de 10 semaines à deux sorties faciles par semaine, l'enregistrement des sorties (date, distance, durée, ressenti), les statistiques simples et un objectif daté de 10 km. Le plan est volontairement adaptable : répéter/alléger les semaines est possible, et les charges de hockey doivent être prises en compte.
+
+Les objectifs et sorties de course sont stockés séparément sous `athletix_run_data_v1` pour ne pas modifier la structure historique `athletix30_data`. Les sauvegardes complètes les exportent et les réimportent également. Lorsqu'une date cible est passée, l'application affiche une proposition de bilan et de nouvel objectif ; l'ancien objectif peut être archivé.
 
 ## Préparer l'environnement Android
 Prérequis : Node.js LTS, Android Studio et Android SDK.
