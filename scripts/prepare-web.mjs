@@ -6,6 +6,7 @@ const out = join(root, 'www');
 const files = [
   'index.html',
   'calendar.js',
+  'run.js',
   'exercise-library.json',
   'manifest.webmanifest',
   'athletix-37.svg',
