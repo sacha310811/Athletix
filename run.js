@@ -23,8 +23,11 @@ function runWeekIndex(){const start=runData.planStart||runTodayKey(),weeks=Math.
 function runReadiness(){
  const recent=runData.sessions.filter(x=>{const age=(new Date(runTodayKey()+'T12:00:00')-new Date(x.date+'T12:00:00'))/86400000;return age>=0&&age<=10});
  const hard=recent.filter(x=>x.feeling==='hard').length,km=recent.reduce((n,x)=>n+Number(x.distance||0),0);
+ const wellness=typeof latestWell==='function'?latestWell():null,hockeyDays=typeof recentHockeyDays==='function'?recentHockeyDays(7):0;
  let level='green',message='Charge récente modérée : garde les sorties faciles et progresse sans te presser.';
- if(hard>0){level='amber';message='Une sortie récente a été ressentie comme difficile : garde la prochaine sortie courte et facile.'}
+ if(wellness&&(wellness.fatigue==='high'||wellness.pain==='yes')){level='amber';message=wellness.pain==='yes'?'Une gêne est signalée : pas de séance de course si elle persiste. Parles-en à ton entraîneur ou à un adulte.':'Fatigue élevée signalée : privilégie le repos ou une activité très légère.'}
+ else if(hockeyDays>=3){level='amber';message='Semaine de hockey déjà chargée : garde au maximum une sortie facile en plus, selon ton énergie.'}
+ if(hard>0&&level==='green'){level='amber';message='Une sortie récente a été ressentie comme difficile : garde la prochaine sortie courte et facile.'}
  if(km>=12||recent.length>=3){level='amber';message='Tu as déjà plusieurs sorties récentes : pas besoin d’en ajouter. Priorité à la récupération et au hockey.'}
  return{level,message,recent,km};
 }
