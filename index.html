@@ -391,6 +391,25 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
   <p class="muted">Ta date cible est passée. Fais ton bilan et choisis un nouvel objectif. Ton ancien objectif restera dans ton historique.</p>
   <button type="button" onclick="startNewRunGoal()">Créer un nouvel objectif</button>
  </div>
+ <div class="card run-settings">
+  <div class="eyebrow">TON ORGANISATION · 5.1</div><h2>Course et musculation</h2>
+  <p class="muted">Choisis ton planning. Le coach donne son avis selon tes sorties, ta fatigue et ton hockey.</p>
+  <label for="runTuesday">Mardi</label><select id="runTuesday" onchange="saveRunSchedule()"><option value="strength">Musculation</option><option value="run">Course</option><option value="both">Course + musculation</option><option value="rest">Repos</option></select>
+  <label for="runThursday">Jeudi</label><select id="runThursday" onchange="saveRunSchedule()"><option value="run">Course</option><option value="strength">Musculation</option><option value="both">Course + musculation</option><option value="rest">Repos</option></select>
+  <label for="runWednesday">Mercredi matin</label><select id="runWednesday" onchange="saveRunSchedule()"><option value="off">Pas de footing</option><option value="short">Petit footing facultatif (moins de 4 km)</option></select>
+  <div id="runCoachSchedule" class="notice" style="margin-top:12px" aria-live="polite"></div>
+  <div class="run-form-grid" style="margin-top:12px">
+   <div><label for="runReminderTime">Heure du rappel course</label><input id="runReminderTime" type="time" value="08:00"></div>
+   <div style="display:flex;align-items:end"><button type="button" id="runReminderButton" onclick="toggleRunReminders()" style="width:100%">Activer les rappels course</button></div>
+  </div>
+  <p id="runReminderStatus" class="small" aria-live="polite">Les rappels course sont désactivés.</p>
+  <p class="small">Les rappels sont vérifiés lorsque l’application est ouverte ou active. Ils ne sont pas garantis si elle est complètement fermée.</p>
+ </div>
+ <div class="card">
+  <div class="eyebrow">OBJECTIF PERFORMANCE</div><h2>10 km · 40:00</h2>
+  <p class="muted">Cela correspond à 4:00 min/km. C’est un objectif ambitieux à construire sur la durée. ATHLETIX commence par l’endurance et ne t’impose pas cette allure dès maintenant. Toute progression doit rester adaptée à ton expérience, à ta récupération et au hockey.</p>
+  <div id="runPerformanceStage" class="notice"></div>
+ </div>
  <div class="card">
   <div class="eyebrow">TA PRÉPARATION</div><h2>Plan progressif vers 10 km</h2>
   <p class="muted">Deux sorties faciles par semaine au départ : une courte et une un peu plus longue. Les semaines peuvent être répétées ou allégées selon tes sensations et ta charge de hockey. Pas de séance rapide obligatoire.</p>
