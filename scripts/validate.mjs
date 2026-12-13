@@ -25,13 +25,26 @@ for (const token of [
   if (!index.includes(token)) throw new Error('Élément ATHLETIX absent : ' + token);
 }
 
+const inlineScripts = [];
+let remaining = index;
+while (true) {
+  const start = remaining.indexOf('<script');
+  if (start < 0) break;
+  remaining = remaining.slice(start + 7);
+  const openEnd = remaining.indexOf('>');
+  const closeStart = remaining.indexOf('</script>');
+  if (openEnd < 0 || closeStart < 0) throw new Error('Balise script HTML incomplète.');
+  const attributes = remaining.slice(0, openEnd);
+  if (!attributes.includes('src=')) inlineScripts.push(remaining.slice(openEnd + 1, closeStart));
+  remaining = remaining.slice(closeStart + 9);
+}
+if (!inlineScripts.length) throw new Error('Aucun script intégré trouvé dans index.html');
+
 const temp = await mkdtemp(join(tmpdir(), 'athletix-check-'));
 try {
-  const inlineScripts = [...index.matchAll(/<script(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)<\\/script>/gi)];
-  if (!inlineScripts.length) throw new Error('Aucun script intégré trouvé dans index.html');
   for (let i = 0; i < inlineScripts.length; i++) {
     const file = join(temp, 'inline-' + i + '.js');
-    await writeFile(file, inlineScripts[i][1]);
+    await writeFile(file, inlineScripts[i]);
     const result = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
     if (result.status !== 0) throw new Error('Syntaxe JavaScript invalide dans index.html :\\n' + result.stderr);
   }
@@ -46,4 +59,4 @@ for (const file of ['run.js', 'sw.js', 'calendar.js', 'scripts/prepare-web.mjs']
 
 JSON.parse(await readFile(join(root, 'manifest.webmanifest'), 'utf8'));
 console.log('ATHLETIX 5.0 : contrôles statiques réussis.');
-console.log('Scripts intégrés : ' + [...index.matchAll(/<script(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)<\\/script>/gi)].length);
+console.log('Scripts intégrés : ' + inlineScripts.length);
