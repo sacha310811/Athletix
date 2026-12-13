@@ -18,9 +18,9 @@ for (const file of required) {
 const index = await readFile(join(root, 'index.html'), 'utf8');
 for (const token of [
   'id="mainMenu"', 'id="menuStrength"', 'id="menuRunning"',
-  'id="running"', 'id="runPlan"', 'id="runHistory"',
+  'id="running"', 'id="runPlan"', 'TON ORGANISATION · 5.1', 'id="runReminderButton"', 'id="runHistory"',
   'function go(id)', 'function exportData()', 'function importData(ev)',
-  'run.js?v=5.0'
+  'run.js?v=5.1'
 ]) {
   if (!index.includes(token)) throw new Error('Élément ATHLETIX absent : ' + token);
 }
@@ -58,5 +58,5 @@ for (const file of ['run.js', 'sw.js', 'calendar.js', 'scripts/prepare-web.mjs']
 }
 
 JSON.parse(await readFile(join(root, 'manifest.webmanifest'), 'utf8'));
-console.log('ATHLETIX 5.0 : contrôles statiques réussis.');
+console.log('ATHLETIX 5.1 : contrôles statiques réussis.');
 console.log('Scripts intégrés : ' + inlineScripts.length);
