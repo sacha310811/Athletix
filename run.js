@@ -38,7 +38,8 @@ const RUN_PLAN=[
 ];
 function renderRunPlan(){
  const el=document.getElementById('runPlan');if(!el)return;
- el.innerHTML=RUN_PLAN.map((w,i)=>'<div class="run-week"><b>'+w.title+'</b><div class="run-session"><b>Sortie 1 · Endurance facile</b><small>'+w.a+'</small></div><div class="run-session"><b>Sortie 2 · Sortie un peu plus longue</b><small>'+w.b+'</small></div></div>').join('')+'<p class="small muted">Ce modèle est un point de départ, pas une échéance obligatoire. Répète une semaine ou réduis la durée si tu débutes, si tu es fatigué ou si ton hockey est chargé. Garde des jours de repos entre les sorties. En cas de douleur, arrête la séance et parles-en à un adulte et à ton entraîneur.</p>';
+ const schedule='<div class="notice"><b>Organisation de la semaine</b><br>Les créneaux du mardi et du jeudi sont partagés entre musculation et course : alterne les deux activités, sans faire les deux le même jour. Le mercredi matin, tu peux ajouter une petite sortie facultative de moins de 4 km, uniquement si tu es reposé et sans conflit avec le hockey.</div>';
+ el.innerHTML=schedule+RUN_PLAN.map((w,i)=>'<div class="run-week"><b>'+w.title+'</b><div class="run-session"><b>Sortie 1 · Endurance facile</b><small>'+w.a+'</small></div><div class="run-session"><b>Sortie 2 · Sortie un peu plus longue</b><small>'+w.b+'</small></div></div>').join('')+'<p class="small muted">Ce modèle est un point de départ, pas une échéance obligatoire. Répète une semaine ou réduis la durée si tu débutes, si tu es fatigué ou si ton hockey est chargé. Garde des jours de repos entre les sorties. En cas de douleur, arrête la séance et parles-en à un adulte et à ton entraîneur.</p>';
 }
 function runGoalExpired(){return !!(runData.goal&&runData.goal.date&&runData.goal.date<runTodayKey())}
 function renderRun(){
