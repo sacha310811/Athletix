@@ -326,7 +326,7 @@ button{padding:10px 12px;border-radius:10px;font-size:12px;box-shadow:none}
  <div class="card"><h2>Historique des séances</h2><div id="sessionHistory" class="muted">Aucune séance terminée.</div></div>
 </section>
 <section id="library" class="hide">
- <div class="eyebrow">ATHLETIX 5.2 · EXERCICES & ANATOMIE</div><h1>Bibliothèque</h1>
+ <div class="eyebrow">ATHLETIX 6.1 · EXERCICES & ANATOMIE</div><h1>Bibliothèque</h1>
  <div class="card">
   <div class="lib-switch">
    <button id="libExercisesTab" class="active" onclick="setLibraryMode('exercises')">Exercices</button>
@@ -414,7 +414,7 @@ button{padding:10px 12px;border-radius:10px;font-size:12px;box-shadow:none}
   <button type="button" onclick="startNewRunGoal()">Créer un nouvel objectif</button>
  </div>
  <div class="card run-settings">
-  <div class="eyebrow">TON ORGANISATION · 5.2</div><h2>Course et musculation</h2>
+  <div class="eyebrow">TON ORGANISATION · 6.1</div><h2>Course et musculation</h2>
   <p class="muted">Choisis ton planning. Le coach donne son avis selon tes sorties, ta fatigue et ton hockey.</p>
   <div class="notice" style="margin:10px 0"><b>Calendrier évolutif</b><div id="runPhaseLabel">Jusqu’au 28 février 2027</div><small id="runWeekStatus">Semaine 1 sur 8</small></div>
   <label for="runTuesday">Mardi · choix de séance</label><select id="runTuesday" onchange="saveRunSchedule()"><option value="strength">Renforcement</option><option value="run">Course</option><option value="both">Course + renforcement</option><option value="rest">Repos</option></select>
@@ -1254,12 +1254,12 @@ function startSessionReminderChecks(){
 if('serviceWorker'in navigator){
  let athletixRefreshing=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(athletixRefreshing)return;athletixRefreshing=true;window.location.reload()});
- window.addEventListener('load',async()=>{try{athletixSWRegistration=await navigator.serviceWorker.register('./sw.js?v=5.2',{updateViaCache:'none'});await athletixSWRegistration.update();checkSessionReminders()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
+ window.addEventListener('load',async()=>{try{athletixSWRegistration=await navigator.serviceWorker.register('./sw.js?v=6.1',{updateViaCache:'none'});await athletixSWRegistration.update();checkSessionReminders()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
 }
 loadExerciseLibrary();
 resetCalendarForm();
 render();
 startSessionReminderChecks();
 </script>
-<script src="run.js?v=5.2"></script>
+<script src="run.js?v=6.1"></script>
 </body></html>
