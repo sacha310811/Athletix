@@ -1,4 +1,4 @@
-const CALENDAR_TYPES={hockey:'Entraînement hockey',match:'Match',strength:'Renforcement ATHLETIX',recovery:'Récupération',other:'Autre'};
+const CALENDAR_TYPES={hockey:'Entraînement hockey',match:'Match',strength:'Renforcement ATHLETIX',run:'Course à pied',recovery:'Récupération',other:'Autre'};
 let calendarWeekStart=calendarMonday(new Date()),calendarEditingId=null;
 function localDateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function calendarMonday(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate(),12);x.setDate(x.getDate()-(x.getDay()+6)%7);return x}
@@ -11,9 +11,9 @@ function calendarDefaultEvents(start,end){
  for(let d=new Date(start.getFullYear(),start.getMonth(),start.getDate(),12);d<=end;d.setDate(d.getDate()+1)){
   const key=localDateKey(d),day=d.getDay(),pre=key<phase;let event=null;
   if(day===1&&!pre)event={type:'hockey',title:'Hockey · entraînement'};
-  if(day===2&&prefs.tuesday!=='rest')event={type:prefs.tuesday==='run'?'other':'strength',title:prefs.tuesday==='run'?'Course ATHLETIX':prefs.tuesday==='both'?'Course + renforcement ATHLETIX':'Renforcement ATHLETIX'};
-  if(day===3){if(pre&&prefs.wednesday!=='rest')event={type:prefs.wednesday==='run'?'other':'strength',title:prefs.wednesday==='run'?'Course ATHLETIX':prefs.wednesday==='both'?'Course + renforcement ATHLETIX':'Renforcement ATHLETIX'};else if(!pre)event={type:'hockey',title:'Hockey · entraînement'};}
-  if(day===4&&prefs.thursday!=='rest')event={type:prefs.thursday==='run'?'other':'strength',title:prefs.thursday==='run'?'Course ATHLETIX':prefs.thursday==='both'?'Course + renforcement ATHLETIX':'Renforcement ATHLETIX'};
+  if(day===2&&prefs.tuesday!=='rest')event={type:prefs.tuesday==='run'?'run':'strength',title:prefs.tuesday==='run'?'Course ATHLETIX':prefs.tuesday==='both'?'Course + renforcement ATHLETIX':'Renforcement ATHLETIX'};
+  if(day===3){if(pre&&prefs.wednesday!=='rest')event={type:prefs.wednesday==='run'?'run':'strength',title:prefs.wednesday==='run'?'Course ATHLETIX':prefs.wednesday==='both'?'Course + renforcement ATHLETIX':'Renforcement ATHLETIX'};else if(!pre)event={type:'hockey',title:'Hockey · entraînement'};}
+  if(day===4&&prefs.thursday!=='rest')event={type:prefs.thursday==='run'?'run':'strength',title:prefs.thursday==='run'?'Course ATHLETIX':prefs.thursday==='both'?'Course + renforcement ATHLETIX':'Renforcement ATHLETIX'};
   if(day===5)event={type:'hockey',title:'Hockey · entraînement'};
   if(day===6)event={type:'match',title:'Match de hockey'};
   if(day===0)event={type:'recovery',title:'Repos · récupération'};
