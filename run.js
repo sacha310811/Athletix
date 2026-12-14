@@ -96,8 +96,8 @@ function checkRunReminders(){
 }
 function renderRunPlan(){
  const el=document.getElementById('runPlan');if(!el)return;
- const item=RUN_PLAN[runWeekIndex()];
- el.innerHTML='<div class="run-week"><b>'+runEscape(item.title)+'</b><div class="run-session"><b>'+runEscape(item.kind)+' · '+runEscape(item.duration)+'</b><small>'+runEscape(item.detail)+'</small><small>'+runEscape(item.warm)+'</small></div></div><p class="small muted">Une seule sortie running planifiée par semaine par défaut. Si tu rates une séance, ne la rattrape pas. Le programme peut être répété ou allégé selon ton hockey, ta fatigue et tes sensations. Si tu ressens une douleur, arrête et préviens un adulte et ton entraîneur.</p>';
+ const active=runWeekIndex();
+ el.innerHTML=RUN_PLAN.map((item,i)=>'<div class="run-week" style="'+(i===active?'border:1px solid #6b3036;border-radius:12px;padding:12px;margin:8px 0;background:#191214':'')+'"><b>'+runEscape(item.title)+(i===active?' · EN COURS':'')+'</b><div class="run-session"><b>'+runEscape(item.kind)+' · '+runEscape(item.duration)+'</b><small>'+runEscape(item.detail)+'</small><small>'+runEscape(item.warm)+'</small></div></div>').join('')+'<p class="small muted">Une seule sortie running planifiée par semaine par défaut. Si tu rates une séance, ne la rattrape pas. Le programme peut être répété ou allégé selon ton hockey, ta fatigue et tes sensations. Si tu ressens une douleur, arrête et préviens un adulte et ton entraîneur.</p>';
 }
 function runGoalExpired(){return!!(runData.goal&&runData.goal.date&&runData.goal.date<runTodayKey())}
 function renderRun(){
