@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09090b">
-<meta name="application-name" content="ATHLETIX 6.1">
-<link rel="manifest" href="manifest.webmanifest?v=6.1">
+<meta name="application-name" content="ATHLETIX 6.2">
+<link rel="manifest" href="manifest.webmanifest?v=6.2">
 <link rel="icon" href="athletix-37.svg?v=445" type="image/svg+xml">
-<title>ATHLETIX 6.1</title>
+<title>ATHLETIX 6.2</title>
 <style>
 :root{color-scheme:dark;--bg:#09090b;--panel:#151518;--panel2:#202024;--line:#333338;--text:#f5f5f6;--muted:#a1a1aa;--mint:#ff3038;--blue:#ff777d;--orange:#ff9b72;--red:#ff4b52}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:0 0 calc(82px + env(safe-area-inset-bottom))}
@@ -237,7 +237,7 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
 @media(max-width:380px){.app-header .sub{display:none}.run-kpi b{font-size:16px}}
 
 
-/* ATHLETIX 6.1 — interface simplifiée */
+/* ATHLETIX 6.2 — interface simplifiée */
 .tabs{grid-template-columns:repeat(5,minmax(0,1fr));}
 @media(max-width:390px){.tabs{grid-template-columns:repeat(5,minmax(0,1fr));}.tab{font-size:9px;padding:8px 2px}}
 .menu-heading{margin:22px 8px 10px}
@@ -254,19 +254,24 @@ button{padding:10px 12px;border-radius:10px;font-size:12px;box-shadow:none}
 #progress .card{margin-bottom:9px}
 @media(min-width:600px){main{padding-top:20px}}
 
+
+/* ATHLETIX 6.2 — module hockey */
+.hockey-coach-card{border-color:#663039;background:radial-gradient(ellipse at 100% 0%,#4a171e55,transparent 55%),linear-gradient(145deg,#211316,#131315)}
+.hockey-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.hockey-coach-card h2{margin:13px 0 7px}.hockey-drill{margin-top:12px;padding:12px;border:1px solid #443036;border-radius:12px;background:#100f12}.hockey-drill b{display:block;color:#ff858a;font-size:11px;margin-bottom:5px}.hockey-drill p{font-size:11px;color:#c5c2c6;line-height:1.5;margin:0}.hockey-kpis{margin:10px 0}.hockey-kpis .stat{min-height:91px}.hockey-kpis .stat strong{font-size:22px}.hockey-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.hockey-domain-list{display:grid;gap:12px}.hockey-domain{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center}.hockey-domain b{font-size:11px}.hockey-domain span{font-size:10px;color:#999}.hockey-domain .bar{grid-column:1/-1;height:6px}.hockey-domain .bar i{background:linear-gradient(90deg,#ff3038,#ff858a)}.hockey-history .item{padding:10px 0}.hockey-history .item b{font-size:12px}.hockey-history .muted{font-size:10px}
 </style>
 </head>
 <body>
-<header class="app-header"><button class="menu-toggle" type="button" aria-label="Ouvrir le menu" onclick="toggleMainMenu()">☰</button><div class="brand"><span class="brand-mark" role="img" aria-label="Logo ATHLETIX"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 53 27 10h10l18 43H43L32 27 21 53Z" fill="#fff"/><path d="M23 39h18" stroke="#ff3038" stroke-width="5" stroke-linecap="round"/></svg></span> ATHLETIX <span class="version">6.1</span></div><div class="sub">TON ESPACE SPORTIF</div></header>
+<header class="app-header"><button class="menu-toggle" type="button" aria-label="Ouvrir le menu" onclick="toggleMainMenu()">☰</button><div class="brand"><span class="brand-mark" role="img" aria-label="Logo ATHLETIX"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 53 27 10h10l18 43H43L32 27 21 53Z" fill="#fff"/><path d="M23 39h18" stroke="#ff3038" stroke-width="5" stroke-linecap="round"/></svg></span> ATHLETIX <span class="version">6.2</span></div><div class="sub">TON ESPACE SPORTIF</div></header>
 <div id="mainMenuBackdrop" class="menu-backdrop hide" onclick="toggleMainMenu(false)"></div>
 <aside id="mainMenu" class="main-menu hide" aria-label="Menu principal">
  <div class="menu-heading">TON ESPACE</div>
  <button type="button" class="menu-choice active" id="menuStrength" onclick="selectAthletixMode('strength')"><span>🏋️</span><span><b>Musculation</b><small>Programme, coach et progression</small></span></button>
  <button type="button" class="menu-choice" id="menuRunning" onclick="selectAthletixMode('running')"><span>🏃</span><span><b>Course à pied</b><small>Préparation 10 km et objectifs</small></span></button>
+ <button type="button" class="menu-choice" id="menuHockey" onclick="toggleMainMenu(false);go('hockey')"><span>🏑</span><span><b>Hockey</b><small>Technique, défense et performance</small></span></button>
  <div class="menu-heading">OUTILS</div>
  <button type="button" class="menu-choice" onclick="toggleMainMenu(false);go('library')"><span>▤</span><span><b>Bibliothèque</b><small>Exercices et muscles</small></span></button>
  <button type="button" class="menu-choice" onclick="toggleMainMenu(false);go('progress')"><span>↗</span><span><b>Progression</b><small>Historique et statistiques</small></span></button>
- <div class="menu-foot">ATHLETIX 6.1</div>
+ <div class="menu-foot">ATHLETIX 6.2</div>
 </aside>
 <main>
 <section id="home">
@@ -326,7 +331,7 @@ button{padding:10px 12px;border-radius:10px;font-size:12px;box-shadow:none}
  <div class="card"><h2>Historique des séances</h2><div id="sessionHistory" class="muted">Aucune séance terminée.</div></div>
 </section>
 <section id="library" class="hide">
- <div class="eyebrow">ATHLETIX 6.1 · EXERCICES & ANATOMIE</div><h1>Bibliothèque</h1>
+ <div class="eyebrow">ATHLETIX 6.2 · EXERCICES & ANATOMIE</div><h1>Bibliothèque</h1>
  <div class="card">
   <div class="lib-switch">
    <button id="libExercisesTab" class="active" onclick="setLibraryMode('exercises')">Exercices</button>
@@ -414,7 +419,7 @@ button{padding:10px 12px;border-radius:10px;font-size:12px;box-shadow:none}
   <button type="button" onclick="startNewRunGoal()">Créer un nouvel objectif</button>
  </div>
  <div class="card run-settings">
-  <div class="eyebrow">TON ORGANISATION · 6.1</div><h2>Course et musculation</h2>
+  <div class="eyebrow">TON ORGANISATION · 6.2</div><h2>Course et musculation</h2>
   <p class="muted">Choisis ton planning. Le coach donne son avis selon tes sorties, ta fatigue et ton hockey.</p>
   <div class="notice" style="margin:10px 0"><b>Calendrier évolutif</b><div id="runPhaseLabel">Jusqu’au 28 février 2027</div><small id="runWeekStatus">Semaine 1 sur 8</small></div>
   <label for="runTuesday">Mardi · choix de séance</label><select id="runTuesday" onchange="saveRunSchedule()"><option value="strength">Renforcement</option><option value="run">Course</option><option value="both">Course + renforcement</option><option value="rest">Repos</option></select>
@@ -464,7 +469,40 @@ button{padding:10px 12px;border-radius:10px;font-size:12px;box-shadow:none}
   <p class="muted">Quand la date de ton objectif est passée, ATHLETIX te propose un bilan et la création d'un nouvel objectif : améliorer ton temps, découvrir une autre distance ou revenir à un objectif de course plus général.</p>
  </div>
 </section>
-<footer>ATHLETIX 6.1 · Tes données restent sur ton appareil</footer>
+<section id="hockey" class="hide">
+ <div class="eyebrow">MODULE HOCKEY · TON TERRAIN</div><h1>Mon hockey</h1>
+ <p class="muted">Un espace complémentaire à la musculation et à la course. Enregistre ce que tu travailles pour suivre tes progrès sans ajouter de séances inutiles.</p>
+ <div class="card hockey-coach-card">
+  <div class="hockey-card-top"><span class="tag">COACH HOCKEY</span><span class="small">Basé sur tes données</span></div>
+  <h2 id="hockeyCoachTitle">Ton prochain axe de progression</h2>
+  <p class="muted" id="hockeyCoachAdvice">Enregistre tes activités pour obtenir un conseil adapté.</p>
+  <div class="hockey-drill" id="hockeyCoachDrill"></div>
+ </div>
+ <div class="grid hockey-kpis">
+  <div class="stat"><strong id="hockeySessions28">0</strong><span>Activités · 28 jours</span></div>
+  <div class="stat"><strong id="hockeyMinutes28">0</strong><span>Minutes enregistrées</span></div>
+  <div class="stat"><strong id="hockeyFocus">—</strong><span>Focus le moins travaillé</span></div>
+  <div class="stat"><strong id="hockeyRating">—</strong><span>Ressenti moyen / 5</span></div>
+ </div>
+ <div class="card">
+  <div class="eyebrow">ENREGISTRER UNE ACTIVITÉ</div><h2>Qu'as-tu travaillé ?</h2>
+  <form onsubmit="return saveHockeyLog(event)">
+   <label for="hockeyCategory">Catégorie</label>
+   <select id="hockeyCategory"><option value="technique">Technique · stick et balle</option><option value="defense">Défense · placement et interception</option><option value="physique">Physique · vitesse et agilité</option><option value="tactique">Tactique · lecture du jeu</option><option value="match">Match</option></select>
+   <div class="hockey-form-grid">
+    <div><label for="hockeyDuration">Durée (minutes)</label><input id="hockeyDuration" type="number" min="1" max="240" required placeholder="Ex. 45"></div>
+    <div><label for="hockeyFeeling">Ressenti</label><select id="hockeyFeeling"><option value="3">Correct</option><option value="2">Plutôt difficile</option><option value="4">Bien</option><option value="5">Très bien</option><option value="1">Très difficile</option></select></div>
+   </div>
+   <label for="hockeyNote">Ce que tu as travaillé (facultatif)</label>
+   <input id="hockeyNote" maxlength="100" placeholder="Ex. conduite de balle, placement…">
+   <button type="submit" style="width:100%;margin-top:7px">Enregistrer l'activité</button>
+  </form>
+ </div>
+ <div class="card"><div class="eyebrow">TON PARCOURS</div><h2>Les 4 domaines</h2><div id="hockeyDomainProgress" class="hockey-domain-list"></div></div>
+ <div class="card"><div class="eyebrow">HISTORIQUE</div><h2>Activités récentes</h2><div id="hockeyHistory" class="hockey-history">Aucune activité hockey enregistrée.</div></div>
+ <p class="small">Les conseils sont des repères généraux, pas un diagnostic ni un remplacement des consignes de ton entraîneur. En cas de douleur ou de fatigue inhabituelle, privilégie la récupération et demande conseil à un adulte ou à ton entraîneur.</p>
+</section>
+<footer>ATHLETIX 6.2 · Tes données restent sur ton appareil</footer>
 </main>
 <nav class="tabs">
  <button class="tab active" data-page="home" onclick="go('home')">⌂<br>Accueil</button>
@@ -473,12 +511,13 @@ button{padding:10px 12px;border-radius:10px;font-size:12px;box-shadow:none}
  <button class="tab" data-page="calendar" onclick="go('calendar')">▦<br>Agenda</button>
  <button class="tab" data-page="coach" onclick="go('coach')">✦<br>Coach</button>
 </nav>
-<script src="calendar.js?v=6.1"></script>
+<script src="calendar.js?v=6.2"></script>
 <script>
 const DB='athletix30_data';
 let muscleView='front', selectedMuscle='chest';
 let data=loadData(), active=null;
 if(!Array.isArray(data.calendarEvents))data.calendarEvents=[];
+if(!Array.isArray(data.hockeyLogs))data.hockeyLogs=[];
 function loadData(){try{let saved=JSON.parse(localStorage.getItem(DB));if(saved&&Array.isArray(saved.entries))return saved;let oldSets=JSON.parse(localStorage.getItem('athletix_v2_sets')||'null')||JSON.parse(localStorage.getItem('athletix_entries_v1')||'[]')||[];let oldSessions=JSON.parse(localStorage.getItem('athletix_v2_sessions')||'[]')||[];let oldWell=JSON.parse(localStorage.getItem('athletix_v2_well')||'{}')||{};let migrated={entries:oldSets.map(x=>({exercise:x.e||x.exercise||'Exercice',sets:1,reps:Number(x.r||x.reps||0),load:Number(x.l||x.load||0),effort:'ok',date:x.date||new Date().toISOString().slice(0,10),iso:x.iso||new Date().toISOString(),sessionId:x.sid||null})),sessions:oldSessions.map(x=>({id:x.id||Date.now(),type:x.type||'Ancienne séance',date:x.date||new Date().toISOString().slice(0,10),entries:0})),wellness:Object.keys(oldWell).length?[{date:new Date().toISOString().slice(0,10),fatigue:oldWell.fatigue||'mid',sleep:Number(oldWell.sleep||0),pain:oldWell.pain||'no',hockey:'no'}]:[]};if(migrated.entries.length||migrated.sessions.length||migrated.wellness.length)localStorage.setItem(DB,JSON.stringify(migrated));return migrated}catch(e){return{entries:[],sessions:[],wellness:[]}}}
 function save(){localStorage.setItem(DB,JSON.stringify(data))}
 function today(){return new Date().toISOString().slice(0,10)}
@@ -488,7 +527,7 @@ function daysAgo(date){return Math.floor((new Date(today()+'T12:00:00')-new Date
 function recentEntries(days=7){return data.entries.filter(e=>e.date&&daysAgo(e.date)>=0&&daysAgo(e.date)<days)}
 function recentSessions(days=7){return data.sessions.filter(s=>s.date&&daysAgo(s.date)>=0&&daysAgo(s.date)<days)}
 function recentHockeyDays(days=7){let dates=new Set();data.wellness.filter(w=>w.hockey&&w.hockey!=='no'&&daysAgo(w.date)>=0&&daysAgo(w.date)<days).forEach(w=>dates.add(w.date));data.sessions.filter(x=>/hockey|match/i.test(x.type||'')&&daysAgo(x.date)>=0&&daysAgo(x.date)<days).forEach(x=>dates.add(x.date));return dates.size}
-function go(id){document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hide',s.id!==id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===id));const runningMode=id==='running';document.querySelector('.tabs')?.classList.toggle('hide',runningMode);document.getElementById('menuStrength')?.classList.toggle('active',!runningMode);document.getElementById('menuRunning')?.classList.toggle('active',runningMode);render();if(id==='library')renderLibrary();if(runningMode)renderRun?.()}
+function go(id){document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hide',s.id!==id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===id));const runningMode=id==='running';document.querySelector('.tabs')?.classList.toggle('hide',runningMode);document.getElementById('menuStrength')?.classList.toggle('active',!runningMode&&id!=='hockey');document.getElementById('menuRunning')?.classList.toggle('active',runningMode);document.getElementById('menuHockey')?.classList.toggle('active',id==='hockey');render();if(id==='library')renderLibrary();if(runningMode)renderRun?.();if(id==='hockey')renderHockey()}
 let guided=null,guidedTimerHandle=null,guidedSeconds=60,sessionClockHandle=null;
 function beginPlanned(name){document.getElementById('sessionType').value=name;go('workout');startGuidedSession(name)}
 function startGuidedSession(name){
@@ -848,7 +887,7 @@ const LIB_MUSCLE_TO_APP={chest:'chest',shoulders:'shoulders',biceps:'biceps',tri
 const LIBRARY_MUSCLES=MUSCLES;
 const APP_TO_LIBRARY_MUSCLE={chest:'chest',shoulders:'shoulders',biceps:'biceps',triceps:'triceps',forearms:'forearms',lats:'lats',trapezius:'traps',lowerback:'lower_back',abs:'core',obliques:'obliques',glutes:'glutes',quads:'quads',hamstrings:'hamstrings',calves:'calves',tibialis:'tibialis',adductors:'adductors'};
 function loadExerciseLibrary(){
- fetch('./exercise-library.json?v=6.1').then(r=>{if(!r.ok)throw new Error('Bibliothèque indisponible');return r.json()}).then(json=>{
+ fetch('./exercise-library.json?v=6.2').then(r=>{if(!r.ok)throw new Error('Bibliothèque indisponible');return r.json()}).then(json=>{
   libraryData=json;exerciseLibrary=Array.isArray(json.exercises)?json.exercises:[];libraryReady=true;
   const filter=document.getElementById('libMuscleFilter');
   if(filter&&filter.options.length===1)LIBRARY_MUSCLES.forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=m.name;filter.appendChild(o)});
@@ -1061,6 +1100,45 @@ function renderAthletixOverview(){
  const note=document.getElementById('homePerformanceNote');
  if(note)note.textContent=sessions.length===0&&sets===0&&hockey===0?'Ajoute tes séances et tes activités de hockey pour suivre ta semaine.':'Sur les 7 derniers jours : '+sessions.length+' séance(s) enregistrée(s), '+sets+' séries et '+hockey+' jour(s) de hockey renseigné(s).';
 }
+
+const HOCKEY_DOMAINS=[
+ {id:'technique',label:'Technique',drill:'Conduite de balle maîtrisée',how:'Travaille lentement le contrôle et les changements de direction avec la balle, dans un espace dégagé. Privilégie la qualité du geste.'},
+ {id:'defense',label:'Défense',drill:'Placement et interception',how:'Avec un partenaire ou sous la supervision de ton entraîneur, travaille le placement entre l’adversaire et la zone à protéger, puis la récupération et la relance.'},
+ {id:'physique',label:'Physique',drill:'Coordination et appuis',how:'Travaille des déplacements latéraux et des changements de direction courts et contrôlés, avec récupération complète et sans chercher l’épuisement.'},
+ {id:'tactique',label:'Tactique',drill:'Lecture du jeu',how:'Observe une séquence de match et repère les espaces, les lignes de passe et les moments où le défenseur doit avancer ou temporiser.'}
+];
+function hockeyRecent(days=28){return (data.hockeyLogs||[]).filter(x=>x.date&&daysAgo(x.date)>=0&&daysAgo(x.date)<days)}
+function hockeyCategoryName(id){const item=HOCKEY_DOMAINS.find(x=>x.id===id);return item?item.label:(id==='match'?'Match':'Hockey')}
+function hockeyCoachPlan(){
+ const recent=hockeyRecent(28),well=latestWell();
+ if(well&&(well.pain==='yes'||well.fatigue==='high'))return {title:'Priorité à la récupération',advice:well.pain==='yes'?'Tu as signalé une douleur. Ne force pas sur la zone concernée et parles-en à un adulte ou à ton entraîneur.':'Tu as indiqué une forte fatigue. Garde de la fraîcheur et évite d’ajouter une séance.',drill:'Aujourd’hui : récupération',how:'Repos ou activité douce uniquement si tu te sens bien. Reprends selon tes sensations et les conseils de ton entraîneur.'};
+ const counts=HOCKEY_DOMAINS.map(d=>({...d,count:recent.filter(x=>x.category===d.id).length})).sort((a,b)=>a.count-b.count);
+ const focus=counts[0],total=recent.length;
+ if(!total)return {title:'Commence par enregistrer tes activités',advice:'Le coach pourra repérer les domaines que tu travailles le moins après quelques activités.',drill:'Ton premier repère',how:'Après un entraînement ou un match, note la catégorie principale et ton ressenti. Les statistiques se construiront avec tes vraies données.'};
+ return {title:'Ton prochain axe : '+focus.label.toLowerCase(),advice:'Sur les 28 derniers jours, '+focus.count+' activité(s) notée(s) en '+focus.label.toLowerCase()+'. Le coach te propose de varier le travail, sans ajouter une séance si ton planning est déjà chargé.',drill:focus.drill,how:focus.how};
+}
+function renderHockey(){
+ if(!Array.isArray(data.hockeyLogs))data.hockeyLogs=[];
+ const logs=hockeyRecent(28),minutes=logs.reduce((n,x)=>n+(Number(x.duration)||0),0),rated=logs.filter(x=>Number(x.feeling)>0),average=rated.length?(rated.reduce((n,x)=>n+Number(x.feeling),0)/rated.length).toFixed(1):'—';
+ const counts=HOCKEY_DOMAINS.map(d=>({...d,count:logs.filter(x=>x.category===d.id).length})),total=counts.reduce((n,x)=>n+x.count,0),focus=counts.slice().sort((a,b)=>a.count-b.count)[0];
+ const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value};
+ put('hockeySessions28',logs.length);put('hockeyMinutes28',minutes);put('hockeyFocus',total?focus.label:'—');put('hockeyRating',average);
+ const plan=hockeyCoachPlan();put('hockeyCoachTitle',plan.title);put('hockeyCoachAdvice',plan.advice);
+ const drill=document.getElementById('hockeyCoachDrill');if(drill)drill.innerHTML='<b>'+esc(plan.drill)+'</b><p>'+esc(plan.how)+'</p>';
+ const domain=document.getElementById('hockeyDomainProgress');if(domain)domain.innerHTML=counts.map(d=>'<div class="hockey-domain"><b>'+d.label+'</b><span>'+d.count+' activité(s)</span><div class="bar"><i style="width:'+(total?Math.round(d.count/Math.max(1,...counts.map(x=>x.count))*100):0)+'%"></i></div></div>').join('');
+ const history=document.getElementById('hockeyHistory');if(history)history.innerHTML=(data.hockeyLogs||[]).slice(0,8).map(x=>'<div class="item"><b>'+esc(hockeyCategoryName(x.category))+(x.note?' · '+esc(x.note):'')+'</b><div class="muted">'+esc(x.date)+' · '+Number(x.duration)+' min · ressenti '+Number(x.feeling)+'/5</div></div>').join('')||'Aucune activité hockey enregistrée.';
+}
+function saveHockeyLog(event){
+ if(event)event.preventDefault();
+ const category=document.getElementById('hockeyCategory').value,duration=Number(document.getElementById('hockeyDuration').value),feeling=Number(document.getElementById('hockeyFeeling').value),note=document.getElementById('hockeyNote').value.trim();
+ if(!Number.isInteger(duration)||duration<1||duration>240||!Number.isInteger(feeling)||feeling<1||feeling>5){alert('Vérifie la durée et le ressenti.');return false}
+ if(!Array.isArray(data.hockeyLogs))data.hockeyLogs=[];
+ data.hockeyLogs.unshift({id:Date.now(),category,duration,feeling,note,date:today(),createdAt:new Date().toISOString()});
+ data.hockeyLogs=data.hockeyLogs.slice(0,300);save();
+ document.getElementById('hockeyDuration').value='';document.getElementById('hockeyNote').value='';
+ renderHockey();alert('Activité hockey enregistrée. Tes statistiques ont été mises à jour.');return false;
+}
+
 function render(){let w=latestWell();renderAthletixOverview();document.getElementById('sessionsCount').textContent=data.sessions.length;document.getElementById('setsCount').textContent=data.entries.reduce((n,e)=>n+e.sets,0);document.getElementById('sleepStat').textContent=w&&w.sleep?w.sleep+' h':'—';let weekStart=new Date();weekStart.setDate(weekStart.getDate()-6);let activeDays=new Set(data.entries.filter(e=>new Date(e.iso)>=weekStart).map(e=>e.date));data.sessions.filter(s=>new Date(s.date)>=weekStart).forEach(s=>activeDays.add(s.date));document.getElementById('streakStat').textContent=activeDays.size;document.getElementById('entriesList').innerHTML=data.entries.slice(0,12).map(e=>`<div class="item"><b>${esc(e.exercise)}</b><div class="muted">${e.sets} séries · ${e.reps} reps · ${e.load} kg · effort : ${e.effort==='easy'?'facile':e.effort==='hard'?'difficile':'maîtrisé'} · ${e.date}</div></div>`).join('')||'Rien d’enregistré pour le moment.';document.getElementById('sessionHistory').innerHTML=data.sessions.slice(0,10).map(s=>`<div class="item"><b>${esc(s.type)}</b><div class="muted">${s.date} · ${s.entries} séries enregistrées</div></div>`).join('')||'Aucune séance terminée.';let vol=data.entries.reduce((n,e)=>n+e.sets*e.reps*e.load,0);document.getElementById('totalVolume').textContent=Math.round(vol).toLocaleString('fr-BE');let groups={};data.entries.forEach(e=>{groups[e.exercise]=(groups[e.exercise]||0)+1});document.getElementById('exerciseCount').textContent=Object.keys(groups).length;document.getElementById('exerciseStats').innerHTML=Object.entries(groups).map(([k,v])=>{let history=data.entries.filter(e=>e.exercise===k).slice(0,2),latest=history[0],previous=history[1],status=latest?(latest.effort==='hard'?'À alléger':latest.effort==='easy'?'Confortable':'Maîtrisé'):'—';return `<div class="item"><b>${esc(k)}</b><div class="muted">${v} entrées · dernier effort : ${status}${previous&&latest?' · précédent : '+previous.reps+' reps':''}</div></div>`}).join('')||'Enregistre quelques séries pour voir tes repères.';let loadEl=document.getElementById('loadSummary');if(loadEl){let re=recentEntries(7),rs=recentSessions(7),hd=recentHockeyDays(7),sets=re.reduce((n,e)=>n+e.sets,0);loadEl.textContent=rs.length+' séance(s) terminée(s), '+hd+' jour(s) de hockey renseigné(s) et '+sets+' séries notées sur les 7 derniers jours. '+(readiness().level==='easy'?'Le coach recommande de garder une semaine légère.':'Le coach surveille cette charge avec tes sensations.')}if(w){document.getElementById('fatigue').value=w.fatigue;document.getElementById('sleep').value=w.sleep||'';document.getElementById('pain').value=w.pain;document.getElementById('hockey').value=w.hockey;document.getElementById('nextMatch').value=w.nextMatch||'none'}renderPlan();coachAdvice();renderWeek();renderCalendar();renderProgressDashboard();renderMuscles()}
 let progressDays=28;
 function progressRangeSummary(minAge,maxAge){
@@ -1254,12 +1332,12 @@ function startSessionReminderChecks(){
 if('serviceWorker'in navigator){
  let athletixRefreshing=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(athletixRefreshing)return;athletixRefreshing=true;window.location.reload()});
- window.addEventListener('load',async()=>{try{athletixSWRegistration=await navigator.serviceWorker.register('./sw.js?v=6.1',{updateViaCache:'none'});await athletixSWRegistration.update();checkSessionReminders()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
+ window.addEventListener('load',async()=>{try{athletixSWRegistration=await navigator.serviceWorker.register('./sw.js?v=6.2',{updateViaCache:'none'});await athletixSWRegistration.update();checkSessionReminders()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
 }
 loadExerciseLibrary();
 resetCalendarForm();
 render();
 startSessionReminderChecks();
 </script>
-<script src="run.js?v=6.1"></script>
+<script src="run.js?v=6.2"></script>
 </body></html>
