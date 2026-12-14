@@ -281,13 +281,14 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
  <div class="eyebrow">PROGRAMME ADAPTATIF · MAISON</div><h1>Les séances prévues</h1><p class="muted">Pour le moment, le coach propose uniquement des exercices réalisables à la maison avec ton matériel. Les machines de salle restent dans la bibliothèque et ne sont pas ajoutées aux séances.</p>
  <div class="card"><div class="row" style="align-items:center"><div style="flex:1"><span class="tag" id="readinessTag">À évaluer</span><h2 style="margin:9px 0 3px" id="programTitle">Ton programme</h2><p class="muted" id="programReason">Le contenu évolue avec tes retours.</p></div><button class="secondary" onclick="go('coach')">Mon état</button></div></div>
  <div class="card"><h2>Mardi · Séance A</h2><p class="small" id="tuesdayDuration">Durée estimée : à calculer</p><div id="tuesdayPlan"></div><button onclick="beginPlanned('Mardi — Séance A')">Démarrer mardi</button></div>
+ <div class="card" id="wednesdayStrengthCard"><h2>Mercredi · Séance C légère</h2><p class="small" id="wednesdayDuration">Durée estimée : à calculer</p><div id="wednesdayPlan"></div><button onclick="beginPlanned('Mercredi — Séance C')">Démarrer mercredi</button><p class="small">Disponible jusqu’au 28 février 2027, uniquement si tu ne fais pas de hockey ce jour-là et que tu récupères bien.</p></div>
  <div class="card"><h2>Jeudi · Séance B</h2><p class="small" id="thursdayDuration">Durée estimée : à calculer</p><div id="thursdayPlan"></div><button onclick="beginPlanned('Jeudi — Séance B')">Démarrer jeudi</button></div>
  <div class="card"><h2>Dimanche · Récupération</h2><p class="muted">Marche tranquille si tu en as envie, mobilité douce et repos. Rien à rattraper : la récupération fait partie du programme.</p></div>
  <p class="small">Les séances restent indicatives. À ton âge, le coach reste volontairement sur 1 à 2 séries par exercice et ne pousse jamais à l’échec. Avant d’augmenter le volume, valide le renforcement avec un parent et un professionnel de santé. Garde une technique propre et arrête un mouvement douloureux.</p>
 </section>
 <section id="workout" class="hide">
  <div class="eyebrow">CARNET D'ENTRAÎNEMENT</div><h1>Mes séances</h1>
- <div class="card session-status-card"><h2>Séance en cours</h2><select id="sessionType"><option>Mardi — Séance A</option><option>Jeudi — Séance B</option><option>Autre entraînement</option><option>Hockey</option></select><button id="manualStartBtn" onclick="startSession()">Démarrer une séance</button><p class="muted" id="activeSession">Aucune séance en cours.</p><div id="sessionClockPanel" class="session-clock hide"><span class="eyebrow">TEMPS ÉCOULÉ</span><strong id="sessionClock">00:00</strong><span class="small">Chronomètre de la séance</span></div><button id="finishBtn" class="secondary hide" onclick="finishSession()">Terminer et enregistrer</button></div>
+ <div class="card session-status-card"><h2>Séance en cours</h2><select id="sessionType"><option>Mardi — Séance A</option><option>Mercredi — Séance C</option><option>Jeudi — Séance B</option><option>Autre entraînement</option><option>Hockey</option></select><button id="manualStartBtn" onclick="startSession()">Démarrer une séance</button><p class="muted" id="activeSession">Aucune séance en cours.</p><div id="sessionClockPanel" class="session-clock hide"><span class="eyebrow">TEMPS ÉCOULÉ</span><strong id="sessionClock">00:00</strong><span class="small">Chronomètre de la séance</span></div><button id="finishBtn" class="secondary hide" onclick="finishSession()">Terminer et enregistrer</button></div>
  <div id="guidedWorkout" class="card guided-workout hide">
   <div class="guided-top"><span class="eyebrow">MODE ENTRAÎNEMENT · GUIDÉ</span><span id="guidedProgress" class="tag">Exercice 1/7</span></div>
   <div class="bar guided-bar"><i id="guidedBar" style="width:0%"></i></div>
@@ -463,7 +464,7 @@ function beginPlanned(name){document.getElementById('sessionType').value=name;go
 function startGuidedSession(name){
  if(active){alert('Une séance est déjà en cours.');return}
  if(readiness().level==='pain'){alert('Le coach donne la priorité à la récupération aujourd’hui. Ne lance pas de renforcement si tu as une douleur.');return}
- const which=/jeudi/i.test(name)?'B':'A';
+ const which=/mercredi/i.test(name)?'C':/jeudi/i.test(name)?'B':'A';
  const rows=adaptedPlan(which);
  if(!rows.length||/récupération et avis/i.test(rows[0][0])){alert('Le programme recommande de récupérer aujourd’hui.');return}
  const exercises=rows.map(row=>{
@@ -554,7 +555,8 @@ function saveWellness(){let fatigue=document.getElementById('fatigue').value,sle
 function readiness(){let w=latestWell(),calendarMatch=calendarMatchDays(),recent=recentEntries(7),sessions=recentSessions(7),hockeyDays=recentHockeyDays(7),hard=recent.filter(e=>e.effort==='hard').length;if(w&&w.pain==='yes')return{level:'pain',label:'Prudence',reason:'Tu as signalé une douleur : évite les mouvements douloureux et parles-en à un adulte ou à ton entraîneur.'};if(w&&w.fatigue==='high')return{level:'easy',label:'Récupération prioritaire',reason:'Tu as indiqué une forte fatigue : le hockey demande déjà beaucoup aux jambes et aux appuis. Aujourd’hui, repos ou activité très douce.'};if(w&&w.sleep>0&&w.sleep<7)return{level:'easy',label:'Séance allégée',reason:'Ta nuit a été courte : on réduit le travail pour garder de la fraîcheur sur le terrain.'};if((w&&w.nextMatch==='tomorrow')||calendarMatch===1)return{level:'easy',label:'Match demain',reason:'Le calendrier annonce un match demain : on garde de la fraîcheur et on évite le renforcement exigeant.'};if((w&&w.hockey==='match')||hockeyDays>=3||sessions.length>=4||hard>=4)return{level:'easy',label:'Charge à modérer',reason:'Ta semaine comporte déjà beaucoup de hockey ou de travail. On allège le renforcement pour garder des appuis frais.'};if((w&&w.nextMatch==='2days')||calendarMatch===2)return{level:'normal',label:'Match dans 2 jours',reason:'Le calendrier annonce un match dans 2 jours : on conserve une séance courte et maîtrisée.'};if(w&&w.fatigue==='low'&&w.sleep>=8&&hockeyDays===0)return{level:'ready',label:'Bonne disponibilité',reason:'Tes sensations sont bonnes et ta semaine reste mesurée. On travaille les bases utiles aux deux postes sans chercher l’échec.'};return{level:'normal',label:'Rythme hockey',reason:'On garde un renforcement utile en défense et au milieu : force générale, appuis dans plusieurs directions, stabilité du tronc et capacité à répéter les efforts.'}}
 const plans={
  A:[['Squat contrôlé','2 × 8','Force générale des jambes et position stable'],['Fente arrière','2 × 6 / jambe','Force unilatérale et contrôle du genou'],['Rowing avec haltère','2 × 8 / côté','Dos et posture, matériel maison'],['Pont fessier','2 × 10','Bassin et chaîne postérieure'],['Pallof press avec bande','2 × 8 / côté','Gainage anti-rotation'],['Pompes inclinées sur banc','2 × 6–10','Poussée du haut du corps'],['Mollets debout au poids du corps','2 × 10','Stabilité de la cheville et appuis']],
- B:[['Fente latérale','2 × 6 / côté','Appuis latéraux et mobilité des hanches'],['Équilibre sur une jambe','2 × 20 s / côté','Stabilité cheville-genou-hanche'],['Pompes inclinées sur banc','2 × 6–10','Force du haut du corps, sans forcer'],['Tirage avec bande','2 × 10','Dos et épaules'],['Dead bug','2 × 6 / côté','Tronc stable pendant les changements de direction'],['Soulevé de terre roumain avec haltères légers','2 × 8','Contrôle des hanches et chaîne postérieure'],['Bird dog','2 × 6 / côté','Stabilité du tronc et coordination']]
+ B:[['Fente latérale','2 × 6 / côté','Appuis latéraux et mobilité des hanches'],['Équilibre sur une jambe','2 × 20 s / côté','Stabilité cheville-genou-hanche'],['Pompes inclinées sur banc','2 × 6–10','Force du haut du corps, sans forcer'],['Tirage avec bande','2 × 10','Dos et épaules'],['Dead bug','2 × 6 / côté','Tronc stable pendant les changements de direction'],['Soulevé de terre roumain avec haltères légers','2 × 8','Contrôle des hanches et chaîne postérieure'],['Bird dog','2 × 6 / côté','Stabilité du tronc et coordination']],
+ C:[['Équilibre sur une jambe','1 × 20 s / côté','Stabilité et contrôle des appuis'],['Montées sur pointes','1 × 10','Mobilité et contrôle des chevilles'],['Bird dog','1 × 6 / côté','Coordination et stabilité du tronc'],['Mobilité des hanches','1 × 6 / côté','Mouvements lents, sans forcer']]
 };
 function exerciseRepRange(prescription){
  const text=String(prescription||'');
@@ -594,7 +596,7 @@ function exerciseFeedback(name,prescription){
 function coachProgressSummary(){
  const target=document.getElementById('coachProgressList');if(!target)return;
  const seen=new Set(),rows=[];
- plans.A.concat(plans.B).forEach(item=>{
+ plans.A.concat(plans.B,plans.C).forEach(item=>{
   const key=item[0].toLowerCase();if(seen.has(key))return;seen.add(key);
   const p=exerciseProgress(item[0],item[1]);
   if(p.historyCount)rows.push({name:item[0],...p});
@@ -626,8 +628,8 @@ function renderPlan(){
  document.getElementById('readinessTag').textContent=r.label;
  document.getElementById('programReason').textContent=r.reason;
  document.getElementById('programTitle').textContent=r.level==='pain'?'Priorité à la récupération':r.level==='easy'?'On allège un peu':'Un programme à ton rythme';
- ['A','B'].forEach(k=>{
-  const rows=adaptedPlan(k),el=document.getElementById(k==='A'?'tuesdayPlan':'thursdayPlan'),duration=document.getElementById(k==='A'?'tuesdayDuration':'thursdayDuration');
+ ['A','B','C'].forEach(k=>{
+  const rows=adaptedPlan(k),el=document.getElementById(k==='A'?'tuesdayPlan':k==='B'?'thursdayPlan':'wednesdayPlan'),duration=document.getElementById(k==='A'?'tuesdayDuration':k==='B'?'thursdayDuration':'wednesdayDuration');
   el.innerHTML=rows.map(x=>'<div class="coach-exercise-row"><div class="exercise"><b>'+esc(x[0])+'</b><div class="meta">'+esc(x[1])+' · '+esc(x[2])+'</div></div>'+(coachExerciseLibraryId(x[0])?'<button class="secondary coach-exercise-link" onclick="viewCoachExercise(\''+x[0]+'\')">Voir comment faire</button>':'')+'</div>').join('');
   if(duration){
    const totalSets=rows.reduce((n,x)=>n+(Number(String(x[1]).match(/\d+/)?.[0])||0),0);
@@ -647,7 +649,7 @@ function coachDecisionSummary(){
  else if(!entries.length&&!sessions.length){title='On construit les premiers repères.';detail='Il manque encore des séances enregistrées pour comparer ta progression. Le programme reste simple et tu peux noter tes sensations après chaque séance.';}
  else if(hockey>=3){title='Le hockey compte dans ta charge.';detail='Plusieurs jours de hockey sont déjà notés cette semaine. Le coach tient compte de cette activité et évite d’ajouter du travail inutile.';}
  const facts='Analyse sur 7 jours : '+sessions.length+' séance(s) terminée(s), '+entries.reduce((n,e)=>n+(Number(e.sets)||0),0)+' série(s) enregistrée(s), '+hockey+' jour(s) de hockey et '+hard+' effort(s) difficile(s).';
- const which=/jeudi/i.test(document.getElementById('sessionType')?.value||'')?'B':'A';
+ const sessionName=document.getElementById('sessionType')?.value||'';const which=/mercredi/i.test(sessionName)?'C':/jeudi/i.test(sessionName)?'B':'A';
  const plan=r.level==='pain'?[]:adaptedPlan(which);
  const plannedSets=plan.reduce((n,x)=>n+(Number(String(x[1]).match(/\d+/)?.[0])||0),0);
  const reduced=plan.some(x=>/1 série/.test(x[1]));
