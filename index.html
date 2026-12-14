@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09090b">
-<meta name="application-name" content="ATHLETIX 5.2">
-<link rel="manifest" href="manifest.webmanifest?v=5.2">
+<meta name="application-name" content="ATHLETIX 6.1">
+<link rel="manifest" href="manifest.webmanifest?v=6.1">
 <link rel="icon" href="athletix-37.svg?v=445" type="image/svg+xml">
-<title>ATHLETIX 5.2</title>
+<title>ATHLETIX 6.1</title>
 <style>
 :root{color-scheme:dark;--bg:#09090b;--panel:#151518;--panel2:#202024;--line:#333338;--text:#f5f5f6;--muted:#a1a1aa;--mint:#ff3038;--blue:#ff777d;--orange:#ff9b72;--red:#ff4b52}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:0 0 calc(82px + env(safe-area-inset-bottom))}
@@ -236,16 +236,37 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
 .run-empty{padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:12px}
 @media(max-width:380px){.app-header .sub{display:none}.run-kpi b{font-size:16px}}
 
+
+/* ATHLETIX 6.1 — interface simplifiée */
+.tabs{grid-template-columns:repeat(5,minmax(0,1fr));}
+@media(max-width:390px){.tabs{grid-template-columns:repeat(5,minmax(0,1fr));}.tab{font-size:9px;padding:8px 2px}}
+.menu-heading{margin:22px 8px 10px}
+.menu-choice{padding:12px 10px;margin:3px 0}
+.menu-choice>span:first-child{font-size:20px}
+main{padding-top:16px}
+.card{margin-bottom:9px;padding:14px;border-radius:15px}
+.section-heading{margin-top:19px;margin-bottom:9px}
+button{padding:10px 12px;border-radius:10px;font-size:12px;box-shadow:none}
+.actions{gap:7px}
+.actions button{min-width:0}
+#home .performance-card,#home .quick-actions{display:none!important}
+#home .week-card{margin-top:10px}
+#progress .card{margin-bottom:9px}
+@media(min-width:600px){main{padding-top:20px}}
+
 </style>
 </head>
 <body>
-<header class="app-header"><button class="menu-toggle" type="button" aria-label="Ouvrir le menu" onclick="toggleMainMenu()">☰</button><div class="brand"><span class="brand-mark" role="img" aria-label="Logo ATHLETIX"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 53 27 10h10l18 43H43L32 27 21 53Z" fill="#fff"/><path d="M23 39h18" stroke="#ff3038" stroke-width="5" stroke-linecap="round"/></svg></span> ATHLETIX <span class="version">5.2</span></div><div class="sub">TON ESPACE SPORTIF</div></header>
+<header class="app-header"><button class="menu-toggle" type="button" aria-label="Ouvrir le menu" onclick="toggleMainMenu()">☰</button><div class="brand"><span class="brand-mark" role="img" aria-label="Logo ATHLETIX"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 53 27 10h10l18 43H43L32 27 21 53Z" fill="#fff"/><path d="M23 39h18" stroke="#ff3038" stroke-width="5" stroke-linecap="round"/></svg></span> ATHLETIX <span class="version">6.1</span></div><div class="sub">TON ESPACE SPORTIF</div></header>
 <div id="mainMenuBackdrop" class="menu-backdrop hide" onclick="toggleMainMenu(false)"></div>
 <aside id="mainMenu" class="main-menu hide" aria-label="Menu principal">
  <div class="menu-heading">TON ESPACE</div>
  <button type="button" class="menu-choice active" id="menuStrength" onclick="selectAthletixMode('strength')"><span>🏋️</span><span><b>Musculation</b><small>Programme, coach et progression</small></span></button>
  <button type="button" class="menu-choice" id="menuRunning" onclick="selectAthletixMode('running')"><span>🏃</span><span><b>Course à pied</b><small>Préparation 10 km et objectifs</small></span></button>
- <div class="menu-foot">ATHLETIX 5.2</div>
+ <div class="menu-heading">OUTILS</div>
+ <button type="button" class="menu-choice" onclick="toggleMainMenu(false);go('library')"><span>▤</span><span><b>Bibliothèque</b><small>Exercices et muscles</small></span></button>
+ <button type="button" class="menu-choice" onclick="toggleMainMenu(false);go('progress')"><span>↗</span><span><b>Progression</b><small>Historique et statistiques</small></span></button>
+ <div class="menu-foot">ATHLETIX 6.1</div>
 </aside>
 <main>
 <section id="home">
@@ -443,17 +464,16 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
   <p class="muted">Quand la date de ton objectif est passée, ATHLETIX te propose un bilan et la création d'un nouvel objectif : améliorer ton temps, découvrir une autre distance ou revenir à un objectif de course plus général.</p>
  </div>
 </section>
-<footer>ATHLETIX 5.2 · Tes données restent sur ton appareil</footer>
+<footer>ATHLETIX 6.1 · Tes données restent sur ton appareil</footer>
 </main>
 <nav class="tabs">
  <button class="tab active" data-page="home" onclick="go('home')">⌂<br>Accueil</button>
  <button class="tab" data-page="program" onclick="go('program')">▤<br>Programme</button>
  <button class="tab" data-page="workout" onclick="go('workout')">＋<br>Séance</button>
- <button class="tab" data-page="calendar" onclick="go('calendar')">▦<br>Agenda</button><button class="tab" data-page="library" onclick="go('library')">▤<br>Exos</button>
- <button class="tab" data-page="progress" onclick="go('progress')">↗<br>Progrès</button>
+ <button class="tab" data-page="calendar" onclick="go('calendar')">▦<br>Agenda</button>
  <button class="tab" data-page="coach" onclick="go('coach')">✦<br>Coach</button>
 </nav>
-<script src="calendar.js?v=5.2"></script>
+<script src="calendar.js?v=6.1"></script>
 <script>
 const DB='athletix30_data';
 let muscleView='front', selectedMuscle='chest';
@@ -828,7 +848,7 @@ const LIB_MUSCLE_TO_APP={chest:'chest',shoulders:'shoulders',biceps:'biceps',tri
 const LIBRARY_MUSCLES=MUSCLES;
 const APP_TO_LIBRARY_MUSCLE={chest:'chest',shoulders:'shoulders',biceps:'biceps',triceps:'triceps',forearms:'forearms',lats:'lats',trapezius:'traps',lowerback:'lower_back',abs:'core',obliques:'obliques',glutes:'glutes',quads:'quads',hamstrings:'hamstrings',calves:'calves',tibialis:'tibialis',adductors:'adductors'};
 function loadExerciseLibrary(){
- fetch('./exercise-library.json?v=5.2').then(r=>{if(!r.ok)throw new Error('Bibliothèque indisponible');return r.json()}).then(json=>{
+ fetch('./exercise-library.json?v=6.1').then(r=>{if(!r.ok)throw new Error('Bibliothèque indisponible');return r.json()}).then(json=>{
   libraryData=json;exerciseLibrary=Array.isArray(json.exercises)?json.exercises:[];libraryReady=true;
   const filter=document.getElementById('libMuscleFilter');
   if(filter&&filter.options.length===1)LIBRARY_MUSCLES.forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=m.name;filter.appendChild(o)});
