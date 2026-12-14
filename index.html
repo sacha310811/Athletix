@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09090b">
-<meta name="application-name" content="ATHLETIX 5.1">
-<link rel="manifest" href="manifest.webmanifest?v=5.1">
+<meta name="application-name" content="ATHLETIX 5.2">
+<link rel="manifest" href="manifest.webmanifest?v=5.2">
 <link rel="icon" href="athletix-37.svg?v=445" type="image/svg+xml">
 <title>ATHLETIX 5.0</title>
 <style>
@@ -394,9 +394,10 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
  <div class="card run-settings">
   <div class="eyebrow">TON ORGANISATION · 5.1</div><h2>Course et musculation</h2>
   <p class="muted">Choisis ton planning. Le coach donne son avis selon tes sorties, ta fatigue et ton hockey.</p>
-  <label for="runTuesday">Mardi</label><select id="runTuesday" onchange="saveRunSchedule()"><option value="strength">Musculation</option><option value="run">Course</option><option value="both">Course + musculation</option><option value="rest">Repos</option></select>
-  <label for="runThursday">Jeudi</label><select id="runThursday" onchange="saveRunSchedule()"><option value="run">Course</option><option value="strength">Musculation</option><option value="both">Course + musculation</option><option value="rest">Repos</option></select>
-  <label for="runWednesday">Mercredi matin</label><select id="runWednesday" onchange="saveRunSchedule()"><option value="off">Pas de footing</option><option value="short">Petit footing facultatif (moins de 4 km)</option></select>
+  <div class="notice" style="margin:10px 0"><b>Calendrier évolutif</b><div id="runPhaseLabel">Jusqu’au 28 février 2027</div><small id="runWeekStatus">Semaine 1 sur 8</small></div>
+  <label for="runTuesday">Mardi · choix de séance</label><select id="runTuesday" onchange="saveRunSchedule()"><option value="strength">Renforcement</option><option value="run">Course</option><option value="both">Course + renforcement</option><option value="rest">Repos</option></select>
+  <div id="runWednesdayWrap"><label for="runWednesday">Mercredi · disponible jusqu’au 28 février</label><select id="runWednesday" onchange="saveRunSchedule()"><option value="strength">Renforcement</option><option value="run">Course</option><option value="both">Course + renforcement</option><option value="rest">Repos</option></select></div>
+  <label for="runThursday">Jeudi · choix de séance</label><select id="runThursday" onchange="saveRunSchedule()"><option value="run">Course</option><option value="strength">Renforcement</option><option value="both">Course + renforcement</option><option value="rest">Repos</option></select>
   <div id="runCoachSchedule" class="notice" style="margin-top:12px" aria-live="polite"></div>
   <div class="run-form-grid" style="margin-top:12px">
    <div><label for="runReminderTime">Heure du rappel course</label><input id="runReminderTime" type="time" value="08:00" onchange="updateRunReminderTime()"></div>
@@ -412,7 +413,7 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
  </div>
  <div class="card">
   <div class="eyebrow">TA PRÉPARATION</div><h2>Plan progressif vers 10 km</h2>
-  <p class="muted">Deux sorties faciles par semaine au départ : une courte et une un peu plus longue. Les semaines peuvent être répétées ou allégées selon tes sensations et ta charge de hockey. Pas de séance rapide obligatoire.</p>
+  <p class="muted">Une seule sortie running supplémentaire par semaine par défaut, alternant endurance facile, fractionné contrôlé et fartlek. Le renforcement reste ajustable les autres jours disponibles. Les semaines peuvent être répétées ou allégées selon tes sensations et ta charge de hockey.</p>
   <div id="runPlan"></div>
  </div>
  <div class="card">
@@ -441,7 +442,7 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
  <button class="tab" data-page="progress" onclick="go('progress')">↗<br>Progrès</button>
  <button class="tab" data-page="coach" onclick="go('coach')">✦<br>Coach</button>
 </nav>
-<script src="calendar.js?v=5.1"></script>
+<script src="calendar.js?v=5.2"></script>
 <script>
 const DB='athletix30_data';
 let muscleView='front', selectedMuscle='chest';
@@ -809,7 +810,7 @@ const LIB_MUSCLE_TO_APP={chest:'chest',shoulders:'shoulders',biceps:'biceps',tri
 const LIBRARY_MUSCLES=MUSCLES;
 const APP_TO_LIBRARY_MUSCLE={chest:'chest',shoulders:'shoulders',biceps:'biceps',triceps:'triceps',forearms:'forearms',lats:'lats',trapezius:'traps',lowerback:'lower_back',abs:'core',obliques:'obliques',glutes:'glutes',quads:'quads',hamstrings:'hamstrings',calves:'calves',tibialis:'tibialis',adductors:'adductors'};
 function loadExerciseLibrary(){
- fetch('./exercise-library.json?v=5.0').then(r=>{if(!r.ok)throw new Error('Bibliothèque indisponible');return r.json()}).then(json=>{
+ fetch('./exercise-library.json?v=5.2').then(r=>{if(!r.ok)throw new Error('Bibliothèque indisponible');return r.json()}).then(json=>{
   libraryData=json;exerciseLibrary=Array.isArray(json.exercises)?json.exercises:[];libraryReady=true;
   const filter=document.getElementById('libMuscleFilter');
   if(filter&&filter.options.length===1)LIBRARY_MUSCLES.forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=m.name;filter.appendChild(o)});
@@ -1215,12 +1216,12 @@ function startSessionReminderChecks(){
 if('serviceWorker'in navigator){
  let athletixRefreshing=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(athletixRefreshing)return;athletixRefreshing=true;window.location.reload()});
- window.addEventListener('load',async()=>{try{athletixSWRegistration=await navigator.serviceWorker.register('./sw.js?v=5.1',{updateViaCache:'none'});await athletixSWRegistration.update();checkSessionReminders()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
+ window.addEventListener('load',async()=>{try{athletixSWRegistration=await navigator.serviceWorker.register('./sw.js?v=5.2',{updateViaCache:'none'});await athletixSWRegistration.update();checkSessionReminders()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
 }
 loadExerciseLibrary();
 resetCalendarForm();
 render();
 startSessionReminderChecks();
 </script>
-<script src="run.js?v=5.1"></script>
+<script src="run.js?v=5.2"></script>
 </body></html>
