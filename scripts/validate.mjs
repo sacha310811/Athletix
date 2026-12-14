@@ -4,7 +4,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
-// ATHLETIX 5.2 : vérification du bundle web et des scripts de l'application.\nconst root = dirname(dirname(fileURLToPath(import.meta.url)));
+// ATHLETIX 5.2 : vérification du bundle web et des scripts de l'application.
+const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const required = [
   'index.html', 'run.js', 'sw.js', 'calendar.js',
   'manifest.webmanifest', 'exercise-library.json',
