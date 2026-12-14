@@ -280,9 +280,9 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
 <section id="program" class="hide">
  <div class="eyebrow">PROGRAMME ADAPTATIF · MAISON</div><h1>Les séances prévues</h1><p class="muted">Pour le moment, le coach propose uniquement des exercices réalisables à la maison avec ton matériel. Les machines de salle restent dans la bibliothèque et ne sont pas ajoutées aux séances.</p>
  <div class="card"><div class="row" style="align-items:center"><div style="flex:1"><span class="tag" id="readinessTag">À évaluer</span><h2 style="margin:9px 0 3px" id="programTitle">Ton programme</h2><p class="muted" id="programReason">Le contenu évolue avec tes retours.</p></div><button class="secondary" onclick="go('coach')">Mon état</button></div></div>
- <div class="card"><h2>Mardi · Séance A</h2><p class="small" id="tuesdayDuration">Durée estimée : à calculer</p><div id="tuesdayPlan"></div><button onclick="beginPlanned('Mardi — Séance A')">Démarrer mardi</button></div>
+ <div class="card" id="tuesdayStrengthCard"><h2>Mardi · Séance A</h2><p class="small" id="tuesdayDuration">Durée estimée : à calculer</p><div id="tuesdayPlan"></div><button onclick="beginPlanned('Mardi — Séance A')">Démarrer mardi</button></div>
  <div class="card" id="wednesdayStrengthCard"><h2>Mercredi · Séance C légère</h2><p class="small" id="wednesdayDuration">Durée estimée : à calculer</p><div id="wednesdayPlan"></div><button onclick="beginPlanned('Mercredi — Séance C')">Démarrer mercredi</button><p class="small">Disponible jusqu’au 28 février 2027, uniquement si tu ne fais pas de hockey ce jour-là et que tu récupères bien.</p></div>
- <div class="card"><h2>Jeudi · Séance B</h2><p class="small" id="thursdayDuration">Durée estimée : à calculer</p><div id="thursdayPlan"></div><button onclick="beginPlanned('Jeudi — Séance B')">Démarrer jeudi</button></div>
+ <div class="card" id="thursdayStrengthCard"><h2>Jeudi · Séance B</h2><p class="small" id="thursdayDuration">Durée estimée : à calculer</p><div id="thursdayPlan"></div><button onclick="beginPlanned('Jeudi — Séance B')">Démarrer jeudi</button></div>
  <div class="card"><h2>Dimanche · Récupération</h2><p class="muted">Marche tranquille si tu en as envie, mobilité douce et repos. Rien à rattraper : la récupération fait partie du programme.</p></div>
  <p class="small">Les séances restent indicatives. À ton âge, le coach reste volontairement sur 1 à 2 séries par exercice et ne pousse jamais à l’échec. Avant d’augmenter le volume, valide le renforcement avec un parent et un professionnel de santé. Garde une technique propre et arrête un mouvement douloureux.</p>
 </section>
@@ -625,6 +625,12 @@ function viewCoachExercise(name){
 }
 function renderPlan(){
  const r=readiness();
+ let runPrefsForPlan={tuesday:'strength',wednesday:'strength',thursday:'run'};try{runPrefsForPlan={...runPrefsForPlan,...JSON.parse(localStorage.getItem('athletix_run_preferences_v1')||'{}')}}catch(e){}
+ const beforeMarch=new Date().toISOString().slice(0,10)<'2027-03-01';
+ const tCard=document.getElementById('tuesdayStrengthCard'),wCard=document.getElementById('wednesdayStrengthCard'),hCard=document.getElementById('thursdayStrengthCard');
+ if(tCard)tCard.classList.toggle('hide',!['strength','both'].includes(runPrefsForPlan.tuesday));
+ if(wCard)wCard.classList.toggle('hide',!beforeMarch||!['strength','both'].includes(runPrefsForPlan.wednesday));
+ if(hCard)hCard.classList.toggle('hide',!['strength','both'].includes(runPrefsForPlan.thursday));
  document.getElementById('readinessTag').textContent=r.label;
  document.getElementById('programReason').textContent=r.reason;
  document.getElementById('programTitle').textContent=r.level==='pain'?'Priorité à la récupération':r.level==='easy'?'On allège un peu':'Un programme à ton rythme';
