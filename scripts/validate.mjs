@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
-const root = process.cwd();
+// ATHLETIX 5.2 : vérification du bundle web et des scripts de l'application.\nconst root = process.cwd();
 const required = [
   'index.html', 'run.js', 'sw.js', 'calendar.js',
   'manifest.webmanifest', 'exercise-library.json',
