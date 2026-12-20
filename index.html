@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09090b">
-<meta name="application-name" content="ATHLETIX 7.12">
-<link rel="manifest" href="manifest.webmanifest?v=7.12.0">
+<meta name="application-name" content="ATHLETIX 7.13">
+<link rel="manifest" href="manifest.webmanifest?v=7.13.0">
 <link rel="icon" href="athletix-37.svg?v=445" type="image/svg+xml">
-<title>ATHLETIX 7.12</title>
+<title>ATHLETIX 7.13</title>
 <style>
 :root{color-scheme:dark;--bg:#09090b;--panel:#151518;--panel2:#202024;--line:#333338;--text:#f5f5f6;--muted:#a1a1aa;--mint:#ff3038;--blue:#ff777d;--orange:#ff9b72;--red:#ff4b52}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:0 0 calc(82px + env(safe-area-inset-bottom))}
@@ -446,7 +446,7 @@ body.page-no-tabs main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 }
 
 
-/* ATHLETIX 7.12 — grosses bulles en grille, esprit Liftoff */
+/* ATHLETIX 7.13 — grosses bulles en grille, esprit Liftoff */
 #progress .progress-shortcuts{
  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;
  margin:18px 0 22px;align-items:stretch
@@ -505,7 +505,7 @@ body.page-no-tabs main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 }
 
 
-/* ATHLETIX 7.12 — mettre les performances au premier plan */
+/* ATHLETIX 7.13 — mettre les performances au premier plan */
 #progress .progress-feature-card{padding:17px!important;margin-top:14px}
 #progress .progress-feature-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
 #progress .progress-feature-head h2{margin:3px 0 0!important;font-size:20px!important}
@@ -527,7 +527,7 @@ body.page-no-tabs main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 @media(max-width:360px){#progress .progress-pr-card{padding:11px 9px}.progress-pr-name{font-size:12px}}
 
 
-/* ATHLETIX 7.12 — interface fluide + compagnon coach */
+/* ATHLETIX 7.13 — interface fluide + compagnon coach */
 :root{--ath-card-gap:9px}
 main{padding-top:14px;padding-bottom:24px}
 main section>h1{font-size:clamp(27px,7vw,34px);letter-spacing:-.8px;margin:5px 0 12px}
@@ -557,7 +557,7 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
 @media(max-width:390px){.ath-coach-buddy{right:7px;bottom:calc(75px + env(safe-area-inset-bottom));gap:5px}.ath-coach-face{width:42px;height:42px}.ath-coach-speech{max-width:190px;padding:8px 9px}}
 @media(prefers-reduced-motion:reduce){.home-mascot,.home-mascot svg,.ath-coach-face{animation:none}}
 
-/* ATHLETIX 7.12 — graphique de progression façon Liftoff */
+/* ATHLETIX 7.13 — graphique de progression façon Liftoff */
 #progressPanel-evolution .liftoff-chart-card{padding:19px!important;border:1px solid #55404e!important;background:radial-gradient(ellipse at 50% 0%,#4a2638 0%,#211923 48%,#17141b 100%)!important;overflow:hidden}
 .liftoff-chart-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.liftoff-chart-heading h2{font-size:23px!important;margin:4px 0 0!important;letter-spacing:-.7px}
 .chart-live-dot{font-size:9px;letter-spacing:1px;color:#ff9baa;background:#46202f;border:1px solid #754052;border-radius:20px;padding:7px 10px}
@@ -585,7 +585,7 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
  <button type="button" class="menu-choice" onclick="toggleMainMenu(false);go('library')"><span>▤</span><span><b>Bibliothèque</b><small>Exercices et muscles</small></span></button>
  <button type="button" class="menu-choice" onclick="toggleMainMenu(false);go('progress')"><span>↗</span><span><b>Progression</b><small>Historique et statistiques</small></span></button>
  <button type="button" class="menu-choice" onclick="toggleMainMenu(false);go('bodymetrics')"><span>📏</span><span><b>Poids & taille</b><small>Mesures et évolution personnelle</small></span></button>
- <div class="menu-foot">ATHLETIX 7.12</div>
+ <div class="menu-foot">ATHLETIX 7.13</div>
 </aside>
 <main>
 <section id="home">
@@ -631,7 +631,7 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
  <div class="card"><h2>Historique des séances</h2><div id="sessionHistory" class="muted">Aucune séance terminée.</div></div>
 </section>
 <section id="library" class="hide">
- <div class="eyebrow">ATHLETIX 7.12 · EXERCICES & ANATOMIE</div><h1>Bibliothèque</h1>
+ <div class="eyebrow">ATHLETIX 7.13 · EXERCICES & ANATOMIE</div><h1>Bibliothèque</h1>
  <div class="card">
   <div class="lib-switch">
    <button id="libExercisesTab" class="active" onclick="setLibraryMode('exercises')">Exercices</button>
@@ -846,7 +846,7 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
  <div class="card"><div class="eyebrow">HISTORIQUE</div><h2>Activités récentes</h2><div id="hockeyHistory" class="hockey-history">Aucune activité hockey enregistrée.</div></div>
  <p class="small">Les conseils sont des repères généraux, pas un diagnostic ni un remplacement des consignes de ton entraîneur. En cas de douleur ou de fatigue inhabituelle, privilégie la récupération et demande conseil à un adulte ou à ton entraîneur.</p>
 </section>
-<footer>ATHLETIX 7.12 · Tes données restent sur ton appareil</footer>
+<footer>ATHLETIX 7.13 · Tes données restent sur ton appareil</footer>
 
 <div class="ath-coach-buddy" id="athletixCoachBuddy">
  <button class="ath-coach-face" type="button" aria-label="Conseil du coach ATHLETIX" onclick="athCoachNextTip()">
@@ -863,7 +863,7 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
  <button class="tab" data-page="progress" onclick="go('progress')"><span class="tab-icon">↗</span><span>Progression</span></button>
  <button class="tab" data-page="coach" onclick="go('coach')"><span class="tab-icon">✦</span><span>Coach</span></button>
 </nav>
-<script src="calendar.js?v=7.12.0"></script>
+<script src="calendar.js?v=7.13.0"></script>
 <script>
 const DB='athletix30_data';
 let muscleView='front', selectedMuscle='chest';
@@ -1220,13 +1220,13 @@ function muscleScores(days=28){
  });
  return scores;
 }
-function muscleLevel(score){return score<=0?0:score<3?1:score<7?2:score<12?3:4}
+function muscleLevel(score,maxScore=12){if(score<=0)return 0;const scale=Math.max(12,maxScore),ratio=score/scale;return ratio<.25?1:ratio<.5?2:ratio<.75?3:4}
 function muscleColor(level){return ['#55555d','#777780','#a18bd5','#f0a04b','#ff3942'][level]}
 function setMuscleMode(mode){muscleMode=mode;renderMuscles()}
 function muscleExerciseMatch(id,name){return muscleExerciseTargets(name).some(t=>t.id===id)}
 function setMuscleView(view){muscleView=view;const first=MUSCLES.find(m=>m.view===view||m.view==='both');if(!MUSCLES.some(m=>m.id===selectedMuscle&&(m.view===view||m.view==='both')))selectedMuscle=first.id;document.getElementById('frontBtn').classList.toggle('active',view==='front');document.getElementById('backBtn').classList.toggle('active',view==='back');renderMuscles()}
 function bodySvg(view,scores,overlayOnly=false){
-  const front=view==='front';
+  const front=view==='front',maxScore=Math.max(12,...Object.values(scores||{}));
   const anatomy=front?[
    ['shoulders','<path d="M91 91 C96 79 108 77 119 83 C126 88 128 99 125 111 C119 121 105 124 95 116 C88 109 87 99 91 91Z"/><path d="M169 91 C164 79 152 77 141 83 C134 88 132 99 135 111 C141 121 155 124 165 116 C172 109 173 99 169 91Z"/>'],
    ['chest','<path d="M99 115 C108 106 120 107 129 115 L128 146 C119 153 107 151 99 143 C94 135 94 123 99 115Z"/><path d="M161 115 C152 106 140 107 131 115 L132 146 C141 153 153 151 161 143 C166 135 166 123 161 115Z"/>'],
@@ -1267,7 +1267,7 @@ function bodySvg(view,scores,overlayOnly=false){
    '<g fill="none" stroke="#25252b" stroke-opacity=".32" stroke-width="1.5" stroke-linecap="round">'+
    (front?'<path d="M95 116 Q91 146 97 168 M165 116 Q169 146 163 168 M110 230 Q108 260 111 292 M150 230 Q152 260 149 292"/>':'<path d="M96 116 Q91 145 98 174 M164 116 Q169 145 162 174 M110 264 Q108 286 111 306 M150 264 Q152 286 149 306"/>')+
    '</g>';
-  const overlays=anatomy.map(([id,paths])=>{const level=muscleLevel(scores[id]||0),name=MUSCLES.find(m=>m.id===id).name;return paths.replace(/<path /g,'<path tabindex="0" role="button" aria-label="'+name+'" data-muscle="'+id+'" class="muscle-zone '+(selectedMuscle===id?'selected':'')+'" onclick="selectMuscle(\''+id+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \')selectMuscle(\''+id+'\')" fill="'+muscleColor(level)+'" ') }).join('');
+  const overlays=anatomy.map(([id,paths])=>{const level=muscleLevel(scores[id]||0,maxScore),name=MUSCLES.find(m=>m.id===id).name;return paths.replace(/<path /g,'<path tabindex="0" role="button" aria-label="'+name+'" data-muscle="'+id+'" class="muscle-zone '+(selectedMuscle===id?'selected':'')+'" onclick="selectMuscle(\''+id+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \')selectMuscle(\''+id+'\')" fill="'+muscleColor(level)+'" ') }).join('');
   const details='<g fill="none" stroke="#f4f4f5" stroke-opacity=".34" stroke-width="1" stroke-linecap="round">'+
    (front?
     '<path d="M130 98 L130 151 M130 157 L130 218 M130 234 L130 305 M130 321 L130 383 M101 119 Q113 126 127 120 M133 120 Q147 126 159 119 M118 163 Q130 168 142 163 M118 180 Q130 184 142 180 M118 197 Q130 201 142 197 M118 212 Q130 216 142 212 M104 245 Q115 252 126 247 M134 247 Q145 252 156 245 M107 273 Q116 278 125 273 M135 273 Q144 278 153 273 M108 342 Q114 346 119 341 M141 341 Q146 346 152 342"/>':
@@ -1287,17 +1287,17 @@ function renderMuscles(){
  document.getElementById('frontBtn')?.classList.toggle('active',muscleView==='front');
  document.getElementById('backBtn')?.classList.toggle('active',muscleView==='back');
  const ranked=[...MUSCLES].sort((a,b)=>(scores[b.id]||0)-(scores[a.id]||0)||a.name.localeCompare(b.name));
- const muscle=MUSCLES.find(m=>m.id===selectedMuscle)||MUSCLES[0],score=scores[muscle.id]||0;
+ const maxScore=Math.max(12,...Object.values(scores)),muscle=MUSCLES.find(m=>m.id===selectedMuscle)||MUSCLES[0],score=scores[muscle.id]||0;
  const names=['Aucun travail noté','Travail léger','Travail modéré','Travail soutenu','Muscle le plus sollicité'];
  document.getElementById('muscleList').innerHTML='<table class="progress-info-table"><thead><tr><th>Muscle</th><th>Séries pondérées</th><th></th></tr></thead><tbody>'+ranked.map((m,i)=>{
   const value=scores[m.id]||0,active=selectedMuscle===m.id;
-  return '<tr><th><span class="muscle-dot" style="background:'+muscleColor(muscleLevel(value))+';margin-right:6px"></span>'+(i+1)+'. '+m.name+'</th><td>'+(value?Math.round(value*10)/10:'—')+'</td><td><button class="secondary" onclick="selectMuscle('+JSON.stringify(m.id)+')">'+(active?'Sélectionné':'Détails')+'</button></td></tr>';
+  return '<tr><th><span class="muscle-dot" style="background:'+muscleColor(muscleLevel(value,maxScore))+';margin-right:6px"></span>'+(i+1)+'. '+m.name+'</th><td>'+(value?Math.round(value*10)/10:'—')+'</td><td><button class="secondary" onclick="selectMuscle('+JSON.stringify(m.id)+')">'+(active?'Sélectionné':'Détails')+'</button></td></tr>';
  }).join('')+'</tbody></table>';
  const related=(data.entries||[]).filter(e=>e.date&&daysAgo(e.date)>=0&&daysAgo(e.date)<days&&muscleExerciseTargets(e.exercise).some(t=>t.id===muscle.id));
  const relatedSets=related.reduce((n,e)=>n+(Number(e.sets)||1)*(muscleExerciseTargets(e.exercise).find(t=>t.id===muscle.id)?.weight||0),0);
  const exerciseNames=[...new Set(related.map(e=>e.exercise))],prRows=typeof getPersonalBestRows==='function'?getPersonalBestRows(data.entries||[]).filter(r=>exerciseNames.some(n=>normalizeMuscleExerciseName(n)===normalizeMuscleExerciseName(r.name))):[];
  const prText=prRows.length?' · '+prRows.length+' PR associé(s)':'';
- document.getElementById('muscleDetail').innerHTML='<div class="muscle-detail-top"><strong>'+muscle.name+'</strong><span class="level">'+names[muscleLevel(score)]+'</span></div><p>'+Math.round(relatedSets*10)/10+' séries pondérées · '+related.length+' saisie(s) sur '+days+' jours'+prText+'.</p><p class="muscle-exercises">'+(exerciseNames.length?'Exercices : '+exerciseNames.slice(0,5).map(esc).join(' · '):'Aucun exercice associé dans cette période.')+'</p>';
+ document.getElementById('muscleDetail').innerHTML='<div class="muscle-detail-top"><strong>'+muscle.name+'</strong><span class="level">'+names[muscleLevel(score,maxScore)]+'</span></div><p>'+Math.round(relatedSets*10)/10+' séries pondérées · '+related.length+' saisie(s) sur '+days+' jours'+prText+'.</p><p class="muscle-exercises">'+(exerciseNames.length?'Exercices : '+exerciseNames.slice(0,5).map(esc).join(' · '):'Aucun exercice associé dans cette période.')+'</p>';
 }
 function scoreMax(value,scores){const max=Math.max(1,...Object.values(scores));return value?Math.max(5,value/max*100):0}
 
@@ -1309,7 +1309,7 @@ const LIB_MUSCLE_TO_APP={chest:'chest',shoulders:'shoulders',biceps:'biceps',tri
 const LIBRARY_MUSCLES=MUSCLES;
 const APP_TO_LIBRARY_MUSCLE={chest:'chest',shoulders:'shoulders',biceps:'biceps',triceps:'triceps',forearms:'forearms',lats:'lats',trapezius:'traps',lowerback:'lower_back',abs:'core',obliques:'obliques',glutes:'glutes',quads:'quads',hamstrings:'hamstrings',calves:'calves',tibialis:'tibialis',adductors:'adductors'};
 function loadExerciseLibrary(){
- fetch('./exercise-library.json?v=7.12.0').then(r=>{if(!r.ok)throw new Error('Bibliothèque indisponible');return r.json()}).then(json=>{
+ fetch('./exercise-library.json?v=7.13.0').then(r=>{if(!r.ok)throw new Error('Bibliothèque indisponible');return r.json()}).then(json=>{
   libraryData=json;exerciseLibrary=Array.isArray(json.exercises)?json.exercises:[];libraryReady=true;
   const filter=document.getElementById('libMuscleFilter');
   if(filter&&filter.options.length===1)LIBRARY_MUSCLES.forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=m.name;filter.appendChild(o)});
@@ -1813,7 +1813,7 @@ athletixInstallButton?.addEventListener('click',async()=>{
 if('serviceWorker'in navigator){
  let athletixRefreshing=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(athletixRefreshing)return;athletixRefreshing=true;window.location.reload()});
- window.addEventListener('load',async()=>{try{athletixSWRegistration=await navigator.serviceWorker.register('./sw.js?v=7.12.0',{updateViaCache:'none'});await athletixSWRegistration.update();checkSessionReminders()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
+ window.addEventListener('load',async()=>{try{athletixSWRegistration=await navigator.serviceWorker.register('./sw.js?v=7.13.0',{updateViaCache:'none'});await athletixSWRegistration.update();checkSessionReminders()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
 }
 
 const athCoachTips=[
@@ -1831,5 +1831,5 @@ resetCalendarForm();
 render();
 startSessionReminderChecks();
 </script>
-<script src="run.js?v=7.12.0"></script>
+<script src="run.js?v=7.13.0"></script>
 </body></html>
