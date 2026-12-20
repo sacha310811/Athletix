@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09090b">
-<meta name="application-name" content="ATHLETIX 7.8">
-<link rel="manifest" href="manifest.webmanifest?v=7.8">
+<meta name="application-name" content="ATHLETIX 7.9">
+<link rel="manifest" href="manifest.webmanifest?v=7.9">
 <link rel="icon" href="athletix-37.svg?v=445" type="image/svg+xml">
-<title>ATHLETIX 7.8</title>
+<title>ATHLETIX 7.9</title>
 <style>
 :root{color-scheme:dark;--bg:#09090b;--panel:#151518;--panel2:#202024;--line:#333338;--text:#f5f5f6;--muted:#a1a1aa;--mint:#ff3038;--blue:#ff777d;--orange:#ff9b72;--red:#ff4b52}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:0 0 calc(82px + env(safe-area-inset-bottom))}
@@ -446,7 +446,7 @@ body.page-no-tabs main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 }
 
 
-/* ATHLETIX 7.8 — grosses bulles en grille, esprit Liftoff */
+/* ATHLETIX 7.9 — grosses bulles en grille, esprit Liftoff */
 #progress .progress-shortcuts{
  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;
  margin:18px 0 22px;align-items:stretch
@@ -505,7 +505,7 @@ body.page-no-tabs main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 }
 
 
-/* ATHLETIX 7.8 — mettre les performances au premier plan */
+/* ATHLETIX 7.9 — mettre les performances au premier plan */
 #progress .progress-feature-card{padding:17px!important;margin-top:14px}
 #progress .progress-feature-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
 #progress .progress-feature-head h2{margin:3px 0 0!important;font-size:20px!important}
@@ -527,7 +527,7 @@ body.page-no-tabs main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 @media(max-width:360px){#progress .progress-pr-card{padding:11px 9px}.progress-pr-name{font-size:12px}}
 
 
-/* ATHLETIX 7.8 — interface fluide + compagnon coach */
+/* ATHLETIX 7.9 — interface fluide + compagnon coach */
 :root{--ath-card-gap:9px}
 main{padding-top:14px;padding-bottom:24px}
 main section>h1{font-size:clamp(27px,7vw,34px);letter-spacing:-.8px;margin:5px 0 12px}
@@ -556,6 +556,19 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
 .ath-coach-speech:active{transform:scale(.97)}
 @media(max-width:390px){.ath-coach-buddy{right:7px;bottom:calc(75px + env(safe-area-inset-bottom));gap:5px}.ath-coach-face{width:42px;height:42px}.ath-coach-speech{max-width:190px;padding:8px 9px}}
 @media(prefers-reduced-motion:reduce){.home-mascot,.home-mascot svg,.ath-coach-face{animation:none}}
+
+/* ATHLETIX 7.9 — graphique de progression façon Liftoff */
+#progressPanel-evolution .liftoff-chart-card{padding:19px!important;border:1px solid #55404e!important;background:radial-gradient(ellipse at 50% 0%,#4a2638 0%,#211923 48%,#17141b 100%)!important;overflow:hidden}
+.liftoff-chart-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.liftoff-chart-heading h2{font-size:23px!important;margin:4px 0 0!important;letter-spacing:-.7px}
+.chart-live-dot{font-size:9px;letter-spacing:1px;color:#ff9baa;background:#46202f;border:1px solid #754052;border-radius:20px;padding:7px 10px}
+.liftoff-chart-summary{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:17px 0 14px;padding:13px 14px;border:1px solid #59404f;border-radius:17px;background:#120f17a8}
+.liftoff-chart-summary>div:first-child strong{display:block;font-size:38px;line-height:1;font-weight:950;letter-spacing:-1px;color:#fff}.liftoff-chart-summary>div:first-child span,.chart-summary-side small{display:block;margin-top:6px;font-size:9px;letter-spacing:1px;color:#b9a9b5;font-weight:800}
+.chart-summary-side{text-align:right}.chart-summary-side span{font-size:21px;font-weight:900;color:#ff91a4}.chart-range-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:13px 0 8px;padding:5px;border-radius:13px;background:#100e14;border:1px solid #39303d}
+.chart-range-switch button{min-height:39px;padding:8px;border-radius:9px;background:transparent;color:#aaa0ad;box-shadow:none;font-size:11px;font-weight:850}.chart-range-switch button.active{background:linear-gradient(135deg,#ed526f,#a92f50);color:#fff;box-shadow:0 4px 12px #e34b6b44}
+#progressPanel-evolution #chart{display:block;width:100%;height:auto;min-height:0;aspect-ratio:900/360;margin-top:8px;border-radius:15px;background:linear-gradient(180deg,#17121b,#17121b88)}
+.chart-axis-caption{display:flex;justify-content:space-between;margin:5px 2px 12px;color:#817582;font-size:8px;letter-spacing:1.2px;font-weight:800}
+#progressPanel-evolution .liftoff-chart-card>p{margin:8px 2px 0;color:#a89eaa;font-size:10px!important}
+#progress .progress-overview-chart{height:130px!important}
 </style>
 </head>
 <body>
@@ -572,7 +585,7 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
  <button type="button" class="menu-choice" onclick="toggleMainMenu(false);go('library')"><span>▤</span><span><b>Bibliothèque</b><small>Exercices et muscles</small></span></button>
  <button type="button" class="menu-choice" onclick="toggleMainMenu(false);go('progress')"><span>↗</span><span><b>Progression</b><small>Historique et statistiques</small></span></button>
  <button type="button" class="menu-choice" onclick="toggleMainMenu(false);go('bodymetrics')"><span>📏</span><span><b>Poids & taille</b><small>Mesures et évolution personnelle</small></span></button>
- <div class="menu-foot">ATHLETIX 7.8</div>
+ <div class="menu-foot">ATHLETIX 7.9</div>
 </aside>
 <main>
 <section id="home">
@@ -618,7 +631,7 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
  <div class="card"><h2>Historique des séances</h2><div id="sessionHistory" class="muted">Aucune séance terminée.</div></div>
 </section>
 <section id="library" class="hide">
- <div class="eyebrow">ATHLETIX 7.8 · EXERCICES & ANATOMIE</div><h1>Bibliothèque</h1>
+ <div class="eyebrow">ATHLETIX 7.9 · EXERCICES & ANATOMIE</div><h1>Bibliothèque</h1>
  <div class="card">
   <div class="lib-switch">
    <button id="libExercisesTab" class="active" onclick="setLibraryMode('exercises')">Exercices</button>
@@ -664,7 +677,14 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
   <div class="card" id="progressComparison"><h2>Comparaison avec la période précédente</h2><p class="small">Même durée, juste avant la période sélectionnée.</p><div id="progressCompareGrid" class="progress-table-target"></div></div>
  </div>
  <div class="progress-panel hide" id="progressPanel-evolution">
-  <div class="card"><div class="progress-chart-head"><h2 id="chartTitle">Séries enregistrées</h2><span class="small" id="chartCaption">Par semaine</span></div><canvas id="chart" width="600" height="180"></canvas><p class="small">Ce graphique compte les séries que tu as enregistrées. Il montre ta régularité, pas une note de performance.</p></div>
+  <div class="card liftoff-chart-card">
+   <div class="liftoff-chart-heading"><div><span class="eyebrow">TON ÉVOLUTION</span><h2 id="chartTitle">Séries enregistrées</h2></div><span class="chart-live-dot">● SUIVI</span></div>
+   <div class="liftoff-chart-summary"><div><strong id="chartTotalValue">0</strong><span id="chartTotalLabel">SÉRIES SUR 28 JOURS</span></div><div class="chart-summary-side"><span id="chartAverageValue">0</span><small>MOYENNE / SEMAINE</small></div></div>
+   <div class="chart-range-switch" role="group" aria-label="Période du graphique"><button type="button" data-chart-range="7" onclick="progressSetChartRange(7)">7 J</button><button type="button" data-chart-range="28" class="active" onclick="progressSetChartRange(28)">28 J</button><button type="button" data-chart-range="90" onclick="progressSetChartRange(90)">90 J</button></div>
+   <canvas id="chart" width="900" height="360" aria-label="Graphique de progression des séries"></canvas>
+   <div class="chart-axis-caption"><span>PLUS ANCIEN</span><span>AUJOURD’HUI</span></div>
+   <p class="small">Chaque point représente tes séries enregistrées. Le graphique suit ta régularité au fil du temps.</p>
+  </div>
  </div>
  <div class="progress-panel hide" id="progressPanel-anatomy">
   <div class="card muscle-card">
@@ -826,7 +846,7 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
  <div class="card"><div class="eyebrow">HISTORIQUE</div><h2>Activités récentes</h2><div id="hockeyHistory" class="hockey-history">Aucune activité hockey enregistrée.</div></div>
  <p class="small">Les conseils sont des repères généraux, pas un diagnostic ni un remplacement des consignes de ton entraîneur. En cas de douleur ou de fatigue inhabituelle, privilégie la récupération et demande conseil à un adulte ou à ton entraîneur.</p>
 </section>
-<footer>ATHLETIX 7.8 · Tes données restent sur ton appareil</footer>
+<footer>ATHLETIX 7.9 · Tes données restent sur ton appareil</footer>
 
 <div class="ath-coach-buddy" id="athletixCoachBuddy">
  <button class="ath-coach-face" type="button" aria-label="Conseil du coach ATHLETIX" onclick="athCoachNextTip()">
@@ -843,7 +863,7 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
  <button class="tab" data-page="progress" onclick="go('progress')"><span class="tab-icon">↗</span><span>Progression</span></button>
  <button class="tab" data-page="coach" onclick="go('coach')"><span class="tab-icon">✦</span><span>Coach</span></button>
 </nav>
-<script src="calendar.js?v=7.8"></script>
+<script src="calendar.js?v=7.9"></script>
 <script>
 const DB='athletix30_data';
 let muscleView='front', selectedMuscle='chest';
@@ -1271,7 +1291,7 @@ const LIB_MUSCLE_TO_APP={chest:'chest',shoulders:'shoulders',biceps:'biceps',tri
 const LIBRARY_MUSCLES=MUSCLES;
 const APP_TO_LIBRARY_MUSCLE={chest:'chest',shoulders:'shoulders',biceps:'biceps',triceps:'triceps',forearms:'forearms',lats:'lats',trapezius:'traps',lowerback:'lower_back',abs:'core',obliques:'obliques',glutes:'glutes',quads:'quads',hamstrings:'hamstrings',calves:'calves',tibialis:'tibialis',adductors:'adductors'};
 function loadExerciseLibrary(){
- fetch('./exercise-library.json?v=7.8').then(r=>{if(!r.ok)throw new Error('Bibliothèque indisponible');return r.json()}).then(json=>{
+ fetch('./exercise-library.json?v=7.9').then(r=>{if(!r.ok)throw new Error('Bibliothèque indisponible');return r.json()}).then(json=>{
   libraryData=json;exerciseLibrary=Array.isArray(json.exercises)?json.exercises:[];libraryReady=true;
   const filter=document.getElementById('libMuscleFilter');
   if(filter&&filter.options.length===1)LIBRARY_MUSCLES.forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=m.name;filter.appendChild(o)});
@@ -1634,32 +1654,43 @@ function renderProgressDashboard(){
  renderFourWeekProgress();renderProgressComparison(days);renderPersonalBestReperes(data.entries||[]);renderManualRecords();
  drawChart(days,entries,sessions);drawChart(days,entries,sessions,'progressOverviewChart');
 }
+function progressSetChartRange(days){
+ progressDays=Number(days)||28;
+ const select=document.getElementById('statsRange');if(select)select.value=String(progressDays);
+ document.querySelectorAll('[data-chart-range]').forEach(b=>b.classList.toggle('active',Number(b.dataset.chartRange)===progressDays));
+ renderProgressDashboard();
+}
 function drawChart(days=progressDays,entries=recentEntries(days),sessions=recentSessions(days),canvasId='chart'){
  const c=document.getElementById(canvasId);if(!c)return;
- const ctx=c.getContext('2d'),w=c.width,h=c.height;
+ const ctx=c.getContext('2d'),w=c.width,h=c.height,mini=canvasId!=='chart';
  ctx.clearRect(0,0,w,h);
  const count=days===7?7:Math.ceil(days/7),bins=Array.from({length:count},()=>({sets:0,sessions:0,label:''}));
  entries.forEach(e=>{const age=daysAgo(e.date);if(age<0||age>=days)return;const index=days===7?6-age:Math.min(count-1,Math.floor((days-1-age)/7));bins[index].sets+=Number(e.sets)||0});
  sessions.forEach(s=>{const age=daysAgo(s.date);if(age<0||age>=days)return;const index=days===7?6-age:Math.min(count-1,Math.floor((days-1-age)/7));bins[index].sessions++});
- bins.forEach((bin,i)=>{
-  const offset=days===7?6-i:(count-1-i)*7;
-  const d=new Date();d.setDate(d.getDate()-offset);
-  bin.label=days===7?['D','L','M','M','J','V','S'][d.getDay()]:String(d.getDate())+'/'+String(d.getMonth()+1);
- });
- const max=Math.max(2,...bins.map(b=>b.sets)),left=28,right=14,top=18,bottom=32,usableW=w-left-right,usableH=h-top-bottom,slot=usableW/count,barW=Math.max(8,Math.min(32,slot*.48));
- ctx.strokeStyle='#393940';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(left,top+usableH);ctx.lineTo(w-right,top+usableH);ctx.stroke();
- ctx.font='12px system-ui';ctx.textAlign='center';
- bins.forEach((b,i)=>{
-  const x=left+slot*i+slot/2,bar=b.sets/max*usableH;
-  ctx.fillStyle='#ff3038';ctx.fillRect(x-barW/2,top+usableH-bar,barW,bar);
-  ctx.fillStyle='#a1a1aa';ctx.fillText(b.label,x,h-10);
-  if(b.sets){ctx.fillStyle='#f5f5f6';ctx.font='11px system-ui';ctx.fillText(String(b.sets),x,Math.max(12,top+usableH-bar-5));ctx.font='12px system-ui'}
- });
- const title=document.getElementById('chartTitle'),caption=document.getElementById('chartCaption');
- if(title)title.textContent='Séries enregistrées';
- if(caption)caption.textContent=days===7?'Par jour':'Par semaine';
+ bins.forEach((bin,i)=>{const offset=days===7?6-i:(count-1-i)*7,d=new Date();d.setDate(d.getDate()-offset);bin.label=days===7?['D','L','M','M','J','V','S'][d.getDay()]:String(d.getDate())+'/'+String(d.getMonth()+1)});
+ const total=bins.reduce((n,b)=>n+b.sets,0),average=count?Math.round(total/(days/7)*10)/10:0;
+ if(!mini){
+  const totalEl=document.getElementById('chartTotalValue'),labelEl=document.getElementById('chartTotalLabel'),avgEl=document.getElementById('chartAverageValue');
+  if(totalEl)totalEl.textContent=String(total);if(labelEl)labelEl.textContent='SÉRIES SUR '+days+' JOURS';if(avgEl)avgEl.textContent=String(average).replace('.',',');
+  document.querySelectorAll('[data-chart-range]').forEach(b=>b.classList.toggle('active',Number(b.dataset.chartRange)===days));
+  const caption=document.getElementById('chartCaption');if(caption)caption.textContent=days===7?'PAR JOUR':'PAR SEMAINE';
+ }
+ const left=mini?24:62,right=mini?16:30,top=mini?13:30,bottom=mini?25:55,plotW=w-left-right,plotH=h-top-bottom,max=Math.max(4,...bins.map(b=>b.sets));
+ ctx.font=mini?'15px system-ui':'17px system-ui';ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillStyle='#938b9b';
+ for(let i=0;i<=4;i++){const y=top+plotH-(i/4)*plotH;ctx.strokeStyle=i===0?'#625462':'#393340';ctx.lineWidth=i===0?2:1;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-right,y);ctx.stroke();if(!mini)ctx.fillText(String(Math.round(max*i/4)),left-13,y)}
+ const slot=plotW/Math.max(1,bins.length-1),pts=bins.map((b,i)=>({x:left+(bins.length===1?plotW/2:i*slot),y:top+plotH-(b.sets/max)*plotH,value:b.sets,label:b.label}));
+ if(total===0){ctx.textAlign='center';ctx.fillStyle='#a69daa';ctx.font=mini?'14px system-ui':'19px system-ui';ctx.fillText('Enregistre tes premières séries',w/2,h/2);return}
+ const area=ctx.createLinearGradient(0,top,0,top+plotH);area.addColorStop(0,'rgba(255,83,111,.42)');area.addColorStop(1,'rgba(255,83,111,.015)');
+ ctx.beginPath();ctx.moveTo(pts[0].x,top+plotH);ctx.lineTo(pts[0].x,pts[0].y);
+ for(let i=1;i<pts.length;i++){const p=pts[i-1],q=pts[i],mid=(p.x+q.x)/2;ctx.bezierCurveTo(mid,p.y,mid,q.y,q.x,q.y)}
+ ctx.lineTo(pts[pts.length-1].x,top+plotH);ctx.closePath();ctx.fillStyle=area;ctx.fill();
+ ctx.save();ctx.shadowColor='#ff526f';ctx.shadowBlur=mini?8:17;ctx.strokeStyle='#ff637e';ctx.lineWidth=mini?4:6;ctx.lineJoin='round';ctx.lineCap='round';ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);
+ for(let i=1;i<pts.length;i++){const p=pts[i-1],q=pts[i],mid=(p.x+q.x)/2;ctx.bezierCurveTo(mid,p.y,mid,q.y,q.x,q.y)}ctx.stroke();ctx.restore();
+ pts.forEach((p,i)=>{ctx.beginPath();ctx.arc(p.x,p.y,mini?4:(i===pts.length-1?9:5),0,Math.PI*2);ctx.fillStyle=i===pts.length-1?'#fff':'#ff8297';ctx.fill();if(i===pts.length-1&&!mini){ctx.beginPath();ctx.arc(p.x,p.y,15,0,Math.PI*2);ctx.strokeStyle='#ff829766';ctx.lineWidth=3;ctx.stroke()}});
+ ctx.textAlign='center';ctx.textBaseline='top';ctx.fillStyle='#a69daa';ctx.font=mini?'13px system-ui':'16px system-ui';
+ [...new Set([0,Math.floor((pts.length-1)/2),pts.length-1])].forEach(i=>ctx.fillText(pts[i].label,pts[i].x,h-bottom+17));
+ if(!mini){const title=document.getElementById('chartTitle');if(title)title.textContent='Séries enregistrées'}
 }
-
 let editingPersonalRecordId=null,editingMeasurementId=null;
 function savePersonalRecord(){const exercise=document.getElementById('recordExercise').value.trim(),date=document.getElementById('recordDate').value||today(),load=Number(document.getElementById('recordLoad').value||0),reps=Number(document.getElementById('recordReps').value);if(!exercise||!Number.isInteger(reps)||reps<1||reps>100||load<0||load>300){alert('Vérifie le nom, les répétitions et la charge.');return}const item={id:editingPersonalRecordId||('pr-'+Date.now()),exercise,date,load,reps,manual:true};if(editingPersonalRecordId){const i=data.records.findIndex(x=>x.id===editingPersonalRecordId);if(i>=0)data.records[i]=item;else data.records.push(item)}else data.records.unshift(item);save();cancelPersonalRecordEdit();renderProgressDashboard();renderManualRecords()}
 function editPersonalRecord(id){const r=data.records.find(x=>x.id===id);if(!r)return;editingPersonalRecordId=id;document.getElementById('recordExercise').value=r.exercise;document.getElementById('recordDate').value=r.date||today();document.getElementById('recordLoad').value=r.load||'';document.getElementById('recordReps').value=r.reps||'';document.getElementById('recordSaveBtn').textContent='Enregistrer les changements';document.getElementById('recordCancelBtn').classList.remove('hide')}
@@ -1764,7 +1795,7 @@ athletixInstallButton?.addEventListener('click',async()=>{
 if('serviceWorker'in navigator){
  let athletixRefreshing=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(athletixRefreshing)return;athletixRefreshing=true;window.location.reload()});
- window.addEventListener('load',async()=>{try{athletixSWRegistration=await navigator.serviceWorker.register('./sw.js?v=7.8',{updateViaCache:'none'});await athletixSWRegistration.update();checkSessionReminders()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
+ window.addEventListener('load',async()=>{try{athletixSWRegistration=await navigator.serviceWorker.register('./sw.js?v=7.9',{updateViaCache:'none'});await athletixSWRegistration.update();checkSessionReminders()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
 }
 
 const athCoachTips=[
@@ -1782,5 +1813,5 @@ resetCalendarForm();
 render();
 startSessionReminderChecks();
 </script>
-<script src="run.js?v=7.8"></script>
+<script src="run.js?v=7.9"></script>
 </body></html>
