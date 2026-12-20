@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09090b">
-<meta name="application-name" content="ATHLETIX 7.14">
-<link rel="manifest" href="manifest.webmanifest?v=7.14.0">
+<meta name="application-name" content="ATHLETIX 7.15">
+<link rel="manifest" href="manifest.webmanifest?v=7.15.0">
 <link rel="icon" href="athletix-37.svg?v=445" type="image/svg+xml">
-<title>ATHLETIX 7.14</title>
+<title>ATHLETIX 7.15</title>
 <style>
 :root{color-scheme:dark;--bg:#09090b;--panel:#151518;--panel2:#202024;--line:#333338;--text:#f5f5f6;--muted:#a1a1aa;--mint:#ff3038;--blue:#ff777d;--orange:#ff9b72;--red:#ff4b52}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:0 0 calc(82px + env(safe-area-inset-bottom))}
@@ -424,7 +424,7 @@ body.page-no-tabs main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 #progressPanel-anatomy #muscleList{margin-top:12px;border-radius:14px;overflow:hidden}
 #progressPanel-anatomy #muscleList th,#progressPanel-anatomy #muscleList td{padding:11px 8px}
  
-/* ATHLETIX 7.14 — grosses bulles en grille, esprit Liftoff */
+/* ATHLETIX 7.15 — grosses bulles en grille, esprit Liftoff */
 #progress .progress-shortcuts{
  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;
  margin:18px 0 22px;align-items:stretch
@@ -483,7 +483,7 @@ body.page-no-tabs main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 }
 
 
-/* ATHLETIX 7.14 — mettre les performances au premier plan */
+/* ATHLETIX 7.15 — mettre les performances au premier plan */
 #progress .progress-feature-card{padding:17px!important;margin-top:14px}
 #progress .progress-feature-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
 #progress .progress-feature-head h2{margin:3px 0 0!important;font-size:20px!important}
@@ -505,7 +505,7 @@ body.page-no-tabs main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 @media(max-width:360px){#progress .progress-pr-card{padding:11px 9px}.progress-pr-name{font-size:12px}}
 
 
-/* ATHLETIX 7.14 — interface fluide + compagnon coach */
+/* ATHLETIX 7.15 — interface fluide + compagnon coach */
 :root{--ath-card-gap:9px}
 main{padding-top:14px;padding-bottom:24px}
 main section>h1{font-size:clamp(27px,7vw,34px);letter-spacing:-.8px;margin:5px 0 12px}
@@ -535,7 +535,7 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
 @media(max-width:390px){.ath-coach-buddy{right:7px;bottom:calc(75px + env(safe-area-inset-bottom));gap:5px}.ath-coach-face{width:42px;height:42px}.ath-coach-speech{max-width:190px;padding:8px 9px}}
 @media(prefers-reduced-motion:reduce){.home-mascot,.home-mascot svg,.ath-coach-face{animation:none}}
 
-/* ATHLETIX 7.14 — graphique de progression façon Liftoff */
+/* ATHLETIX 7.15 — graphique de progression façon Liftoff */
 #progressPanel-evolution .liftoff-chart-card{padding:19px!important;border:1px solid #55404e!important;background:radial-gradient(ellipse at 50% 0%,#4a2638 0%,#211923 48%,#17141b 100%)!important;overflow:hidden}
 .liftoff-chart-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.liftoff-chart-heading h2{font-size:23px!important;margin:4px 0 0!important;letter-spacing:-.7px}
 .chart-live-dot{font-size:9px;letter-spacing:1px;color:#ff9baa;background:#46202f;border:1px solid #754052;border-radius:20px;padding:7px 10px}
@@ -547,10 +547,28 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
 .chart-axis-caption{display:flex;justify-content:space-between;margin:5px 2px 12px;color:#817582;font-size:8px;letter-spacing:1.2px;font-weight:800}
 #progressPanel-evolution .liftoff-chart-card>p{margin:8px 2px 0;color:#a89eaa;font-size:10px!important}
 #progress .progress-overview-chart{height:130px!important}
+
+/* ATHLETIX 7.15 — carte anatomique SVG détaillée et interactive */
+#progressPanel-anatomy .anatomy-shell{margin:12px 0 16px;padding:12px 8px 13px;border:1px solid #39313e;border-radius:22px;background:radial-gradient(ellipse at 50% 35%,#4b354655,transparent 68%),linear-gradient(160deg,#17131c,#0d0c11);box-shadow:inset 0 1px 0 #ffffff08,0 12px 26px #0005}
+#progressPanel-anatomy .anatomy-headings{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 auto 4px;max-width:520px;text-align:center;color:#c5b8c8;font-size:10px;font-weight:900;letter-spacing:2px}
+#progressPanel-anatomy #muscleVisual{width:100%;display:grid;place-items:center;min-height:250px}
+#progressPanel-anatomy #muscleVisual svg{display:block;width:100%;max-width:520px;height:auto;max-height:590px;overflow:visible;filter:drop-shadow(0 12px 14px #0009)}
+#progressPanel-anatomy .anatomy-region{stroke:#17131b;stroke-width:.2;stroke-linejoin:round;stroke-linecap:round;cursor:pointer;transition:fill .28s ease,stroke .18s ease,filter .18s ease}
+#progressPanel-anatomy .anatomy-region:hover{stroke:#f6eafa;stroke-width:.34;filter:brightness(1.18)}
+#progressPanel-anatomy .anatomy-region.is-selected{stroke:#fff;stroke-width:.42;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #f15b7a)}
+#progressPanel-anatomy .anatomy-region:focus{outline:none;stroke:#fff;stroke-width:.42;filter:drop-shadow(0 0 2px #fff)}
+#progressPanel-anatomy .anatomy-region:focus-visible{stroke:#fff;stroke-width:.48}
+#progressPanel-anatomy .anatomy-region.is-neutral{cursor:default;pointer-events:none;stroke:#201c25;stroke-width:.16}
+#progressPanel-anatomy .anatomy-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:7px 12px;margin:9px auto 0;max-width:520px}
+#progressPanel-anatomy .anatomy-legend span{display:inline-flex;align-items:center;gap:5px;color:#c3b9c7;font-size:9px;font-weight:750}
+#progressPanel-anatomy .anatomy-legend i{width:9px;height:9px;border-radius:50%;box-shadow:0 0 7px currentColor}
+#progressPanel-anatomy .muscle-detail{border:1px solid #453747;box-shadow:inset 0 1px 0 #ffffff08}
+@media(max-width:390px){#progressPanel-anatomy .anatomy-shell{padding:10px 4px}#progressPanel-anatomy .anatomy-legend{gap:7px 9px}#progressPanel-anatomy .anatomy-legend span{font-size:8px}}
+
 </style>
 </head>
 <body>
-<header class="app-header"><button class="menu-toggle" type="button" aria-label="Ouvrir le menu" onclick="toggleMainMenu()">☰</button><div class="brand"><span class="brand-mark" role="img" aria-label="Logo ATHLETIX"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 53 27 10h10l18 43H43L32 27 21 53Z" fill="#fff"/><path d="M23 39h18" stroke="#ff3038" stroke-width="5" stroke-linecap="round"/></svg></span> ATHLETIX <span class="version">7.14</span></div><div class="sub">TON ESPACE SPORTIF</div></header>
+<header class="app-header"><button class="menu-toggle" type="button" aria-label="Ouvrir le menu" onclick="toggleMainMenu()">☰</button><div class="brand"><span class="brand-mark" role="img" aria-label="Logo ATHLETIX"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 53 27 10h10l18 43H43L32 27 21 53Z" fill="#fff"/><path d="M23 39h18" stroke="#ff3038" stroke-width="5" stroke-linecap="round"/></svg></span> ATHLETIX <span class="version">7.15</span></div><div class="sub">TON ESPACE SPORTIF</div></header>
 <div id="mainMenuBackdrop" class="menu-backdrop hide" onclick="toggleMainMenu(false)"></div>
 <aside id="mainMenu" class="main-menu hide" aria-label="Menu principal">
  <div class="menu-heading">TON ESPACE</div>
@@ -563,7 +581,7 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
  <button type="button" class="menu-choice" onclick="toggleMainMenu(false);go('library')"><span>▤</span><span><b>Bibliothèque</b><small>Exercices et muscles</small></span></button>
  <button type="button" class="menu-choice" onclick="toggleMainMenu(false);go('progress')"><span>↗</span><span><b>Progression</b><small>Historique et statistiques</small></span></button>
  <button type="button" class="menu-choice" onclick="toggleMainMenu(false);go('bodymetrics')"><span>📏</span><span><b>Poids & taille</b><small>Mesures et évolution personnelle</small></span></button>
- <div class="menu-foot">ATHLETIX 7.14</div>
+ <div class="menu-foot">ATHLETIX 7.15</div>
 </aside>
 <main>
 <section id="home">
@@ -609,7 +627,7 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
  <div class="card"><h2>Historique des séances</h2><div id="sessionHistory" class="muted">Aucune séance terminée.</div></div>
 </section>
 <section id="library" class="hide">
- <div class="eyebrow">ATHLETIX 7.14 · EXERCICES & ANATOMIE</div><h1>Bibliothèque</h1>
+ <div class="eyebrow">ATHLETIX 7.15 · EXERCICES & ANATOMIE</div><h1>Bibliothèque</h1>
  <div class="card">
   <div class="lib-switch">
    <button id="libExercisesTab" class="active" onclick="setLibraryMode('exercises')">Exercices</button>
@@ -668,7 +686,18 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
   <div class="card muscle-card">
    <div class="muscle-head"><h2>Muscles sollicités</h2><span class="tag">Suivi</span></div>
    <div class="muscle-switch"><button id="muscleActivityBtn" class="active" onclick="setMuscleMode('activity')">28 jours</button><button id="muscleRecoveryBtn" onclick="setMuscleMode('recovery')">7 jours</button></div>
-   <p id="muscleModeNote" class="small">Répartition calculée à partir de tes séries enregistrées.</p>
+   <p id="muscleModeNote" class="small">Couleurs calculées selon tes séances enregistrées.</p>
+   <div class="anatomy-shell">
+    <div class="anatomy-headings"><span>FACE</span><span>DOS</span></div>
+    <div id="muscleVisual" class="muscle-visual" aria-live="polite"></div>
+    <div class="anatomy-legend">
+     <span><i style="background:#55555d"></i>Repos</span>
+     <span><i style="background:#a18bd5"></i>Léger</span>
+     <span><i style="background:#b18be5"></i>Modéré</span>
+     <span><i style="background:#f0a04b"></i>Soutenu</span>
+     <span><i style="background:#ff3942"></i>Très sollicité</span>
+    </div>
+   </div>
    <div class="muscle-detail" id="muscleDetail"></div>
    <div id="muscleList" class="progress-table-target"></div>
    <p class="small" style="margin:12px 0 0">Les valeurs sont estimées selon les muscles ciblés par chaque exercice.</p>
@@ -822,7 +851,7 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
  <div class="card"><div class="eyebrow">HISTORIQUE</div><h2>Activités récentes</h2><div id="hockeyHistory" class="hockey-history">Aucune activité hockey enregistrée.</div></div>
  <p class="small">Les conseils sont des repères généraux, pas un diagnostic ni un remplacement des consignes de ton entraîneur. En cas de douleur ou de fatigue inhabituelle, privilégie la récupération et demande conseil à un adulte ou à ton entraîneur.</p>
 </section>
-<footer>ATHLETIX 7.14 · Tes données restent sur ton appareil</footer>
+<footer>ATHLETIX 7.15 · Tes données restent sur ton appareil</footer>
 
 <div class="ath-coach-buddy" id="athletixCoachBuddy">
  <button class="ath-coach-face" type="button" aria-label="Conseil du coach ATHLETIX" onclick="athCoachNextTip()">
@@ -839,10 +868,11 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
  <button class="tab" data-page="progress" onclick="go('progress')"><span class="tab-icon">↗</span><span>Progression</span></button>
  <button class="tab" data-page="coach" onclick="go('coach')"><span class="tab-icon">✦</span><span>Coach</span></button>
 </nav>
-<script src="calendar.js?v=7.14.0"></script>
+<script src="calendar.js?v=7.15.0"></script>
+<script src="anatomy-map.js?v=7.15.0"></script>
 <script>
 const DB='athletix30_data';
-let muscleView='front', selectedMuscle='chest';
+let selectedMuscle='chest';
 let data=loadData(), active=null;
 if(!Array.isArray(data.calendarEvents))data.calendarEvents=[];
 if(!Array.isArray(data.hockeyLogs))data.hockeyLogs=[];
@@ -1200,6 +1230,31 @@ function muscleLevel(score,maxScore=12){if(score<=0)return 0;const scale=Math.ma
 function muscleColor(level){return ['#55555d','#777780','#a18bd5','#f0a04b','#ff3942'][level]}
 function setMuscleMode(mode){muscleMode=mode;renderMuscles()}
 function muscleExerciseMatch(id,name){return muscleExerciseTargets(name).some(t=>t.id===id)}
+function renderAnatomyMap(scores,maxScore){
+ const host=document.getElementById('muscleVisual'),regions=window.ATHLETIX_ANATOMY_REGIONS;
+ if(!host||!Array.isArray(regions)||!regions.length)return;
+ const gradients=[
+  ['#35323b','#66616d'],
+  ['#624d82','#a18bd5'],
+  ['#8060b3','#c1a4ed'],
+  ['#c16b36','#f5b25f'],
+  ['#bd293e','#ff6570']
+ ];
+ const defs=gradients.map((pair,i)=>'<linearGradient id="athMuscleGradient'+i+'" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="'+pair[0]+'"/><stop offset="100%" stop-color="'+pair[1]+'"/></linearGradient>').join('');
+ const paths=regions.map(region=>{
+  const mapped=!!region.group,level=mapped?muscleLevel(scores[region.group]||0,maxScore):0;
+  const selected=mapped&&selectedMuscle===region.group;
+  const muscleName=MUSCLES.find(m=>m.id===region.group)?.name||region.group||'Zone non suivie';
+  const label=region.name+(mapped?' — '+muscleName:'');
+  return '<path class="anatomy-region '+(mapped?'is-tracked':'is-neutral')+(selected?' is-selected':'')+'" data-region="'+region.id+'" '+(mapped?'data-muscle-group="'+region.group+'" role="button" tabindex="0" aria-pressed="'+(selected?'true':'false')+'" aria-label="'+esc(label)+'"':'aria-hidden="true" tabindex="-1"')+' d="'+region.path+'" fill="'+(mapped?'url(#athMuscleGradient'+level+')':'#393640')+'"/>';
+ }).join('');
+ host.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 93" role="group" aria-label="Carte anatomique interactive, vue de face et de dos"><defs>'+defs+'</defs><g class="anatomy-regions">'+paths+'</g></svg>';
+ host.querySelectorAll('.anatomy-region.is-tracked').forEach(path=>{
+  const activate=()=>selectMuscle(path.dataset.muscleGroup);
+  path.addEventListener('click',activate);
+  path.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();activate()}});
+ });
+}
 function renderMuscles(){
  const list=document.getElementById('muscleList');if(!list)return;
  const mode=muscleMode||'activity',days=mode==='recovery'?7:28,scores=muscleScores(days);
@@ -1208,7 +1263,8 @@ function renderMuscles(){
  document.getElementById('muscleActivityBtn')?.classList.toggle('active',mode==='activity');
  document.getElementById('muscleRecoveryBtn')?.classList.toggle('active',mode==='recovery');
  const ranked=[...MUSCLES].sort((a,b)=>(scores[b.id]||0)-(scores[a.id]||0)||a.name.localeCompare(b.name));
- const maxScore=Math.max(12,...Object.values(scores)),muscle=MUSCLES.find(m=>m.id===selectedMuscle)||MUSCLES[0],score=scores[muscle.id]||0;
+ const maxScore=Math.max(12,...Object.values(scores));renderAnatomyMap(scores,maxScore);
+ const muscle=MUSCLES.find(m=>m.id===selectedMuscle)||MUSCLES[0],score=scores[muscle.id]||0;
  const names=['Aucun travail noté','Travail léger','Travail modéré','Travail soutenu','Muscle le plus sollicité'];
  list.innerHTML='<table class="progress-info-table"><thead><tr><th>Muscle</th><th>Séries pondérées</th><th></th></tr></thead><tbody>'+ranked.map((m,i)=>{
   const value=scores[m.id]||0,active=selectedMuscle===m.id;
@@ -1230,7 +1286,7 @@ const LIB_MUSCLE_TO_APP={chest:'chest',shoulders:'shoulders',biceps:'biceps',tri
 const LIBRARY_MUSCLES=MUSCLES;
 const APP_TO_LIBRARY_MUSCLE={chest:'chest',shoulders:'shoulders',biceps:'biceps',triceps:'triceps',forearms:'forearms',lats:'lats',trapezius:'traps',lowerback:'lower_back',abs:'core',obliques:'obliques',glutes:'glutes',quads:'quads',hamstrings:'hamstrings',calves:'calves',tibialis:'tibialis',adductors:'adductors'};
 function loadExerciseLibrary(){
- fetch('./exercise-library.json?v=7.14.0').then(r=>{if(!r.ok)throw new Error('Bibliothèque indisponible');return r.json()}).then(json=>{
+ fetch('./exercise-library.json?v=7.15.0').then(r=>{if(!r.ok)throw new Error('Bibliothèque indisponible');return r.json()}).then(json=>{
   libraryData=json;exerciseLibrary=Array.isArray(json.exercises)?json.exercises:[];libraryReady=true;
   const filter=document.getElementById('libMuscleFilter');
   if(filter&&filter.options.length===1)LIBRARY_MUSCLES.forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=m.name;filter.appendChild(o)});
@@ -1734,7 +1790,7 @@ athletixInstallButton?.addEventListener('click',async()=>{
 if('serviceWorker'in navigator){
  let athletixRefreshing=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(athletixRefreshing)return;athletixRefreshing=true;window.location.reload()});
- window.addEventListener('load',async()=>{try{athletixSWRegistration=await navigator.serviceWorker.register('./sw.js?v=7.14.0',{updateViaCache:'none'});await athletixSWRegistration.update();checkSessionReminders()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
+ window.addEventListener('load',async()=>{try{athletixSWRegistration=await navigator.serviceWorker.register('./sw.js?v=7.15.0',{updateViaCache:'none'});await athletixSWRegistration.update();checkSessionReminders()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
 }
 
 const athCoachTips=[
@@ -1752,5 +1808,5 @@ resetCalendarForm();
 render();
 startSessionReminderChecks();
 </script>
-<script src="run.js?v=7.14.0"></script>
+<script src="run.js?v=7.15.0"></script>
 </body></html>
