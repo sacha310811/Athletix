@@ -390,7 +390,7 @@ body.page-no-tabs main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
-<header class="app-header"><button class="menu-toggle" type="button" aria-label="Ouvrir le menu" onclick="toggleMainMenu()">☰</button><div class="brand"><span class="brand-mark" role="img" aria-label="Logo ATHLETIX"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 53 27 10h10l18 43H43L32 27 21 53Z" fill="#fff"/><path d="M23 39h18" stroke="#ff3038" stroke-width="5" stroke-linecap="round"/></svg></span> ATHLETIX <span class="version">7.4</span></div><div class="sub">TON ESPACE SPORTIF</div></header>
+<header class="app-header"><button class="menu-toggle" type="button" aria-label="Ouvrir le menu" onclick="toggleMainMenu()">☰</button><div class="brand"><span class="brand-mark" role="img" aria-label="Logo ATHLETIX"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 53 27 10h10l18 43H43L32 27 21 53Z" fill="#fff"/><path d="M23 39h18" stroke="#ff3038" stroke-width="5" stroke-linecap="round"/></svg></span> ATHLETIX <span class="version">7.5</span></div><div class="sub">TON ESPACE SPORTIF</div></header>
 <div id="mainMenuBackdrop" class="menu-backdrop hide" onclick="toggleMainMenu(false)"></div>
 <aside id="mainMenu" class="main-menu hide" aria-label="Menu principal">
  <div class="menu-heading">TON ESPACE</div>
@@ -1070,7 +1070,7 @@ function renderMuscles(){
  const level=muscleLevel(score);
  document.getElementById('muscleList').innerHTML='<table class="progress-info-table"><thead><tr><th>Muscle</th><th>Travail noté</th><th></th></tr></thead><tbody>'+ranked.map((m,i)=>{
   const value=scores[m.id]||0,active=selectedMuscle===m.id;
-  return '<tr><th>'+(i+1)+'. '+m.name+'</th><td>'+(value?Math.round(value*10)/10:'—')+'</td><td><button class="secondary" onclick="selectMuscle(\\''+m.id+'\\')">'+(active?'Sélectionné':'Détails')+'</button></td></tr>';
+  return '<tr><th>'+(i+1)+'. '+m.name+'</th><td>'+(value?Math.round(value*10)/10:'—')+'</td><td><button class="secondary" onclick="selectMuscle('+JSON.stringify(m.id)+')">'+(active?'Sélectionné':'Détails')+'</button></td></tr>';
  }).join('')+'</tbody></table>';
  const related=data.entries.filter(e=>e.date&&daysAgo(e.date)>=0&&daysAgo(e.date)<days&&muscleExerciseMatch(muscle.id,e.exercise));
  const relatedSets=related.reduce((n,e)=>n+(Number(e.sets)||0),0),exerciseNames=[...new Set(related.map(e=>e.exercise))].slice(0,4);
