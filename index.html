@@ -1250,20 +1250,22 @@ function bodySvg(view,scores,overlayOnly=false){
   ];
 
   const silhouette='<defs>'+
-   '<linearGradient id="skinBase" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a3a0a0"/><stop offset=".42" stop-color="#77747a"/><stop offset="1" stop-color="#393940"/></linearGradient>'+
-   '<linearGradient id="bodyShade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity=".015"/><stop offset="1" stop-color="#09090b" stop-opacity=".28"/></linearGradient>'+
-   '<linearGradient id="muscleGloss" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>'+
+   '<linearGradient id="skinBase" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9b6bd"/><stop offset=".35" stop-color="#777780"/><stop offset="1" stop-color="#34343c"/></linearGradient>'+
+   '<linearGradient id="bodyShade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".2"/><stop offset=".52" stop-color="#fff" stop-opacity=".015"/><stop offset="1" stop-color="#09090b" stop-opacity=".34"/></linearGradient>'+
    '</defs>'+
-   '<g fill="url(#skinBase)" stroke="#aaa6aa" stroke-width="1.35" stroke-linejoin="round">'+
-   '<path d="M112 35 C108 29 109 18 115 11 C120 5 140 5 145 11 C151 18 152 29 148 39 L145 52 C141 60 136 64 130 64 C124 64 119 60 115 52Z"/>'+
-   '<path d="M111 27 Q106 25 107 34 Q108 40 114 40 M149 27 Q154 25 153 34 Q152 40 146 40" fill="url(#skinBase)"/>'+
-   '<path d="M119 60 L118 76 C105 78 94 83 85 91 C76 99 72 112 68 130 L59 165 C56 177 62 186 73 188 L82 189 L91 151 L94 183 L92 218 C91 229 94 238 99 245 L98 305 C97 317 101 325 107 330 L105 382 C104 394 111 402 118 401 C125 400 128 392 129 382 L130 333 L131 382 C132 392 135 400 142 401 C149 402 156 394 155 382 L153 330 C159 325 163 317 162 305 L161 245 C166 238 169 229 168 218 L166 183 L169 151 L178 189 L187 188 C198 186 204 177 201 165 L192 130 C188 112 184 99 175 91 C166 83 155 78 142 76 L141 60Z"/>'+
+   '<g fill="url(#skinBase)" stroke="#bcb8c0" stroke-width="1.25" stroke-linejoin="round">'+
+   '<path d="M116 9 C121 3 139 3 144 9 C151 17 150 30 146 40 C143 51 138 59 130 61 C122 59 117 51 114 40 C110 29 109 17 116 9Z"/>'+
+   '<path d="M115 27 C109 24 106 29 108 36 C109 41 113 43 116 40 M145 27 C151 24 154 29 152 36 C151 41 147 43 144 40"/>'+
+   '<path d="M119 57 L118 73 C107 75 96 80 86 88 C76 97 72 112 68 129 L57 164 C53 178 61 188 73 190 L82 190 L92 151 L94 183 L91 218 C90 230 94 240 99 247 L98 303 C97 317 101 326 107 332 L104 382 C103 394 110 403 118 402 C126 401 128 393 129 382 L130 333 L131 382 C132 393 134 401 142 402 C150 403 157 394 156 382 L153 332 C159 326 163 317 162 303 L161 247 C166 240 170 230 169 218 L166 183 L168 151 L178 190 L187 190 C199 188 207 178 203 164 L192 129 C188 112 184 97 174 88 C164 80 153 75 142 73 L141 57 C137 62 134 65 130 65 C126 65 123 62 119 57Z"/>'+
    '</g>'+
-   '<path d="M108 84 Q130 77 152 84 L161 111 L153 151 Q142 164 130 165 Q118 164 107 151 L99 111Z" fill="url(#bodyShade)"/>'+
-   '<g fill="none" stroke="#e8e5e7" stroke-opacity=".38" stroke-width="1.1" stroke-linecap="round">'+
+   '<path d="M107 84 Q130 75 153 84 C163 96 164 112 160 128 L153 151 Q146 161 130 165 Q114 161 107 151 L100 128 C96 112 97 96 107 84Z" fill="url(#bodyShade)"/>'+
+   '<g fill="none" stroke="#e9e7eb" stroke-opacity=".5" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round">'+
    (front?
-    '<path d="M119 61 Q130 67 141 61 M111 82 Q130 88 149 82 M99 111 Q113 103 128 111 M132 111 Q147 103 161 111 M130 112 L130 151 M117 154 Q130 159 143 154 M111 226 Q130 232 149 226 M98 306 Q130 316 162 306 M107 330 Q130 336 153 330 M115 382 Q122 386 129 382 M131 382 Q138 386 145 382"/>':
-    '<path d="M119 61 Q130 67 141 61 M111 82 Q130 88 149 82 M130 94 L130 151 M105 120 Q115 131 122 149 M155 120 Q145 131 138 149 M118 163 Q130 170 142 163 M104 222 Q130 232 156 222 M98 306 Q130 316 162 306 M107 330 Q130 336 153 330"/>')+
+    '<path d="M119 61 Q130 68 141 61 M109 84 Q130 91 151 84 M99 111 Q113 103 128 111 M132 111 Q147 103 161 111 M130 112 L130 151 M117 154 Q130 160 143 154 M111 164 Q118 173 119 190 M149 164 Q142 173 141 190 M118 180 Q130 184 142 180 M118 198 Q130 202 142 198 M119 216 Q130 220 141 216 M99 228 Q113 235 127 230 M133 230 Q147 235 161 228 M103 249 Q115 256 126 250 M134 250 Q145 256 157 249 M104 276 Q115 281 125 276 M135 276 Q145 281 156 276 M107 312 Q115 317 123 313 M137 313 Q145 317 153 312 M107 333 Q115 339 122 334 M138 334 Q145 339 153 333 M112 382 Q120 387 129 382 M131 382 Q140 387 148 382"/>' :
+    '<path d="M119 61 Q130 68 141 61 M109 84 Q130 91 151 84 M130 94 L130 151 M101 111 Q114 120 125 136 M159 111 Q146 120 135 136 M105 145 Q115 157 123 176 M155 145 Q145 157 137 176 M118 164 Q130 171 142 164 M105 222 Q130 233 155 222 M102 248 Q114 256 127 251 M133 251 Q146 256 158 248 M103 278 Q114 284 125 279 M135 279 Q146 284 157 278 M107 312 Q115 317 123 313 M137 313 Q145 317 153 312 M107 333 Q115 339 122 334 M138 334 Q145 339 153 333 M112 382 Q120 387 129 382 M131 382 Q140 387 148 382"/>')+
+   '</g>'+
+   '<g fill="none" stroke="#25252b" stroke-opacity=".32" stroke-width="1.5" stroke-linecap="round">'+
+   (front?'<path d="M95 116 Q91 146 97 168 M165 116 Q169 146 163 168 M110 230 Q108 260 111 292 M150 230 Q152 260 149 292"/>':'<path d="M96 116 Q91 145 98 174 M164 116 Q169 145 162 174 M110 264 Q108 286 111 306 M150 264 Q152 286 149 306"/>')+
    '</g>';
   const overlays=anatomy.map(([id,paths])=>{const level=muscleLevel(scores[id]||0),name=MUSCLES.find(m=>m.id===id).name;return paths.replace(/<path /g,'<path tabindex="0" role="button" aria-label="'+name+'" data-muscle="'+id+'" class="muscle-zone '+(selectedMuscle===id?'selected':'')+'" onclick="selectMuscle(\''+id+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \')selectMuscle(\''+id+'\')" fill="'+muscleColor(level)+'" ') }).join('');
   const details='<g fill="none" stroke="#f4f4f5" stroke-opacity=".34" stroke-width="1" stroke-linecap="round">'+
