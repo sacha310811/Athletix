@@ -691,7 +691,7 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
    <div class="muscle-head"><h2>Carte anatomique</h2><span class="tag">Interactive</span></div>
    <div class="muscle-tools"><div class="muscle-switch"><button id="frontBtn" class="active" onclick="setMuscleView('front')">Avant</button><button id="backBtn" onclick="setMuscleView('back')">Arrière</button></div><div class="muscle-switch"><button id="muscleActivityBtn" class="active" onclick="setMuscleMode('activity')">Activité</button><button id="muscleRecoveryBtn" onclick="setMuscleMode('recovery')">Récupération</button></div></div>
    <div class="muscle-visual" id="muscleVisual"></div>
-   <div class="muscle-legend"><span><i class="muscle-dot" style="background:#55555d"></i>Aucun suivi</span><span><i class="muscle-dot" style="background:#92929b"></i>Léger</span><span><i class="muscle-dot" style="background:#f0a04b"></i>Modéré</span><span><i class="muscle-dot" style="background:#ff3942"></i>Plus fréquent</span></div>
+   <div class="muscle-legend"><span><i class="muscle-dot" style="background:#55555d"></i>Aucun</span><span><i class="muscle-dot" style="background:#777780"></i>Léger</span><span><i class="muscle-dot" style="background:#a18bd5"></i>Modéré</span><span><i class="muscle-dot" style="background:#f0a04b"></i>Soutenu</span><span><i class="muscle-dot" style="background:#ff3942"></i>Très sollicité</span></div>
    <p id="muscleModeNote" class="small" style="text-align:center;margin:8px 0 14px">Couleurs selon tes séries notées sur 28 jours.</p>
    <div class="muscle-detail" id="muscleDetail"></div>
    <div id="muscleList" class="progress-table-target"></div>
@@ -1183,32 +1183,47 @@ function renderWeek(){
 }
 
 const MUSCLES=[{id:'chest',name:'Pectoraux',view:'front'},{id:'shoulders',name:'Deltoïdes',view:'front'},{id:'biceps',name:'Biceps',view:'front'},{id:'forearms',name:'Avant-bras',view:'both'},{id:'abs',name:'Abdominaux',view:'front'},{id:'obliques',name:'Obliques',view:'front'},{id:'quads',name:'Quadriceps',view:'front'},{id:'adductors',name:'Adducteurs',view:'front'},{id:'tibialis',name:'Tibiaux antérieurs',view:'front'},{id:'trapezius',name:'Trapèzes',view:'back'},{id:'triceps',name:'Triceps',view:'back'},{id:'lats',name:'Grand dorsal',view:'back'},{id:'lowerback',name:'Lombaires',view:'back'},{id:'glutes',name:'Fessiers',view:'back'},{id:'hamstrings',name:'Ischio-jambiers',view:'back'},{id:'calves',name:'Mollets',view:'back'}];
+function normalizeMuscleExerciseName(value){return String(value||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
+function muscleExerciseTargets(name){
+ const key=normalizeMuscleExerciseName(name),map={chest:'chest',shoulders:'shoulders',biceps:'biceps',triceps:'triceps',forearms:'forearms',lats:'lats',back:'trapezius',traps:'trapezius',lower_back:'lowerback',core:'abs',obliques:'obliques',glutes:'glutes',quads:'quads',hamstrings:'hamstrings',calves:'calves',tibialis:'tibialis',adductors:'adductors'};
+ const lib=Array.isArray(exerciseLibrary)?exerciseLibrary.find(x=>normalizeMuscleExerciseName(x.name)===key||normalizeMuscleExerciseName(x.nameOriginal)===key):null;
+ if(lib){
+  const out=[],add=(list,weight)=>{(Array.isArray(list)?list:[]).forEach(id=>{const target=map[id]||id;if(MUSCLES.some(m=>m.id===target)){const old=out.find(x=>x.id===target);if(!old)out.push({id:target,weight});else old.weight=Math.max(old.weight,weight)}})};
+  add(lib.primary,1);add(lib.secondary,.5);add(lib.alsoTargets,.25);
+  if(out.length)return out;
+ }
+ const rules=[
+  ['chest',/pompe|push up|developpe couche|developpe poitrine|chest press|pec deck|ecarte|pec/],
+  ['shoulders',/pompe|developpe|shoulder press|arnold press|elevation laterale|epaule|face pull/],
+  ['biceps',/curl|rowing|tirage|traction|pull up/],
+  ['forearms',/curl|rowing|tirage|traction|prise|wrist/],
+  ['abs',/gainage|planche|dead bug|abdo|crunch|core/],
+  ['obliques',/gainage|planche|rotation|oblique|pallof/],
+  ['quads',/squat|fente|presse|step up|extension des jambes|leg extension/],
+  ['adductors',/squat|fente|adducteur|adductor/],
+  ['tibialis',/tibial|dorsiflexion|mobilite cheville/],
+  ['trapezius',/rowing|tirage|face pull|trapeze|haut du dos/],
+  ['triceps',/pompe|developpe|triceps|extension bras|kickback/],
+  ['lats',/rowing|tirage|traction|pull up|dos|lat pulldown/],
+  ['lowerback',/souleve|deadlift|extension lombaire|superman|bird dog/],
+  ['glutes',/squat|fente|pont fessier|hip thrust|glute|fessier/],
+  ['hamstrings',/souleve|deadlift|ischio|leg curl|pont fessier/],
+  ['calves',/mollet|calf|elevation talon|equilibre/]
+ ];
+ return rules.filter(([,rx])=>rx.test(key)).map(([id])=>({id,weight:id==='chest'||id==='quads'||id==='biceps'||id==='triceps'||id==='glutes'||id==='lats'?1:.3}));
+}
 function muscleScores(days=28){
  const scores=Object.fromEntries(MUSCLES.map(m=>[m.id,0]));
- const cutoff=new Date();cutoff.setDate(cutoff.getDate()-(days-1));
- data.entries.filter(e=>e.date&&new Date(e.date+'T12:00:00')>=cutoff).forEach(e=>{
-  const n=(e.exercise||'').toLowerCase(),s=Number(e.sets)||1,add=(id,w=1)=>{if(scores[id]!==undefined)scores[id]+=s*w};
-  if(/pompe|push.?up|développ|developp|écarté|pec/.test(n)){add('chest');add('triceps',.35);add('shoulders',.25)}
-  if(/rowing|tirage|traction|pull.?up|dos/.test(n)){add('lats');add('trapezius',.3);add('biceps',.35);add('forearms',.2)}
-  if(/curl|biceps/.test(n)){add('biceps');add('forearms',.25)}
-  if(/extension.*triceps|triceps|kick.?back/.test(n))add('triceps');
-  if(/élévation.*latérale|elevation.*laterale|développé épaules|developpe epaules|épaule|epaule/.test(n))add('shoulders');
-  if(/squat|fente|presse|step.?up/.test(n)){add('quads');add('glutes',.45);add('adductors',.25);add('hamstrings',.2)}
-  if(/pont fessier|hip thrust|fessier|glute/.test(n)){add('glutes');add('hamstrings',.25)}
-  if(/soulevé|deadlift|ischio|leg curl/.test(n)){add('hamstrings');add('glutes',.35);add('lowerback',.2)}
-  if(/mollet|calf/.test(n))add('calves');
-  if(/gainage|planche|dead bug|abdo|crunch/.test(n)){add('abs');add('obliques',.25)}
-  if(/rotation|oblique|pallof/.test(n))add('obliques');
-  if(/extension lombaire|superman|bird dog/.test(n))add('lowerback');
-  if(/équilibre|equilibre/.test(n)){add('calves',.25);add('quads',.15)}
+ (data.entries||[]).filter(e=>e.date&&daysAgo(e.date)>=0&&daysAgo(e.date)<days).forEach(e=>{
+  const sets=Math.max(0,Number(e.sets)||1);
+  muscleExerciseTargets(e.exercise).forEach(t=>{if(scores[t.id]!==undefined)scores[t.id]+=sets*t.weight});
  });
  return scores;
 }
-function muscleLevel(score){return score<=0?0:score<4?1:score<9?2:3}
-function muscleColor(level){return ['#55555d','#92929b','#f0a04b','#ff3942'][level]}
-let muscleMode='activity';
+function muscleLevel(score){return score<=0?0:score<3?1:score<7?2:score<12?3:4}
+function muscleColor(level){return ['#55555d','#777780','#a18bd5','#f0a04b','#ff3942'][level]}
 function setMuscleMode(mode){muscleMode=mode;renderMuscles()}
-function muscleExerciseMatch(id,name){const n=String(name||'').toLowerCase();const rules={chest:/pompe|push.?up|développ|developp|écarté|pec/,shoulders:/pompe|développ|developp|épaule|epaule|élévation|elevation/,biceps:/curl|rowing|tirage|traction/,forearms:/curl|rowing|tirage|traction|prise/,abs:/gainage|planche|dead bug|abdo|crunch/,obliques:/gainage|planche|rotation|oblique|pallof/,quads:/squat|fente|presse|step.?up/,adductors:/squat|fente|adducteur/,tibialis:/équilibre|equilibre|mollet/,trapezius:/rowing|tirage|face pull|trapèze|trapeze/,triceps:/pompe|développ|developp|triceps/,lats:/rowing|tirage|traction|dos/,lowerback:/soulevé|deadlift|extension lombaire|superman|bird dog/,glutes:/squat|fente|pont fessier|hip thrust|glute/,hamstrings:/soulevé|deadlift|ischio|leg curl|pont fessier/,calves:/mollet|calf|équilibre|equilibre/};return (rules[id]||/./).test(n)}
+function muscleExerciseMatch(id,name){return muscleExerciseTargets(name).some(t=>t.id===id)}
 function setMuscleView(view){muscleView=view;const first=MUSCLES.find(m=>m.view===view||m.view==='both');if(!MUSCLES.some(m=>m.id===selectedMuscle&&(m.view===view||m.view==='both')))selectedMuscle=first.id;document.getElementById('frontBtn').classList.toggle('active',view==='front');document.getElementById('backBtn').classList.toggle('active',view==='back');renderMuscles()}
 function bodySvg(view,scores,overlayOnly=false){
   const front=view==='front';
@@ -1264,22 +1279,23 @@ function renderMuscles(){
  const mode=muscleMode||'activity',days=mode==='recovery'?7:28,scores=muscleScores(days);
  visual.innerHTML=bodySvg(muscleView,scores);
  const modeNote=document.getElementById('muscleModeNote');
- if(modeNote)modeNote.textContent=mode==='recovery'?'Activité enregistrée sur les 7 derniers jours (pas une mesure physiologique).':'Travail noté sur les 28 derniers jours. La couleur reflète tes saisies, pas l’activation réelle du muscle.';
+ if(modeNote)modeNote.textContent=mode==='recovery'?'Travail enregistré sur les 7 derniers jours.':'Travail enregistré sur les 28 derniers jours. Les couleurs suivent les muscles ciblés par tes exercices et le nombre de séries.';
  document.getElementById('muscleActivityBtn')?.classList.toggle('active',mode==='activity');
  document.getElementById('muscleRecoveryBtn')?.classList.toggle('active',mode==='recovery');
  document.getElementById('frontBtn')?.classList.toggle('active',muscleView==='front');
  document.getElementById('backBtn')?.classList.toggle('active',muscleView==='back');
  const ranked=[...MUSCLES].sort((a,b)=>(scores[b.id]||0)-(scores[a.id]||0)||a.name.localeCompare(b.name));
  const muscle=MUSCLES.find(m=>m.id===selectedMuscle)||MUSCLES[0],score=scores[muscle.id]||0;
- const names=['Pas encore suivi','Peu travaillé','Travail régulier','Le plus travaillé'];
- const level=muscleLevel(score);
- document.getElementById('muscleList').innerHTML='<table class="progress-info-table"><thead><tr><th>Muscle</th><th>Travail noté</th><th></th></tr></thead><tbody>'+ranked.map((m,i)=>{
+ const names=['Aucun travail noté','Travail léger','Travail modéré','Travail soutenu','Muscle le plus sollicité'];
+ document.getElementById('muscleList').innerHTML='<table class="progress-info-table"><thead><tr><th>Muscle</th><th>Séries pondérées</th><th></th></tr></thead><tbody>'+ranked.map((m,i)=>{
   const value=scores[m.id]||0,active=selectedMuscle===m.id;
-  return '<tr><th>'+(i+1)+'. '+m.name+'</th><td>'+(value?Math.round(value*10)/10:'—')+'</td><td><button class="secondary" onclick="selectMuscle('+JSON.stringify(m.id)+')">'+(active?'Sélectionné':'Détails')+'</button></td></tr>';
+  return '<tr><th><span class="muscle-dot" style="background:'+muscleColor(muscleLevel(value))+';margin-right:6px"></span>'+(i+1)+'. '+m.name+'</th><td>'+(value?Math.round(value*10)/10:'—')+'</td><td><button class="secondary" onclick="selectMuscle('+JSON.stringify(m.id)+')">'+(active?'Sélectionné':'Détails')+'</button></td></tr>';
  }).join('')+'</tbody></table>';
- const related=data.entries.filter(e=>e.date&&daysAgo(e.date)>=0&&daysAgo(e.date)<days&&muscleExerciseMatch(muscle.id,e.exercise));
- const relatedSets=related.reduce((n,e)=>n+(Number(e.sets)||0),0),exerciseNames=[...new Set(related.map(e=>e.exercise))].slice(0,4);
- document.getElementById('muscleDetail').innerHTML='<div class="muscle-detail-top"><strong>'+muscle.name+'</strong><span class="level">'+names[level]+'</span></div><p>'+relatedSets+' séries notées · '+related.length+' saisie(s) sur '+days+' jours.</p><p class="muscle-exercises">'+(exerciseNames.length?'Exercices : '+exerciseNames.map(esc).join(' · '):'Aucun exercice associé dans cette période.')+'</p>';
+ const related=(data.entries||[]).filter(e=>e.date&&daysAgo(e.date)>=0&&daysAgo(e.date)<days&&muscleExerciseTargets(e.exercise).some(t=>t.id===muscle.id));
+ const relatedSets=related.reduce((n,e)=>n+(Number(e.sets)||1)*(muscleExerciseTargets(e.exercise).find(t=>t.id===muscle.id)?.weight||0),0);
+ const exerciseNames=[...new Set(related.map(e=>e.exercise))],prRows=typeof getPersonalBestRows==='function'?getPersonalBestRows(data.entries||[]).filter(r=>exerciseNames.some(n=>normalizeMuscleExerciseName(n)===normalizeMuscleExerciseName(r.name))):[];
+ const prText=prRows.length?' · '+prRows.length+' PR associé(s)':'';
+ document.getElementById('muscleDetail').innerHTML='<div class="muscle-detail-top"><strong>'+muscle.name+'</strong><span class="level">'+names[muscleLevel(score)]+'</span></div><p>'+Math.round(relatedSets*10)/10+' séries pondérées · '+related.length+' saisie(s) sur '+days+' jours'+prText+'.</p><p class="muscle-exercises">'+(exerciseNames.length?'Exercices : '+exerciseNames.slice(0,5).map(esc).join(' · '):'Aucun exercice associé dans cette période.')+'</p>';
 }
 function scoreMax(value,scores){const max=Math.max(1,...Object.values(scores));return value?Math.max(5,value/max*100):0}
 
