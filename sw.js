@@ -1,5 +1,5 @@
-const CACHE='athletix-v7-14';
-const FILES=['./','./index.html','./manifest.webmanifest','./athletix-37.svg','./athletix-app-38.svg','./exercise-library.json','./calendar.js','./run.js'];
+const CACHE='athletix-v7-15';
+const FILES=['./','./index.html','./manifest.webmanifest','./athletix-37.svg','./athletix-app-38.svg','./exercise-library.json','./calendar.js','./run.js','./anatomy-map.js'];
 
 self.addEventListener('install',event=>{
   event.waitUntil(
