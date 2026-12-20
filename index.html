@@ -387,6 +387,64 @@ body.page-no-tabs main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 .session-history-card{padding:13px 0}
 .session-history-card .workout-log-top strong{font-size:12px;color:#ff858a}
 .session-history-detail{margin:6px 0 0;line-height:1.45}
+
+/* ATHLETIX 7.5 — lisibilité renforcée, inspiration Liftoff */
+#progress h1{font-size:27px;letter-spacing:-.6px;margin:5px 0}
+#progress .progress-intro{font-size:13px;color:#c2bdc7;margin:5px 0 16px}
+#progress .progress-shortcuts{gap:10px;margin:14px 0 18px}
+#progress .progress-shortcut{min-height:88px;padding:13px 7px;gap:9px;border:1px solid #48414f;border-radius:16px;background:linear-gradient(155deg,#25212d,#151319);box-shadow:0 5px 14px #0005}
+#progress .progress-shortcut span{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#3a2638;color:#ff737b;font-size:23px}
+#progress .progress-shortcut b{font-size:12px;line-height:1.2;color:#f5f1f7}
+#progress .progress-shortcut.active{border:1.5px solid #ff5962;background:linear-gradient(155deg,#49202b,#25151d);box-shadow:0 0 0 1px #ff596233,0 7px 18px #0006}
+#progress .progress-shortcut.active span{background:#ff5962;color:#fff}
+#progress .progress-panel>.card{padding:16px;border:1px solid #39333f;border-radius:17px;background:linear-gradient(155deg,#1d1a23,#131216);box-shadow:0 7px 18px #0004}
+#progress .progress-panel .card h2{font-size:17px;line-height:1.25;color:#fff;margin:0 0 12px}
+#progress .progress-filter{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#progress .progress-filter b{font-size:15px}
+#progress .progress-filter select{min-height:42px;font-size:13px}
+#progress .progress-data-table,#progress .progress-info-table{font-size:14px}
+#progress .progress-data-table th,#progress .progress-info-table th{font-size:13px;color:#c9c3cf}
+#progress .progress-data-table td,#progress .progress-info-table td{font-size:14px;color:#fff}
+#progress .progress-data-table th,#progress .progress-data-table td,#progress .progress-info-table th,#progress .progress-info-table td{padding:13px 9px}
+#progress .progress-table-target table{font-size:13px}
+#progress .progress-table-target th,#progress .progress-table-target td{padding:12px 8px}
+#progress .progress-table-target .progress-row-action{font-size:13px;font-weight:700}
+#progress .progress-panel button{min-height:40px;font-size:12px}
+#progress .progress-panel .ghost{min-height:36px}
+#progress .progress-panel .small{font-size:11px;line-height:1.45;color:#aaa5b0}
+
+/* Anatomie : visuel prioritaire, commandes larges et explications compactes */
+#progressPanel-anatomy .muscle-card{padding:14px}
+#progressPanel-anatomy .muscle-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+#progressPanel-anatomy .muscle-head h2{font-size:19px!important;margin:0!important}
+#progressPanel-anatomy .muscle-tools{display:flex;flex-wrap:wrap;justify-content:space-between;gap:9px}
+#progressPanel-anatomy .muscle-switch{gap:5px;padding:4px;border-radius:13px;background:#0e0d12}
+#progressPanel-anatomy .muscle-switch button{min-height:43px;padding:10px 14px;font-size:12px;font-weight:750;border-radius:10px}
+#progressPanel-anatomy .muscle-switch button.active{background:#b52f45;color:#fff;box-shadow:0 3px 10px #0005}
+#progressPanel-anatomy .muscle-visual{max-width:100%;padding:5px 0 0;margin:5px auto;background:radial-gradient(ellipse at 50% 45%,#4b354655,transparent 70%)}
+#progressPanel-anatomy .body-svg{width:100%;max-width:460px;max-height:560px;filter:drop-shadow(0 14px 24px #0008)}
+#progressPanel-anatomy .muscle-legend{gap:7px;margin:8px 0 10px}
+#progressPanel-anatomy .muscle-legend span{font-size:10px;padding:5px 8px;border-radius:20px;background:#29252f;color:#e3dfe7}
+#progressPanel-anatomy .muscle-dot{width:10px;height:10px}
+#progressPanel-anatomy #muscleModeNote{font-size:10px!important;margin:4px 0 9px!important;color:#aaa5b0}
+#progressPanel-anatomy .muscle-detail{padding:11px 13px;border-radius:13px;background:#211d27}
+#progressPanel-anatomy .muscle-detail strong{font-size:16px}
+#progressPanel-anatomy .muscle-detail .level{font-size:11px}
+#progressPanel-anatomy .muscle-detail p{font-size:12px;line-height:1.35;margin-top:5px}
+#progressPanel-anatomy #muscleList{margin-top:9px}
+#progressPanel-anatomy #muscleList table{font-size:12px}
+#progressPanel-anatomy #muscleList th,#progressPanel-anatomy #muscleList td{padding:10px 7px}
+#progressPanel-anatomy #muscleList button{min-height:34px;padding:6px 9px;font-size:11px}
+#progressPanel-anatomy .muscle-card>p.small:last-child{font-size:9px!important;margin-top:8px!important;color:#89838f}
+@media(max-width:390px){
+ #progress .progress-shortcut{min-height:82px}
+ #progress .progress-shortcut b{font-size:11px}
+ #progressPanel-anatomy .muscle-tools{display:grid;grid-template-columns:1fr}
+ #progressPanel-anatomy .muscle-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #progressPanel-anatomy .muscle-switch button{padding:9px 5px}
+ #progressPanel-anatomy .body-svg{max-height:500px}
+}
+
 </style>
 </head>
 <body>
@@ -494,10 +552,10 @@ body.page-no-tabs main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
    <div class="muscle-tools"><div class="muscle-switch"><button id="frontBtn" class="active" onclick="setMuscleView('front')">Avant</button><button id="backBtn" onclick="setMuscleView('back')">Arrière</button></div><div class="muscle-switch"><button id="muscleActivityBtn" class="active" onclick="setMuscleMode('activity')">Activité</button><button id="muscleRecoveryBtn" onclick="setMuscleMode('recovery')">Récupération</button></div></div>
    <div class="muscle-visual" id="muscleVisual"></div>
    <div class="muscle-legend"><span><i class="muscle-dot" style="background:#55555d"></i>Aucun suivi</span><span><i class="muscle-dot" style="background:#92929b"></i>Léger</span><span><i class="muscle-dot" style="background:#f0a04b"></i>Modéré</span><span><i class="muscle-dot" style="background:#ff3942"></i>Plus fréquent</span></div>
-   <p id="muscleModeNote" class="small" style="text-align:center;margin:8px 0 14px">Travail noté sur les 28 derniers jours. La couleur reflète tes saisies, pas l’activation réelle du muscle.</p>
+   <p id="muscleModeNote" class="small" style="text-align:center;margin:8px 0 14px">Couleurs selon tes séries notées sur 28 jours.</p>
    <div class="muscle-detail" id="muscleDetail"></div>
    <div id="muscleList" class="progress-table-target"></div>
-   <p class="small" style="margin:12px 0 0">Estimation basée sur tes séries enregistrées sur 28 jours. Elle montre le travail noté, pas la taille ni la force réelle du muscle.</p>
+   <p class="small" style="margin:12px 0 0">Répartition basée sur tes séries enregistrées.</p>
   </div>
  </div>
  <div class="progress-panel hide" id="progressPanel-records">
@@ -1059,7 +1117,7 @@ function renderMuscles(){
  const mode=muscleMode||'activity',days=mode==='recovery'?7:28,scores=muscleScores(days);
  visual.innerHTML=bodySvg(muscleView,scores);
  const modeNote=document.getElementById('muscleModeNote');
- if(modeNote)modeNote.textContent=mode==='recovery'?'Repère de récupération : affiche le travail enregistré sur les 7 derniers jours. Cela ne mesure pas la récupération réelle de tes muscles.':'Travail noté sur les 28 derniers jours. La couleur reflète tes saisies, pas l’activation réelle du muscle.';
+ if(modeNote)modeNote.textContent=mode==='recovery'?'Activité enregistrée sur les 7 derniers jours (pas une mesure physiologique).':'Travail noté sur les 28 derniers jours. La couleur reflète tes saisies, pas l’activation réelle du muscle.';
  document.getElementById('muscleActivityBtn')?.classList.toggle('active',mode==='activity');
  document.getElementById('muscleRecoveryBtn')?.classList.toggle('active',mode==='recovery');
  document.getElementById('frontBtn')?.classList.toggle('active',muscleView==='front');
