@@ -2,7 +2,7 @@
   "name": "ATHLETIX 7.0",
   "short_name": "ATHLETIX",
   "id": "./",
-  "start_url": "./?v=702",
+  "start_url": "./?v=703",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0b0b12",
