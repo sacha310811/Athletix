@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09090b">
 <meta name="application-name" content="ATHLETIX 7.20">
-<link rel="manifest" href="manifest.webmanifest?v=7.20.0">
+<link rel="manifest" href="manifest.webmanifest?v=7.20.1">
 <link rel="icon" href="athletix-37.svg?v=445" type="image/svg+xml">
 <title>ATHLETIX 7.20</title>
 <style>
@@ -600,7 +600,7 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
 </style>
 </head>
 <body>
-<header class="app-header"><button class="menu-toggle" type="button" aria-label="Ouvrir le menu" onclick="toggleMainMenu()">☰</button><div class="brand"><span class="brand-mark" role="img" aria-label="Logo ATHLETIX"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 53 27 10h10l18 43H43L32 27 21 53Z" fill="#fff"/><path d="M23 39h18" stroke="#ff3038" stroke-width="5" stroke-linecap="round"/></svg></span> ATHLETIX <span class="version">7.19</span></div><div class="sub">TON ESPACE SPORTIF</div></header>
+<header class="app-header"><button class="menu-toggle" type="button" aria-label="Ouvrir le menu" onclick="toggleMainMenu()">☰</button><div class="brand"><span class="brand-mark" role="img" aria-label="Logo ATHLETIX"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 53 27 10h10l18 43H43L32 27 21 53Z" fill="#fff"/><path d="M23 39h18" stroke="#ff3038" stroke-width="5" stroke-linecap="round"/></svg></span> ATHLETIX <span class="version">7.20</span></div><div class="sub">TON ESPACE SPORTIF</div></header>
 <div id="mainMenuBackdrop" class="menu-backdrop hide" onclick="toggleMainMenu(false)"></div>
 <aside id="mainMenu" class="main-menu hide" aria-label="Menu principal">
  <div class="menu-heading">TON ESPACE</div>
@@ -943,8 +943,8 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
  <button class="tab" data-page="progress" onclick="go('progress')"><span class="tab-icon">↗</span><span>Progression</span></button>
  <button class="tab" data-page="coach" onclick="go('coach')"><span class="tab-icon">✦</span><span>Coach</span></button>
 </nav>
-<script src="calendar.js?v=7.20.0"></script>
-<script src="anatomy-map.js?v=7.20.0"></script>
+<script src="calendar.js?v=7.20.1"></script>
+<script src="anatomy-map.js?v=7.20.1"></script>
 <script>
 const DB='athletix30_data';
 let selectedMuscle='chest';
@@ -1362,7 +1362,7 @@ const LIB_MUSCLE_TO_APP={chest:'chest',shoulders:'shoulders',biceps:'biceps',tri
 const LIBRARY_MUSCLES=MUSCLES;
 const APP_TO_LIBRARY_MUSCLE={chest:'chest',shoulders:'shoulders',biceps:'biceps',triceps:'triceps',forearms:'forearms',lats:'lats',trapezius:'traps',lowerback:'lower_back',abs:'core',obliques:'obliques',glutes:'glutes',quads:'quads',hamstrings:'hamstrings',calves:'calves',tibialis:'tibialis',adductors:'adductors'};
 function loadExerciseLibrary(){
- fetch('./exercise-library.json?v=7.20.0').then(r=>{if(!r.ok)throw new Error('Bibliothèque indisponible');return r.json()}).then(json=>{
+ fetch('./exercise-library.json?v=7.20.1').then(r=>{if(!r.ok)throw new Error('Bibliothèque indisponible');return r.json()}).then(json=>{
   libraryData=json;exerciseLibrary=Array.isArray(json.exercises)?json.exercises:[];libraryReady=true;
   const filter=document.getElementById('libMuscleFilter');
   if(filter&&filter.options.length===1)LIBRARY_MUSCLES.forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=m.name;filter.appendChild(o)});
@@ -1885,7 +1885,7 @@ athletixInstallButton?.addEventListener('click',async()=>{
 if('serviceWorker'in navigator){
  let athletixRefreshing=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(athletixRefreshing)return;athletixRefreshing=true;window.location.reload()});
- window.addEventListener('load',async()=>{try{athletixSWRegistration=await navigator.serviceWorker.register('./sw.js?v=7.20.0',{updateViaCache:'none'});await athletixSWRegistration.update();checkSessionReminders()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
+ window.addEventListener('load',async()=>{try{athletixSWRegistration=await navigator.serviceWorker.register('./sw.js?v=7.20.1',{updateViaCache:'none'});await athletixSWRegistration.update();checkSessionReminders()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
 }
 
 const athCoachTips=[
@@ -1903,5 +1903,5 @@ resetCalendarForm();
 render();
 startSessionReminderChecks();
 </script>
-<script src="run.js?v=7.20.0"></script>
+<script src="run.js?v=7.20.1"></script>
 </body></html>
