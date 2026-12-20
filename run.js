@@ -6,8 +6,10 @@ let runData=runLoadData();
 if(!runData.planStart)runData.planStart='2026-12-14';
 function runSaveData(){localStorage.setItem(RUN_DB_KEY,JSON.stringify(runData))}
 function runLoadPrefs(){try{return JSON.parse(localStorage.getItem(RUN_PREF_KEY))||null}catch(e){return null}}
-let runPrefs=runLoadPrefs()||{tuesday:'strength',wednesday:'strength',thursday:'run',reminders:false,time:'08:00',sent:[]};
-if(!runPrefs.wednesday)runPrefs.wednesday='strength';
+let runPrefs=runLoadPrefs()||{tuesday:'rest',wednesday:'rest',thursday:'run',reminders:false,time:'08:00',sent:[]};
+// Le planning running ne contient que deux choix : course ou repos.
+// Les anciens choix de musculation restent dans les autres espaces ATHLETIX.
+['tuesday','wednesday','thursday'].forEach(day=>{runPrefs[day]=runPrefs[day]==='run'?'run':'rest'});
 function runSavePrefs(){localStorage.setItem(RUN_PREF_KEY,JSON.stringify(runPrefs))}
 function runTodayKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function runFmtDate(key){if(!key)return'Date non définie';return new Date(key+'T12:00:00').toLocaleDateString('fr-BE',{day:'numeric',month:'long',year:'numeric'})}
@@ -41,27 +43,26 @@ function runReadiness(){
 }
 function runScheduleAdvice(){
  const r=runReadiness(),phase=runCurrentPhase(),selected=[runPrefs.tuesday,phase==='pre'?runPrefs.wednesday:null,runPrefs.thursday].filter(Boolean);
- const runDays=selected.filter(x=>x==='run'||x==='both').length,strengthDays=selected.filter(x=>x==='strength'||x==='both').length;
+ const runDays=selected.filter(x=>x==='run').length;
  let msg=runPhaseText()+'. ';
  msg+=phase==='pre'?'Lundi libre · mardi et mercredi disponibles · jeudi disponible · vendredi hockey · samedi match · dimanche récupération. ':'Lundi hockey · mardi disponible · mercredi hockey · jeudi disponible · vendredi hockey · samedi match · dimanche récupération. ';
- msg+='Séances choisies : '+runDays+' jour(s) de course et '+strengthDays+' jour(s) de renforcement. ';
- if(runDays>1)msg+='Tu as sélectionné plusieurs jours de course : ce n’est pas le réglage recommandé pour l’instant. Garde une seule sortie hebdomadaire par défaut.';
- else if(runDays===1)msg+='Une seule sortie running est prévue cette semaine, en complément du hockey.';
- else msg+='Aucune sortie running n’est sélectionnée pour cette semaine.';
+ if(runDays>1)msg+='Plusieurs sorties sont sélectionnées. Pour le moment, une seule sortie hebdomadaire suffit en complément du hockey.';
+ else if(runDays===1)msg+='Une sortie de course est prévue cette semaine, en complément du hockey.';
+ else msg+='Aucune sortie de course n’est sélectionnée cette semaine.';
  msg+=' '+r.message;
  return msg;
 }
 function saveRunSchedule(){
- runPrefs.tuesday=document.getElementById('runTuesday')?.value||'strength';
- if(runCurrentPhase()==='pre')runPrefs.wednesday=document.getElementById('runWednesday')?.value||'strength';
- runPrefs.thursday=document.getElementById('runThursday')?.value||'run';
+ runPrefs.tuesday=document.getElementById('runTuesday')?.value==='run'?'run':'rest';
+ if(runCurrentPhase()==='pre')runPrefs.wednesday=document.getElementById('runWednesday')?.value==='run'?'run':'rest';
+ runPrefs.thursday=document.getElementById('runThursday')?.value==='run'?'run':'rest';
  runSavePrefs();renderRunSchedule();
 }
 function renderRunSchedule(){
  const t=document.getElementById('runTuesday'),h=document.getElementById('runThursday'),w=document.getElementById('runWednesday');
- if(t)t.value=runPrefs.tuesday||'strength';if(h)h.value=runPrefs.thursday||'run';
+ if(t)t.value=runPrefs.tuesday==='run'?'run':'rest';if(h)h.value=runPrefs.thursday==='run'?'run':'rest';
  const phase=runCurrentPhase(),wrap=document.getElementById('runWednesdayWrap');
- if(w){w.value=runPrefs.wednesday||'strength';w.disabled=phase==='post'}
+ if(w){w.value=runPrefs.wednesday==='run'?'run':'rest';w.disabled=phase==='post'}
  if(wrap){wrap.classList.toggle('hide',phase==='post')}
  const phaseLabel=document.getElementById('runPhaseLabel');if(phaseLabel)phaseLabel.textContent=runPhaseText();
  const advice=document.getElementById('runCoachSchedule');if(advice)advice.textContent=runScheduleAdvice();
@@ -81,9 +82,9 @@ async function toggleRunReminders(){
 }
 function updateRunReminderTime(){runPrefs.time=document.getElementById('runReminderTime')?.value||'08:00';runSavePrefs();renderRunSchedule()}
 function runReminderDays(){
- const days=[];if(['run','both'].includes(runPrefs.tuesday))days.push(2);
- if(runCurrentPhase()==='pre'&&['run','both'].includes(runPrefs.wednesday))days.push(3);
- if(['run','both'].includes(runPrefs.thursday))days.push(4);return days;
+ const days=[];if(runPrefs.tuesday==='run')days.push(2);
+ if(runCurrentPhase()==='pre'&&runPrefs.wednesday==='run')days.push(3);
+ if(runPrefs.thursday==='run')days.push(4);return days;
 }
 function checkRunReminders(){
  if(!runPrefs.reminders||!('Notification'in window)||Notification.permission!=='granted')return;
