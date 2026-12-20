@@ -1368,29 +1368,15 @@ function renderProgressComparison(days){
  const current=progressRangeSummary(0,days),previous=progressRangeSummary(days,days*2);
  const target=document.getElementById('progressCompareGrid');if(!target)return;
  const items=[['Séances',current.sessions,previous.sessions],['Séries',current.sets,previous.sets],['Jours actifs',current.days,previous.days],['Minutes',current.minutes,previous.minutes]];
- target.innerHTML=items.map(([label,now,before])=>{
-  const delta=now-before,sign=delta>0?'+':'';
-  const note=before===0?(now===0?'Aucune activité enregistrée avant.':'Aucune activité dans la période précédente.'):(sign+delta+' vs période précédente');
-  return '<div class="progress-compare"><b>'+now+'</b><span>'+label+'</span><em>'+esc(note)+'</em></div>';
- }).join('');
-}
-function renderPersonalBestReperes(entries){
+ target.innerHTML='<table class="progress-info-table"><thead><tr><th>Indicateur</th><th>Actuel</th><th>Avant</th></tr></thead><tbody>'+items.map(([label,now,before])=>'<tr><th>'+label+'</th><td>'+now+'</td><td>'+before+'</td></tr>').join('')+'</tbody></table>';
+}function renderPersonalBestReperes(entries){
  const target=document.getElementById('personalBestGrid');if(!target)return;
  const groups={};
- (entries||[]).forEach(e=>{
-  if(!e.exercise)return;
-  const key=String(e.exercise).trim().toLowerCase();
-  if(!groups[key])groups[key]={name:e.exercise,records:[]};
-  groups[key].records.push({reps:Number(e.reps)||0,load:Number(e.load)||0,date:e.date||'',iso:e.iso||e.date||''});
- });
+ (entries||[]).forEach(e=>{if(!e.exercise)return;const key=String(e.exercise).trim().toLowerCase();if(!groups[key])groups[key]={name:e.exercise,records:[]};groups[key].records.push({reps:Number(e.reps)||0,load:Number(e.load)||0,date:e.date||'',iso:e.iso||e.date||''})});
  (data.records||[]).forEach(r=>{const key=String(r.exercise||'').trim().toLowerCase();if(!key)return;if(!groups[key])groups[key]={name:r.exercise,records:[]};groups[key].records.push({reps:Number(r.reps)||0,load:Number(r.load)||0,date:r.date||'',iso:r.date||'',manual:true})});
- const rows=Object.values(groups).map(g=>{
-  const best=g.records.slice().sort((a,b)=>(b.reps-a.reps)||(b.load-a.load))[0];
-  return {name:g.name,...best};
- }).sort((a,b)=>a.name.localeCompare(b.name,'fr'));
- target.innerHTML=rows.length?rows.map((r,i)=>'<button type="button" class="personal-best" onclick="openPersonalBest('+JSON.stringify(r.name).replace(/</g,'\\u003c').replace(/\"/g,'&quot;')+')" aria-label="Voir le graphique du record de '+esc(r.name)+'"><span class="personal-best-label">RECORD PERSONNEL</span><b>'+(r.load>0?esc(String(r.load))+' kg':'Poids non noté')+'</b><span>'+esc(r.name)+'</span><span>'+r.reps+' répétition(s) · '+esc(r.date)+'</span><span class="personal-best-open">Voir l’évolution ↗</span></button>').join(''):'<div class="muted">Tes records apparaîtront après quelques séries enregistrées.</div>';
-}
-function openPersonalBest(name){
+ const rows=Object.values(groups).map(g=>{const best=g.records.slice().sort((a,b)=>(b.reps-a.reps)||(b.load-a.load))[0];return {name:g.name,...best}}).sort((a,b)=>a.name.localeCompare(b.name,'fr'));
+ target.innerHTML=rows.length?'<table class="progress-info-table"><thead><tr><th>Exercice</th><th>Charge</th><th>Reps</th><th>Date</th></tr></thead><tbody>'+rows.map(r=>'<tr><td><button type="button" class="progress-row-action" onclick="openPersonalBest('+JSON.stringify(r.name).replace(/</g,'\\u003c').replace(/"/g,'&quot;')+')">'+esc(r.name)+'</button></td><td>'+(r.load>0?esc(String(r.load))+' kg':'—')+'</td><td>'+r.reps+'</td><td>'+esc(r.date||'—')+'</td></tr>').join('')+'</tbody></table>':'<div class="muted">Tes records apparaîtront après quelques séries enregistrées.</div>';
+}function openPersonalBest(name){
  const key=String(name||'').trim().toLowerCase();
  const entries=(data.entries||[]).filter(e=>String(e.exercise||'').trim().toLowerCase()===key).concat((data.records||[]).filter(r=>String(r.exercise||'').trim().toLowerCase()===key).map(r=>({...r,iso:r.date||'',manual:true}))).slice().sort((a,b)=>String(a.iso||a.date).localeCompare(String(b.iso||b.date)));
  const panel=document.getElementById('personalBestDetail');if(!panel)return;
@@ -1422,16 +1408,13 @@ function drawPersonalBestChart(entries){
 function renderFourWeekProgress(){
  const target=document.getElementById('fourWeekGrid'),note=document.getElementById('fourWeekNote');
  if(!target)return;
- const weeks=Array.from({length:4},(_,i)=>({sessions:0,sets:0,days:new Set()}));
+ const weeks=Array.from({length:4},()=>({sessions:0,sets:0,days:new Set()}));
  data.sessions.forEach(item=>{const age=daysAgo(item.date);if(age>=0&&age<28){const w=Math.min(3,Math.floor(age/7));weeks[w].sessions++;weeks[w].days.add(item.date)}});
  data.entries.forEach(item=>{const age=daysAgo(item.date);if(age>=0&&age<28){const w=Math.min(3,Math.floor(age/7));weeks[w].sets+=Number(item.sets)||0;weeks[w].days.add(item.date)}});
- const max=Math.max(1,...weeks.map(w=>w.sets));
- target.innerHTML=weeks.map((w,i)=>'<div class="four-week-col"><b>'+w.sessions+'</b><span>'+(['Cette sem.','-1 sem.','-2 sem.','-3 sem.'][i])+'</span><span>'+w.sets+' séries · '+w.days.size+' j</span><i style="width:'+Math.round(w.sets/max*100)+'%"></i></div>').join('');
+ target.innerHTML='<table class="progress-info-table"><thead><tr><th>Semaine</th><th>Séances</th><th>Séries</th><th>Jours</th></tr></thead><tbody>'+weeks.map((w,i)=>'<tr><th>'+(['Cette sem.','-1 sem.','-2 sem.','-3 sem.'][i])+'</th><td>'+w.sessions+'</td><td>'+w.sets+'</td><td>'+w.days.size+'</td></tr>').join('')+'</tbody></table>';
  const total=weeks.reduce((n,w)=>n+w.sessions,0),sets=weeks.reduce((n,w)=>n+w.sets,0);
- if(note)note.textContent=total===0&&sets===0?'Pas encore assez de données sur ces 4 semaines. Enregistre tes séances pour commencer le suivi.':'Sur 4 semaines : '+total+' séance(s) terminée(s) et '+sets+' séries enregistrées. Les semaines sont présentées de la plus récente à la plus ancienne ; une semaine plus chargée n’est pas automatiquement une meilleure semaine.';
-}
-
-function progressShowPanel(name){
+ if(note)note.textContent=total===0&&sets===0?'Pas encore assez de données sur ces 4 semaines. Enregistre tes séances pour commencer le suivi.':'Bilan des 4 dernières semaines, de la plus récente à la plus ancienne.';
+}function progressShowPanel(name){
  document.querySelectorAll('.progress-panel').forEach(p=>p.classList.toggle('hide',p.id!=='progressPanel-'+name));
  document.querySelectorAll('.progress-shortcut').forEach(b=>b.classList.toggle('active',b.dataset.progressPanel===name));
  if(name==='anatomy')renderMuscles();
@@ -1488,8 +1471,10 @@ function savePersonalRecord(){const exercise=document.getElementById('recordExer
 function editPersonalRecord(id){const r=data.records.find(x=>x.id===id);if(!r)return;editingPersonalRecordId=id;document.getElementById('recordExercise').value=r.exercise;document.getElementById('recordDate').value=r.date||today();document.getElementById('recordLoad').value=r.load||'';document.getElementById('recordReps').value=r.reps||'';document.getElementById('recordSaveBtn').textContent='Enregistrer les changements';document.getElementById('recordCancelBtn').classList.remove('hide')}
 function deletePersonalRecord(id){if(!confirm('Supprimer ce record ?'))return;data.records=data.records.filter(x=>x.id!==id);save();renderProgressDashboard();renderManualRecords()}
 function cancelPersonalRecordEdit(){editingPersonalRecordId=null;['recordExercise','recordLoad','recordReps'].forEach(id=>document.getElementById(id).value='');document.getElementById('recordDate').value=today();document.getElementById('recordSaveBtn').textContent='Ajouter le record';document.getElementById('recordCancelBtn').classList.add('hide')}
-function renderManualRecords(){const el=document.getElementById('manualRecordList');if(!el)return;el.innerHTML=(data.records||[]).length?data.records.map(r=>'<div class="item"><b>'+esc(r.exercise)+'</b><div class="muted">'+(Number(r.load)>0?esc(String(r.load))+' kg · ':'')+esc(String(r.reps))+' reps · '+esc(r.date||'Date non définie')+'</div><div class="actions"><button class="secondary" onclick="editPersonalRecord(\''+r.id+'\')">Modifier</button><button class="ghost" onclick="deletePersonalRecord(\''+r.id+'\')">Supprimer</button></div></div>').join(''):'<p class="muted">Aucun record ajouté manuellement.</p>'}
-function saveBodyMeasurement(){const date=document.getElementById('measureDate').value||today(),wv=document.getElementById('measureWeight').value,hv=document.getElementById('measureHeight').value;if(!wv&&!hv){alert('Ajoute au moins une mesure.');return}const weight=wv===''?null:Number(wv),height=hv===''?null:Number(hv);if((weight!==null&&(!Number.isFinite(weight)||weight<1||weight>300))||(height!==null&&(!Number.isFinite(height)||height<50||height>250))){alert('Vérifie les mesures.');return}const item={id:editingMeasurementId||('measure-'+Date.now()),date,weight,height};if(editingMeasurementId){const i=data.bodyMeasurements.findIndex(x=>x.id===editingMeasurementId);if(i>=0)data.bodyMeasurements[i]=item;else data.bodyMeasurements.push(item)}else data.bodyMeasurements.push(item);data.bodyMeasurements.sort((a,b)=>a.date.localeCompare(b.date));save();cancelBodyMeasurementEdit();renderBodyMeasurements()}
+function renderManualRecords(){
+ const el=document.getElementById('manualRecordList');if(!el)return;
+ el.innerHTML=(data.records||[]).length?'<table class="progress-info-table"><thead><tr><th>Exercice</th><th>Résultat</th><th>Date</th><th>Actions</th></tr></thead><tbody>'+data.records.map(r=>'<tr><th>'+esc(r.exercise)+'</th><td>'+(Number(r.load)>0?esc(String(r.load))+' kg · ':'')+esc(String(r.reps))+' reps</td><td>'+esc(r.date||'—')+'</td><td><button class="secondary" onclick="editPersonalRecord(\''+r.id+'\')">Modifier</button> <button class="ghost" onclick="deletePersonalRecord(\''+r.id+'\')">Supprimer</button></td></tr>').join('')+'</tbody></table>':'<p class="muted">Aucun record ajouté manuellement.</p>';
+}function saveBodyMeasurement(){const date=document.getElementById('measureDate').value||today(),wv=document.getElementById('measureWeight').value,hv=document.getElementById('measureHeight').value;if(!wv&&!hv){alert('Ajoute au moins une mesure.');return}const weight=wv===''?null:Number(wv),height=hv===''?null:Number(hv);if((weight!==null&&(!Number.isFinite(weight)||weight<1||weight>300))||(height!==null&&(!Number.isFinite(height)||height<50||height>250))){alert('Vérifie les mesures.');return}const item={id:editingMeasurementId||('measure-'+Date.now()),date,weight,height};if(editingMeasurementId){const i=data.bodyMeasurements.findIndex(x=>x.id===editingMeasurementId);if(i>=0)data.bodyMeasurements[i]=item;else data.bodyMeasurements.push(item)}else data.bodyMeasurements.push(item);data.bodyMeasurements.sort((a,b)=>a.date.localeCompare(b.date));save();cancelBodyMeasurementEdit();renderBodyMeasurements()}
 function editBodyMeasurement(id){const m=data.bodyMeasurements.find(x=>x.id===id);if(!m)return;editingMeasurementId=id;document.getElementById('measureDate').value=m.date;document.getElementById('measureWeight').value=m.weight??'';document.getElementById('measureHeight').value=m.height??'';document.getElementById('measureSaveBtn').textContent='Enregistrer les changements';document.getElementById('measureCancelBtn').classList.remove('hide')}
 function deleteBodyMeasurement(id){if(!confirm('Supprimer cette mesure ?'))return;data.bodyMeasurements=data.bodyMeasurements.filter(x=>x.id!==id);save();renderBodyMeasurements()}
 function cancelBodyMeasurementEdit(){editingMeasurementId=null;document.getElementById('measureDate').value=today();document.getElementById('measureWeight').value='';document.getElementById('measureHeight').value='';document.getElementById('measureSaveBtn').textContent='Enregistrer';document.getElementById('measureCancelBtn').classList.add('hide')}
