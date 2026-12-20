@@ -469,12 +469,12 @@ body.page-no-tabs{padding-bottom:env(safe-area-inset-bottom)}
   <button type="button" onclick="startNewRunGoal()">Créer un nouvel objectif</button>
  </div>
  <div class="card run-settings">
-  <div class="eyebrow">TON ORGANISATION · 7.0</div><h2>Course et musculation</h2>
-  <p class="muted">Choisis ton planning. Le coach donne son avis selon tes sorties, ta fatigue et ton hockey.</p>
+  <div class="eyebrow">TON ORGANISATION · 7.0</div><h2>Organisation de la course</h2>
+  <p class="muted">Choisis tes jours de course. Ce planning concerne uniquement la course à pied ; la musculation reste dans son propre programme.</p>
   <div class="notice" style="margin:10px 0"><b>Calendrier évolutif</b><div id="runPhaseLabel">Jusqu’au 28 février 2027</div><small id="runWeekStatus">Semaine 1 sur 8</small></div>
-  <label for="runTuesday">Mardi · choix de séance</label><select id="runTuesday" onchange="saveRunSchedule()"><option value="strength">Renforcement</option><option value="run">Course</option><option value="both">Course + renforcement</option><option value="rest">Repos</option></select>
-  <div id="runWednesdayWrap"><label for="runWednesday">Mercredi · disponible jusqu’au 28 février</label><select id="runWednesday" onchange="saveRunSchedule()"><option value="strength">Renforcement</option><option value="run">Course</option><option value="both">Course + renforcement</option><option value="rest">Repos</option></select></div>
-  <label for="runThursday">Jeudi · choix de séance</label><select id="runThursday" onchange="saveRunSchedule()"><option value="run">Course</option><option value="strength">Renforcement</option><option value="both">Course + renforcement</option><option value="rest">Repos</option></select>
+  <label for="runTuesday">Mardi · choix de séance</label><select id="runTuesday" onchange="saveRunSchedule()"><option value="run">Course</option><option value="rest">Repos</option></select>
+  <div id="runWednesdayWrap"><label for="runWednesday">Mercredi · disponible jusqu’au 28 février</label><select id="runWednesday" onchange="saveRunSchedule()"><option value="run">Course</option><option value="rest">Repos</option></select></div>
+  <label for="runThursday">Jeudi · choix de séance</label><select id="runThursday" onchange="saveRunSchedule()"><option value="run">Course</option><option value="rest">Repos</option></select>
   <div id="runCoachSchedule" class="notice" style="margin-top:12px" aria-live="polite"></div>
   <div class="run-form-grid" style="margin-top:12px">
    <div><label for="runReminderTime">Heure du rappel course</label><input id="runReminderTime" type="time" value="08:00" onchange="updateRunReminderTime()"></div>
@@ -489,8 +489,8 @@ body.page-no-tabs{padding-bottom:env(safe-area-inset-bottom)}
   <div id="runPerformanceStage" class="notice"></div>
  </div>
  <div class="card">
-  <div class="eyebrow">TA PRÉPARATION</div><h2>Plan progressif vers 10 km</h2>
-  <p class="muted">Une seule sortie running supplémentaire par semaine par défaut, alternant endurance facile, fractionné contrôlé et fartlek. Le renforcement reste ajustable les autres jours disponibles. Les semaines peuvent être répétées ou allégées selon tes sensations et ta charge de hockey.</p>
+  <div class="eyebrow">TON PROGRAMME</div><h2>Programme de course · 8 semaines</h2>
+  <p class="muted">Un programme consacré à la course à pied : endurance, changements de rythme et récupération. Il ne contient pas de séances de musculation.</p>
   <div id="runPlan"></div>
  </div>
  <div class="card">
