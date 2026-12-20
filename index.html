@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09090b">
-<meta name="application-name" content="ATHLETIX 6.3">
+<meta name="application-name" content="ATHLETIX 7.0">
 <link rel="manifest" href="manifest.webmanifest?v=6.3">
 <link rel="icon" href="athletix-37.svg?v=445" type="image/svg+xml">
 <title>ATHLETIX 6.3</title>
@@ -269,10 +269,46 @@ button{padding:10px 12px;border-radius:10px;font-size:12px;box-shadow:none}
 #personalBestDetail{border-color:#61272d}
 #personalBestChart{height:190px}
 @media(max-width:390px){.personal-best-grid{grid-template-columns:1fr}}
+
+/* ATHLETIX 7.0 — nouvelle base visuelle simple et accessible */
+:root{--bg:#0b0b12;--panel:#171722;--panel2:#20202d;--line:#343444;--text:#f7f7fb;--muted:#aaaaba;--ath-red:#ff3b45;--ath-blue:#718cff;--ath-violet:#8875ff}
+body{background:radial-gradient(ellipse at 50% -25%,#292044 0,transparent 42%),#0b0b12;font-size:15px;letter-spacing:0}
+.app-header{background:#10101af5;border-bottom:1px solid #343044;padding:11px 15px}
+.brand{font-size:18px;letter-spacing:1.2px}.brand-mark{background:linear-gradient(145deg,#ff4b55,#d92640);border:0;border-radius:11px}
+.brand .version{color:#c3baff;border-color:#51466e;background:#211d32}
+main{max-width:720px;padding:15px 15px 28px}
+h1{font-size:25px;letter-spacing:-.7px;margin:6px 0 14px}h2{font-size:16px;letter-spacing:-.2px}h3{font-size:14px}
+.eyebrow{font-size:9px;letter-spacing:1.25px;color:#a99aff}
+.card{background:#171722;border:1px solid #343444;border-radius:18px;padding:15px;box-shadow:none;margin-bottom:10px}
+.hero{border:1px solid #51436d;background:radial-gradient(ellipse at 100% 0%,#3b315d 0,transparent 55%),linear-gradient(145deg,#252039,#171722 72%);padding:18px;border-radius:21px}
+.hero-kicker,.hero-label{color:#c6baff}.hero-title{font-size:clamp(29px,7vw,39px);letter-spacing:-1.3px;margin:19px 0 9px}.hero-title span{color:#ff737b}.hero-copy{color:#d0ccdd;font-size:12px;margin-bottom:15px}
+.hero-session{border-color:#ffffff20}.hero-session h2{font-size:16px}.hero-arrow{background:#ffffff16;color:#c5baff;border-radius:13px}
+button{border-radius:13px;padding:12px 14px;background:#ff3b45;font-size:13px;box-shadow:none;min-height:42px}
+button.secondary{background:#29283a;border:1px solid #45435b;color:#f5f3ff}
+button.ghost{background:#201f2d;border:1px solid #3b394d;color:#e5e2f4}
+input,select,textarea{background:#11111b;border:1px solid #45445b;border-radius:12px;padding:12px;color:#f7f7fb}
+.stat{background:#1b1b28;border:1px solid #37364a;border-radius:16px}.stat strong{color:#ff737b}
+.tag{background:#29243f;color:#c3baff}.notice{background:#2b1d2b;border-color:#694052}
+.tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;background:#11111bf7;border-top:1px solid #39364e;padding:7px 8px calc(7px + env(safe-area-inset-bottom))}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:53px;padding:5px 2px;background:transparent;color:#aaa8bc;border:1px solid transparent;border-radius:13px;font-size:10px;font-weight:700}
+.tab .tab-icon{font-size:20px;line-height:1.05}.tab.active{background:#29243d;color:#d0c7ff;border-color:#494064}.tab-main .tab-icon{display:grid;place-items:center;width:29px;height:29px;border-radius:10px;background:#ff3b45;color:white;font-size:22px}.tab-main{color:#fff}
+.menu-backdrop{background:#080812b8;backdrop-filter:blur(3px)}.main-menu{background:#151522;border-color:#39364e}.menu-choice{border-radius:13px}.menu-choice.active{background:#29243d;border-color:#51466e}
+.section-heading{margin:19px 2px 9px}.section-heading h2{font-size:16px}
+#home .grid>.stat:nth-child(n+3){display:none}
+#home .coach-card{padding:13px 15px}#home .coach-card h2{font-size:15px;margin:6px 0 4px}#home .coach-card p{font-size:11px;margin-bottom:9px}
+#home .week-card{background:#171722;border-color:#343444}#home .week-card .item{border-color:#343444}
+#home .performance-card,#home .quick-actions{display:none!important}
+#progress .muscle-card{background:#171722}.muscle-switch button.active{background:#29243d;color:#d0c7ff}
+.muscle-detail{background:#11111b;border-color:#45435b}
+.personal-best{background:#1d1b2b;border-color:#45405e;border-radius:15px}.personal-best b{color:#ff858b}
+.guided-workout{background:#211c32;border-color:#51466e}.guided-rest{background:#171522;border-color:#51466e}
+#program .card,#workout .card,#coach .card,#calendar .card,#hockey .card,#running .card,#library .card{border-radius:16px}
+footer{color:#85849a}
+@media(min-width:600px){main{padding:20px 20px 32px}.hero{padding:22px}.card{padding:17px}}
 </style>
 </head>
 <body>
-<header class="app-header"><button class="menu-toggle" type="button" aria-label="Ouvrir le menu" onclick="toggleMainMenu()">☰</button><div class="brand"><span class="brand-mark" role="img" aria-label="Logo ATHLETIX"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 53 27 10h10l18 43H43L32 27 21 53Z" fill="#fff"/><path d="M23 39h18" stroke="#ff3038" stroke-width="5" stroke-linecap="round"/></svg></span> ATHLETIX <span class="version">6.3</span></div><div class="sub">TON ESPACE SPORTIF</div></header>
+<header class="app-header"><button class="menu-toggle" type="button" aria-label="Ouvrir le menu" onclick="toggleMainMenu()">☰</button><div class="brand"><span class="brand-mark" role="img" aria-label="Logo ATHLETIX"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 53 27 10h10l18 43H43L32 27 21 53Z" fill="#fff"/><path d="M23 39h18" stroke="#ff3038" stroke-width="5" stroke-linecap="round"/></svg></span> ATHLETIX <span class="version">7.0</span></div><div class="sub">TON ESPACE SPORTIF</div></header>
 <div id="mainMenuBackdrop" class="menu-backdrop hide" onclick="toggleMainMenu(false)"></div>
 <aside id="mainMenu" class="main-menu hide" aria-label="Menu principal">
  <div class="menu-heading">TON ESPACE</div>
@@ -280,9 +316,11 @@ button{padding:10px 12px;border-radius:10px;font-size:12px;box-shadow:none}
  <button type="button" class="menu-choice" id="menuRunning" onclick="selectAthletixMode('running')"><span>🏃</span><span><b>Course à pied</b><small>Préparation 10 km et objectifs</small></span></button>
  <button type="button" class="menu-choice" id="menuHockey" onclick="toggleMainMenu(false);go('hockey')"><span>🏑</span><span><b>Hockey</b><small>Technique, défense et performance</small></span></button>
  <div class="menu-heading">OUTILS</div>
+ <button type="button" class="menu-choice" onclick="toggleMainMenu(false);go('calendar')"><span>▦</span><span><b>Agenda</b><small>Mes entraînements et événements</small></span></button>
+ <button type="button" class="menu-choice" onclick="toggleMainMenu(false);go('coach')"><span>✦</span><span><b>Coach</b><small>Mon état et mes conseils</small></span></button>
  <button type="button" class="menu-choice" onclick="toggleMainMenu(false);go('library')"><span>▤</span><span><b>Bibliothèque</b><small>Exercices et muscles</small></span></button>
  <button type="button" class="menu-choice" onclick="toggleMainMenu(false);go('progress')"><span>↗</span><span><b>Progression</b><small>Historique et statistiques</small></span></button>
- <div class="menu-foot">ATHLETIX 6.3</div>
+ <div class="menu-foot">ATHLETIX 7.0</div>
 </aside>
 <main>
 <section id="home">
@@ -515,12 +553,12 @@ button{padding:10px 12px;border-radius:10px;font-size:12px;box-shadow:none}
 </section>
 <footer>ATHLETIX 6.3 · Tes données restent sur ton appareil</footer>
 </main>
-<nav class="tabs">
- <button class="tab active" data-page="home" onclick="go('home')">⌂<br>Accueil</button>
- <button class="tab" data-page="program" onclick="go('program')">▤<br>Programme</button>
- <button class="tab" data-page="workout" onclick="go('workout')">＋<br>Séance</button>
- <button class="tab" data-page="calendar" onclick="go('calendar')">▦<br>Agenda</button>
- <button class="tab" data-page="coach" onclick="go('coach')">✦<br>Coach</button>
+<nav class="tabs" aria-label="Navigation principale">
+ <button class="tab active" data-page="home" onclick="go('home')"><span class="tab-icon">⌂</span><span>Accueil</span></button>
+ <button class="tab" data-page="program" onclick="go('program')"><span class="tab-icon">▤</span><span>Programme</span></button>
+ <button class="tab tab-main" data-page="workout" onclick="go('workout')"><span class="tab-icon">＋</span><span>Séance</span></button>
+ <button class="tab" data-page="progress" onclick="go('progress')"><span class="tab-icon">↗</span><span>Progression</span></button>
+ <button class="tab" data-page="more" onclick="toggleMainMenu()"><span class="tab-icon">•••</span><span>Plus</span></button>
 </nav>
 <script src="calendar.js?v=6.3"></script>
 <script>
