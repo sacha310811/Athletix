@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09090b">
-<meta name="application-name" content="ATHLETIX 7.9">
-<link rel="manifest" href="manifest.webmanifest?v=7.9.1">
+<meta name="application-name" content="ATHLETIX 7.10">
+<link rel="manifest" href="manifest.webmanifest?v=7.10.1">
 <link rel="icon" href="athletix-37.svg?v=445" type="image/svg+xml">
-<title>ATHLETIX 7.9</title>
+<title>ATHLETIX 7.10</title>
 <style>
 :root{color-scheme:dark;--bg:#09090b;--panel:#151518;--panel2:#202024;--line:#333338;--text:#f5f5f6;--muted:#a1a1aa;--mint:#ff3038;--blue:#ff777d;--orange:#ff9b72;--red:#ff4b52}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:0 0 calc(82px + env(safe-area-inset-bottom))}
@@ -446,7 +446,7 @@ body.page-no-tabs main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 }
 
 
-/* ATHLETIX 7.9 — grosses bulles en grille, esprit Liftoff */
+/* ATHLETIX 7.10 — grosses bulles en grille, esprit Liftoff */
 #progress .progress-shortcuts{
  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;
  margin:18px 0 22px;align-items:stretch
@@ -505,7 +505,7 @@ body.page-no-tabs main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 }
 
 
-/* ATHLETIX 7.9 — mettre les performances au premier plan */
+/* ATHLETIX 7.10 — mettre les performances au premier plan */
 #progress .progress-feature-card{padding:17px!important;margin-top:14px}
 #progress .progress-feature-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
 #progress .progress-feature-head h2{margin:3px 0 0!important;font-size:20px!important}
@@ -527,7 +527,7 @@ body.page-no-tabs main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 @media(max-width:360px){#progress .progress-pr-card{padding:11px 9px}.progress-pr-name{font-size:12px}}
 
 
-/* ATHLETIX 7.9 — interface fluide + compagnon coach */
+/* ATHLETIX 7.10 — interface fluide + compagnon coach */
 :root{--ath-card-gap:9px}
 main{padding-top:14px;padding-bottom:24px}
 main section>h1{font-size:clamp(27px,7vw,34px);letter-spacing:-.8px;margin:5px 0 12px}
@@ -557,7 +557,7 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
 @media(max-width:390px){.ath-coach-buddy{right:7px;bottom:calc(75px + env(safe-area-inset-bottom));gap:5px}.ath-coach-face{width:42px;height:42px}.ath-coach-speech{max-width:190px;padding:8px 9px}}
 @media(prefers-reduced-motion:reduce){.home-mascot,.home-mascot svg,.ath-coach-face{animation:none}}
 
-/* ATHLETIX 7.9 — graphique de progression façon Liftoff */
+/* ATHLETIX 7.10 — graphique de progression façon Liftoff */
 #progressPanel-evolution .liftoff-chart-card{padding:19px!important;border:1px solid #55404e!important;background:radial-gradient(ellipse at 50% 0%,#4a2638 0%,#211923 48%,#17141b 100%)!important;overflow:hidden}
 .liftoff-chart-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.liftoff-chart-heading h2{font-size:23px!important;margin:4px 0 0!important;letter-spacing:-.7px}
 .chart-live-dot{font-size:9px;letter-spacing:1px;color:#ff9baa;background:#46202f;border:1px solid #754052;border-radius:20px;padding:7px 10px}
@@ -572,7 +572,7 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
 </style>
 </head>
 <body>
-<header class="app-header"><button class="menu-toggle" type="button" aria-label="Ouvrir le menu" onclick="toggleMainMenu()">☰</button><div class="brand"><span class="brand-mark" role="img" aria-label="Logo ATHLETIX"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 53 27 10h10l18 43H43L32 27 21 53Z" fill="#fff"/><path d="M23 39h18" stroke="#ff3038" stroke-width="5" stroke-linecap="round"/></svg></span> ATHLETIX <span class="version">7.9</span></div><div class="sub">TON ESPACE SPORTIF</div></header>
+<header class="app-header"><button class="menu-toggle" type="button" aria-label="Ouvrir le menu" onclick="toggleMainMenu()">☰</button><div class="brand"><span class="brand-mark" role="img" aria-label="Logo ATHLETIX"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 53 27 10h10l18 43H43L32 27 21 53Z" fill="#fff"/><path d="M23 39h18" stroke="#ff3038" stroke-width="5" stroke-linecap="round"/></svg></span> ATHLETIX <span class="version">7.10</span></div><div class="sub">TON ESPACE SPORTIF</div></header>
 <div id="mainMenuBackdrop" class="menu-backdrop hide" onclick="toggleMainMenu(false)"></div>
 <aside id="mainMenu" class="main-menu hide" aria-label="Menu principal">
  <div class="menu-heading">TON ESPACE</div>
@@ -585,7 +585,7 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
  <button type="button" class="menu-choice" onclick="toggleMainMenu(false);go('library')"><span>▤</span><span><b>Bibliothèque</b><small>Exercices et muscles</small></span></button>
  <button type="button" class="menu-choice" onclick="toggleMainMenu(false);go('progress')"><span>↗</span><span><b>Progression</b><small>Historique et statistiques</small></span></button>
  <button type="button" class="menu-choice" onclick="toggleMainMenu(false);go('bodymetrics')"><span>📏</span><span><b>Poids & taille</b><small>Mesures et évolution personnelle</small></span></button>
- <div class="menu-foot">ATHLETIX 7.9</div>
+ <div class="menu-foot">ATHLETIX 7.10</div>
 </aside>
 <main>
 <section id="home">
@@ -631,7 +631,7 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
  <div class="card"><h2>Historique des séances</h2><div id="sessionHistory" class="muted">Aucune séance terminée.</div></div>
 </section>
 <section id="library" class="hide">
- <div class="eyebrow">ATHLETIX 7.9 · EXERCICES & ANATOMIE</div><h1>Bibliothèque</h1>
+ <div class="eyebrow">ATHLETIX 7.10 · EXERCICES & ANATOMIE</div><h1>Bibliothèque</h1>
  <div class="card">
   <div class="lib-switch">
    <button id="libExercisesTab" class="active" onclick="setLibraryMode('exercises')">Exercices</button>
@@ -846,7 +846,7 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
  <div class="card"><div class="eyebrow">HISTORIQUE</div><h2>Activités récentes</h2><div id="hockeyHistory" class="hockey-history">Aucune activité hockey enregistrée.</div></div>
  <p class="small">Les conseils sont des repères généraux, pas un diagnostic ni un remplacement des consignes de ton entraîneur. En cas de douleur ou de fatigue inhabituelle, privilégie la récupération et demande conseil à un adulte ou à ton entraîneur.</p>
 </section>
-<footer>ATHLETIX 7.9 · Tes données restent sur ton appareil</footer>
+<footer>ATHLETIX 7.10 · Tes données restent sur ton appareil</footer>
 
 <div class="ath-coach-buddy" id="athletixCoachBuddy">
  <button class="ath-coach-face" type="button" aria-label="Conseil du coach ATHLETIX" onclick="athCoachNextTip()">
@@ -863,7 +863,7 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
  <button class="tab" data-page="progress" onclick="go('progress')"><span class="tab-icon">↗</span><span>Progression</span></button>
  <button class="tab" data-page="coach" onclick="go('coach')"><span class="tab-icon">✦</span><span>Coach</span></button>
 </nav>
-<script src="calendar.js?v=7.9.1"></script>
+<script src="calendar.js?v=7.10.1"></script>
 <script>
 const DB='athletix30_data';
 let muscleView='front', selectedMuscle='chest';
@@ -1307,11 +1307,11 @@ const LIB_MUSCLE_TO_APP={chest:'chest',shoulders:'shoulders',biceps:'biceps',tri
 const LIBRARY_MUSCLES=MUSCLES;
 const APP_TO_LIBRARY_MUSCLE={chest:'chest',shoulders:'shoulders',biceps:'biceps',triceps:'triceps',forearms:'forearms',lats:'lats',trapezius:'traps',lowerback:'lower_back',abs:'core',obliques:'obliques',glutes:'glutes',quads:'quads',hamstrings:'hamstrings',calves:'calves',tibialis:'tibialis',adductors:'adductors'};
 function loadExerciseLibrary(){
- fetch('./exercise-library.json?v=7.9.1').then(r=>{if(!r.ok)throw new Error('Bibliothèque indisponible');return r.json()}).then(json=>{
+ fetch('./exercise-library.json?v=7.10.1').then(r=>{if(!r.ok)throw new Error('Bibliothèque indisponible');return r.json()}).then(json=>{
   libraryData=json;exerciseLibrary=Array.isArray(json.exercises)?json.exercises:[];libraryReady=true;
   const filter=document.getElementById('libMuscleFilter');
   if(filter&&filter.options.length===1)LIBRARY_MUSCLES.forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=m.name;filter.appendChild(o)});
-  if(!document.getElementById('library')?.classList.contains('hide'))renderLibrary();
+  if(!document.getElementById('library')?.classList.contains('hide'))renderLibrary();renderMuscles();
  }).catch(()=>{const count=document.getElementById('libCount');if(count)count.textContent='Impossible de charger la bibliothèque. Vérifie ta connexion puis rouvre cette page.'});
 }
 function setLibraryMode(mode){libraryMode=mode;renderLibrary()}
@@ -1811,7 +1811,7 @@ athletixInstallButton?.addEventListener('click',async()=>{
 if('serviceWorker'in navigator){
  let athletixRefreshing=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(athletixRefreshing)return;athletixRefreshing=true;window.location.reload()});
- window.addEventListener('load',async()=>{try{athletixSWRegistration=await navigator.serviceWorker.register('./sw.js?v=7.9.1',{updateViaCache:'none'});await athletixSWRegistration.update();checkSessionReminders()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
+ window.addEventListener('load',async()=>{try{athletixSWRegistration=await navigator.serviceWorker.register('./sw.js?v=7.10.1',{updateViaCache:'none'});await athletixSWRegistration.update();checkSessionReminders()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
 }
 
 const athCoachTips=[
@@ -1829,5 +1829,5 @@ resetCalendarForm();
 render();
 startSessionReminderChecks();
 </script>
-<script src="run.js?v=7.9.1"></script>
+<script src="run.js?v=7.10.1"></script>
 </body></html>
