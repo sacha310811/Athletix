@@ -504,6 +504,28 @@ body.page-no-tabs main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
  #progress .progress-shortcut small{font-size:9px}
 }
 
+
+/* ATHLETIX 7.7 — mettre les performances au premier plan */
+#progress .progress-feature-card{padding:17px!important;margin-top:14px}
+#progress .progress-feature-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+#progress .progress-feature-head h2{margin:3px 0 0!important;font-size:20px!important}
+#progress .progress-link{border:1px solid #63313c;background:#3a1c26;color:#ff9ba0;border-radius:20px;padding:9px 13px;font-size:12px;font-weight:800;white-space:nowrap}
+#progress .progress-highlight-grid,#progressPanel-records .progress-pr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#progress .progress-pr-card{min-width:0;min-height:130px;padding:14px 12px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px;text-align:left;border:1px solid #51404a;border-radius:19px;background:linear-gradient(145deg,#352532,#1c1820 78%);box-shadow:0 7px 17px #0005;color:#fff}
+#progress .progress-pr-card.compact{min-height:112px;padding:12px 10px;border-radius:17px}
+#progress .progress-pr-icon{width:30px;height:30px;border-radius:11px;display:grid;place-items:center;background:#66313d;color:#ffb0b3;font-size:16px}
+#progress .progress-pr-name{font-size:13px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+#progress .progress-pr-card strong{font-size:20px;line-height:1.1;color:#ff858c;font-variant-numeric:tabular-nums}
+#progress .progress-pr-card strong small{font-size:11px;color:#e4cbd0}
+#progress .progress-pr-date{font-size:10px;color:#aaa1ad}
+#progress .progress-overview-chart{display:block;width:100%;height:130px;border-radius:16px;background:radial-gradient(ellipse at 50% 100%,#632b3830,transparent 70%),#151219}
+#progress .progress-empty-state{grid-column:1/-1;padding:18px;border:1px dashed #51404a;border-radius:17px;color:#b8aebc;font-size:13px;text-align:center;background:#17141b}
+#progressPanel-records .progress-pr-card{min-height:148px}
+#progressPanel-records .progress-pr-card strong{font-size:22px}
+#progressPanel-evolution .card{padding:20px!important}
+#progressPanel-evolution canvas{width:100%;height:auto;min-height:180px;border-radius:16px;background:#151219}
+@media(max-width:360px){#progress .progress-pr-card{padding:11px 9px}.progress-pr-name{font-size:12px}}
+
 </style>
 </head>
 <body>
@@ -599,6 +621,15 @@ body.page-no-tabs main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
   <div class="card"><h2>Statistiques</h2><table class="progress-data-table"><tbody>
    <tr><th>Séances terminées</th><td id="progressSessions">0</td></tr><tr><th>Séries enregistrées</th><td id="progressSets">0</td></tr><tr><th>Jours actifs</th><td id="progressDays">0</td></tr><tr><th>Minutes de renforcement</th><td id="progressMinutes">0</td></tr><tr><th>Volume suivi (kg × reps)</th><td id="totalVolume">0</td></tr><tr><th>Exercices différents</th><td id="exerciseCount">0</td></tr>
   </tbody></table></div>
+  <div class="card progress-feature-card">
+   <div class="progress-feature-head"><div><span class="eyebrow">TES MEILLEURS RÉSULTATS</span><h2>Records personnels</h2></div><button class="progress-link" onclick="progressShowPanel('records')">Tout voir ↗</button></div>
+   <div id="progressHighlights" class="progress-highlight-grid"></div>
+  </div>
+  <div class="card progress-feature-card">
+   <div class="progress-feature-head"><div><span class="eyebrow">TES DERNIÈRES SEMAINES</span><h2>Ton évolution</h2></div><button class="progress-link" onclick="progressShowPanel('evolution')">Graphique ↗</button></div>
+   <canvas id="progressOverviewChart" class="progress-overview-chart" width="600" height="130"></canvas>
+   <p class="small">Tes séries enregistrées, semaine après semaine.</p>
+  </div>
   <div class="card" id="fourWeekProgress"><h2>Progression sur 4 semaines</h2><div id="fourWeekGrid" class="progress-table-target"></div><p id="fourWeekNote" class="four-week-note">Enregistre tes activités pour voir ton évolution.</p></div>
   <div class="card" id="progressComparison"><h2>Comparaison avec la période précédente</h2><p class="small">Même durée, juste avant la période sélectionnée.</p><div id="progressCompareGrid" class="progress-table-target"></div></div>
  </div>
@@ -1486,14 +1517,23 @@ function renderProgressComparison(days){
  const target=document.getElementById('progressCompareGrid');if(!target)return;
  const items=[['Séances',current.sessions,previous.sessions],['Séries',current.sets,previous.sets],['Jours actifs',current.days,previous.days],['Minutes',current.minutes,previous.minutes]];
  target.innerHTML='<table class="progress-info-table"><thead><tr><th>Indicateur</th><th>Actuel</th><th>Avant</th></tr></thead><tbody>'+items.map(([label,now,before])=>'<tr><th>'+label+'</th><td>'+now+'</td><td>'+before+'</td></tr>').join('')+'</tbody></table>';
-}function renderPersonalBestReperes(entries){
- const target=document.getElementById('personalBestGrid');if(!target)return;
+}function getPersonalBestRows(entries){
  const groups={};
  (entries||[]).forEach(e=>{if(!e.exercise)return;const key=String(e.exercise).trim().toLowerCase();if(!groups[key])groups[key]={name:e.exercise,records:[]};groups[key].records.push({reps:Number(e.reps)||0,load:Number(e.load)||0,date:e.date||'',iso:e.iso||e.date||''})});
  (data.records||[]).forEach(r=>{const key=String(r.exercise||'').trim().toLowerCase();if(!key)return;if(!groups[key])groups[key]={name:r.exercise,records:[]};groups[key].records.push({reps:Number(r.reps)||0,load:Number(r.load)||0,date:r.date||'',iso:r.date||'',manual:true})});
- const rows=Object.values(groups).map(g=>{const best=g.records.slice().sort((a,b)=>(b.reps-a.reps)||(b.load-a.load))[0];return {name:g.name,...best}}).sort((a,b)=>a.name.localeCompare(b.name,'fr'));
- target.innerHTML=rows.length?'<table class="progress-info-table"><thead><tr><th>Exercice</th><th>Charge</th><th>Reps</th><th>Date</th></tr></thead><tbody>'+rows.map(r=>'<tr><td><button type="button" class="progress-row-action" onclick="openPersonalBest('+JSON.stringify(r.name).replace(/</g,'\\u003c').replace(/"/g,'&quot;')+')">'+esc(r.name)+'</button></td><td>'+(r.load>0?esc(String(r.load))+' kg':'—')+'</td><td>'+r.reps+'</td><td>'+esc(r.date||'—')+'</td></tr>').join('')+'</tbody></table>':'<div class="muted">Tes records apparaîtront après quelques séries enregistrées.</div>';
-}function openPersonalBest(name){
+ return Object.values(groups).map(g=>{const best=g.records.slice().sort((a,b)=>(b.reps-a.reps)||(b.load-a.load))[0];return {name:g.name,...best}}).sort((a,b)=>a.name.localeCompare(b.name,'fr'));
+}
+function progressRecordCard(r,compact=false){
+ const name=esc(r.name),safeName=JSON.stringify(r.name).replace(/</g,'\\u003c').replace(/"/g,'&quot;');
+ return '<button type="button" class="progress-pr-card '+(compact?'compact':'')+'" onclick="openPersonalBest('+safeName+')"><span class="progress-pr-icon">★</span><span class="progress-pr-name">'+name+'</span><strong>'+(r.load>0?esc(String(r.load))+' <small>kg</small>':'')+(r.load>0?' · ':'')+r.reps+' <small>reps</small></strong><span class="progress-pr-date">'+esc(r.date||'Date non renseignée')+'</span></button>';
+}
+function renderPersonalBestReperes(entries){
+ const target=document.getElementById('personalBestGrid'),preview=document.getElementById('progressHighlights');
+ const rows=getPersonalBestRows(entries);
+ if(preview)preview.innerHTML=rows.length?rows.slice(0,3).map(r=>progressRecordCard(r,true)).join(''):'<div class="progress-empty-state">Tes premiers records apparaîtront ici après tes séances.</div>';
+ if(target)target.innerHTML=rows.length?'<div class="progress-pr-grid">'+rows.map(r=>progressRecordCard(r)).join('')+'</div>':'<div class="progress-empty-state">Tes records apparaîtront après quelques séries enregistrées.</div>';
+}
+function openPersonalBest(name){
  const key=String(name||'').trim().toLowerCase();
  const entries=(data.entries||[]).filter(e=>String(e.exercise||'').trim().toLowerCase()===key).concat((data.records||[]).filter(r=>String(r.exercise||'').trim().toLowerCase()===key).map(r=>({...r,iso:r.date||'',manual:true}))).slice().sort((a,b)=>String(a.iso||a.date).localeCompare(String(b.iso||b.date)));
  const panel=document.getElementById('personalBestDetail');if(!panel)return;
@@ -1555,10 +1595,10 @@ function renderProgressDashboard(){
   loadEl.textContent=sessions.length+' séance(s) terminée(s), '+hockey+' jour(s) de hockey renseigné(s) et '+sets+' séries notées sur les '+days+' derniers jours. '+(readiness().level==='easy'?'Le coach recommande de garder une semaine légère.':'Le coach tient compte de cette activité et de tes sensations.');
  }
  renderFourWeekProgress();renderProgressComparison(days);renderPersonalBestReperes(data.entries||[]);renderManualRecords();
- drawChart(days,entries,sessions);
+ drawChart(days,entries,sessions);drawChart(days,entries,sessions,'progressOverviewChart');
 }
-function drawChart(days=progressDays,entries=recentEntries(days),sessions=recentSessions(days)){
- const c=document.getElementById('chart');if(!c)return;
+function drawChart(days=progressDays,entries=recentEntries(days),sessions=recentSessions(days),canvasId='chart'){
+ const c=document.getElementById(canvasId);if(!c)return;
  const ctx=c.getContext('2d'),w=c.width,h=c.height;
  ctx.clearRect(0,0,w,h);
  const count=days===7?7:Math.ceil(days/7),bins=Array.from({length:count},()=>({sets:0,sessions:0,label:''}));
