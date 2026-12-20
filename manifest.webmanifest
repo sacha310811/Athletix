@@ -6,7 +6,7 @@
   "scope": "./",
   "display": "standalone",
   "background_color": "#0b0b12",
-  "theme_color": "#080809",
+  "theme_color": "#0b0b12",
   "icons": [
     {
       "src": "athletix-app-38.svg?v=445",
