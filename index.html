@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09090b">
-<meta name="application-name" content="ATHLETIX 7.13">
-<link rel="manifest" href="manifest.webmanifest?v=7.13.1">
+<meta name="application-name" content="ATHLETIX 7.14">
+<link rel="manifest" href="manifest.webmanifest?v=7.14.0">
 <link rel="icon" href="athletix-37.svg?v=445" type="image/svg+xml">
-<title>ATHLETIX 7.13</title>
+<title>ATHLETIX 7.14</title>
 <style>
 :root{color-scheme:dark;--bg:#09090b;--panel:#151518;--panel2:#202024;--line:#333338;--text:#f5f5f6;--muted:#a1a1aa;--mint:#ff3038;--blue:#ff777d;--orange:#ff9b72;--red:#ff4b52}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:0 0 calc(82px + env(safe-area-inset-bottom))}
@@ -413,40 +413,18 @@ body.page-no-tabs main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 #progress .progress-panel .ghost{min-height:36px}
 #progress .progress-panel .small{font-size:11px;line-height:1.45;color:#aaa5b0}
 
-/* Anatomie : visuel prioritaire, commandes larges et explications compactes */
-#progressPanel-anatomy .muscle-card{padding:14px}
-#progressPanel-anatomy .muscle-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-#progressPanel-anatomy .muscle-head h2{font-size:19px!important;margin:0!important}
-#progressPanel-anatomy .muscle-tools{display:flex;flex-wrap:wrap;justify-content:space-between;gap:9px}
-#progressPanel-anatomy .muscle-switch{gap:5px;padding:4px;border-radius:13px;background:#0e0d12}
-#progressPanel-anatomy .muscle-switch button{min-height:43px;padding:10px 14px;font-size:12px;font-weight:750;border-radius:10px}
-#progressPanel-anatomy .muscle-switch button.active{background:#b52f45;color:#fff;box-shadow:0 3px 10px #0005}
-#progressPanel-anatomy .muscle-visual{max-width:100%;padding:5px 0 0;margin:5px auto;background:radial-gradient(ellipse at 50% 45%,#4b354655,transparent 70%)}
-#progressPanel-anatomy .body-svg{width:100%;max-width:460px;max-height:560px;filter:drop-shadow(0 14px 24px #0008)}
-#progressPanel-anatomy .muscle-legend{gap:7px;margin:8px 0 10px}
-#progressPanel-anatomy .muscle-legend span{font-size:10px;padding:5px 8px;border-radius:20px;background:#29252f;color:#e3dfe7}
-#progressPanel-anatomy .muscle-dot{width:10px;height:10px}
-#progressPanel-anatomy #muscleModeNote{font-size:10px!important;margin:4px 0 9px!important;color:#aaa5b0}
-#progressPanel-anatomy .muscle-detail{padding:11px 13px;border-radius:13px;background:#211d27}
-#progressPanel-anatomy .muscle-detail strong{font-size:16px}
-#progressPanel-anatomy .muscle-detail .level{font-size:11px}
-#progressPanel-anatomy .muscle-detail p{font-size:12px;line-height:1.35;margin-top:5px}
-#progressPanel-anatomy #muscleList{margin-top:9px}
-#progressPanel-anatomy #muscleList table{font-size:12px}
-#progressPanel-anatomy #muscleList th,#progressPanel-anatomy #muscleList td{padding:10px 7px}
-#progressPanel-anatomy #muscleList button{min-height:34px;padding:6px 9px;font-size:11px}
-#progressPanel-anatomy .muscle-card>p.small:last-child{font-size:9px!important;margin-top:8px!important;color:#89838f}
-@media(max-width:390px){
- #progress .progress-shortcut{min-height:82px}
- #progress .progress-shortcut b{font-size:11px}
- #progressPanel-anatomy .muscle-tools{display:grid;grid-template-columns:1fr}
- #progressPanel-anatomy .muscle-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
- #progressPanel-anatomy .muscle-switch button{padding:9px 5px}
- #progressPanel-anatomy .body-svg{max-height:500px}
-}
-
-
-/* ATHLETIX 7.13 — grosses bulles en grille, esprit Liftoff */
+/* Suivi musculaire sans silhouette */
+#progressPanel-anatomy .muscle-card{padding:16px}
+#progressPanel-anatomy .muscle-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:12px}
+#progressPanel-anatomy .muscle-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:4px;background:#0e0d12;border-radius:13px}
+#progressPanel-anatomy .muscle-switch button{min-height:43px;padding:10px;font-size:12px;font-weight:750;border-radius:10px}
+#progressPanel-anatomy .muscle-switch button.active{background:#b52f45;color:#fff}
+#progressPanel-anatomy #muscleModeNote{font-size:12px!important;margin:10px 0;color:#aaa5b0}
+#progressPanel-anatomy .muscle-detail{padding:14px;border-radius:14px;background:#211d27}
+#progressPanel-anatomy #muscleList{margin-top:12px;border-radius:14px;overflow:hidden}
+#progressPanel-anatomy #muscleList th,#progressPanel-anatomy #muscleList td{padding:11px 8px}
+ 
+/* ATHLETIX 7.14 — grosses bulles en grille, esprit Liftoff */
 #progress .progress-shortcuts{
  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;
  margin:18px 0 22px;align-items:stretch
@@ -505,7 +483,7 @@ body.page-no-tabs main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 }
 
 
-/* ATHLETIX 7.13 — mettre les performances au premier plan */
+/* ATHLETIX 7.14 — mettre les performances au premier plan */
 #progress .progress-feature-card{padding:17px!important;margin-top:14px}
 #progress .progress-feature-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
 #progress .progress-feature-head h2{margin:3px 0 0!important;font-size:20px!important}
@@ -527,7 +505,7 @@ body.page-no-tabs main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 @media(max-width:360px){#progress .progress-pr-card{padding:11px 9px}.progress-pr-name{font-size:12px}}
 
 
-/* ATHLETIX 7.13 — interface fluide + compagnon coach */
+/* ATHLETIX 7.14 — interface fluide + compagnon coach */
 :root{--ath-card-gap:9px}
 main{padding-top:14px;padding-bottom:24px}
 main section>h1{font-size:clamp(27px,7vw,34px);letter-spacing:-.8px;margin:5px 0 12px}
@@ -557,7 +535,7 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
 @media(max-width:390px){.ath-coach-buddy{right:7px;bottom:calc(75px + env(safe-area-inset-bottom));gap:5px}.ath-coach-face{width:42px;height:42px}.ath-coach-speech{max-width:190px;padding:8px 9px}}
 @media(prefers-reduced-motion:reduce){.home-mascot,.home-mascot svg,.ath-coach-face{animation:none}}
 
-/* ATHLETIX 7.13 — graphique de progression façon Liftoff */
+/* ATHLETIX 7.14 — graphique de progression façon Liftoff */
 #progressPanel-evolution .liftoff-chart-card{padding:19px!important;border:1px solid #55404e!important;background:radial-gradient(ellipse at 50% 0%,#4a2638 0%,#211923 48%,#17141b 100%)!important;overflow:hidden}
 .liftoff-chart-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.liftoff-chart-heading h2{font-size:23px!important;margin:4px 0 0!important;letter-spacing:-.7px}
 .chart-live-dot{font-size:9px;letter-spacing:1px;color:#ff9baa;background:#46202f;border:1px solid #754052;border-radius:20px;padding:7px 10px}
@@ -572,7 +550,7 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
 </style>
 </head>
 <body>
-<header class="app-header"><button class="menu-toggle" type="button" aria-label="Ouvrir le menu" onclick="toggleMainMenu()">☰</button><div class="brand"><span class="brand-mark" role="img" aria-label="Logo ATHLETIX"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 53 27 10h10l18 43H43L32 27 21 53Z" fill="#fff"/><path d="M23 39h18" stroke="#ff3038" stroke-width="5" stroke-linecap="round"/></svg></span> ATHLETIX <span class="version">7.13</span></div><div class="sub">TON ESPACE SPORTIF</div></header>
+<header class="app-header"><button class="menu-toggle" type="button" aria-label="Ouvrir le menu" onclick="toggleMainMenu()">☰</button><div class="brand"><span class="brand-mark" role="img" aria-label="Logo ATHLETIX"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 53 27 10h10l18 43H43L32 27 21 53Z" fill="#fff"/><path d="M23 39h18" stroke="#ff3038" stroke-width="5" stroke-linecap="round"/></svg></span> ATHLETIX <span class="version">7.14</span></div><div class="sub">TON ESPACE SPORTIF</div></header>
 <div id="mainMenuBackdrop" class="menu-backdrop hide" onclick="toggleMainMenu(false)"></div>
 <aside id="mainMenu" class="main-menu hide" aria-label="Menu principal">
  <div class="menu-heading">TON ESPACE</div>
@@ -585,7 +563,7 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
  <button type="button" class="menu-choice" onclick="toggleMainMenu(false);go('library')"><span>▤</span><span><b>Bibliothèque</b><small>Exercices et muscles</small></span></button>
  <button type="button" class="menu-choice" onclick="toggleMainMenu(false);go('progress')"><span>↗</span><span><b>Progression</b><small>Historique et statistiques</small></span></button>
  <button type="button" class="menu-choice" onclick="toggleMainMenu(false);go('bodymetrics')"><span>📏</span><span><b>Poids & taille</b><small>Mesures et évolution personnelle</small></span></button>
- <div class="menu-foot">ATHLETIX 7.13</div>
+ <div class="menu-foot">ATHLETIX 7.14</div>
 </aside>
 <main>
 <section id="home">
@@ -631,7 +609,7 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
  <div class="card"><h2>Historique des séances</h2><div id="sessionHistory" class="muted">Aucune séance terminée.</div></div>
 </section>
 <section id="library" class="hide">
- <div class="eyebrow">ATHLETIX 7.13 · EXERCICES & ANATOMIE</div><h1>Bibliothèque</h1>
+ <div class="eyebrow">ATHLETIX 7.14 · EXERCICES & ANATOMIE</div><h1>Bibliothèque</h1>
  <div class="card">
   <div class="lib-switch">
    <button id="libExercisesTab" class="active" onclick="setLibraryMode('exercises')">Exercices</button>
@@ -688,14 +666,12 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
  </div>
  <div class="progress-panel hide" id="progressPanel-anatomy">
   <div class="card muscle-card">
-   <div class="muscle-head"><h2>Carte anatomique</h2><span class="tag">Interactive</span></div>
-   <div class="muscle-tools"><div class="muscle-switch"><button id="frontBtn" class="active" onclick="setMuscleView('front')">Avant</button><button id="backBtn" onclick="setMuscleView('back')">Arrière</button></div><div class="muscle-switch"><button id="muscleActivityBtn" class="active" onclick="setMuscleMode('activity')">Activité</button><button id="muscleRecoveryBtn" onclick="setMuscleMode('recovery')">Récupération</button></div></div>
-   <div class="muscle-visual" id="muscleVisual"></div>
-   <div class="muscle-legend"><span><i class="muscle-dot" style="background:#55555d"></i>Aucun</span><span><i class="muscle-dot" style="background:#777780"></i>Léger</span><span><i class="muscle-dot" style="background:#a18bd5"></i>Modéré</span><span><i class="muscle-dot" style="background:#f0a04b"></i>Soutenu</span><span><i class="muscle-dot" style="background:#ff3942"></i>Très sollicité</span></div>
-   <p id="muscleModeNote" class="small" style="text-align:center;margin:8px 0 14px">Couleurs selon tes séries notées sur 28 jours.</p>
+   <div class="muscle-head"><h2>Muscles sollicités</h2><span class="tag">Suivi</span></div>
+   <div class="muscle-switch"><button id="muscleActivityBtn" class="active" onclick="setMuscleMode('activity')">28 jours</button><button id="muscleRecoveryBtn" onclick="setMuscleMode('recovery')">7 jours</button></div>
+   <p id="muscleModeNote" class="small">Répartition calculée à partir de tes séries enregistrées.</p>
    <div class="muscle-detail" id="muscleDetail"></div>
    <div id="muscleList" class="progress-table-target"></div>
-   <p class="small" style="margin:12px 0 0">Répartition basée sur tes séries enregistrées.</p>
+   <p class="small" style="margin:12px 0 0">Les valeurs sont estimées selon les muscles ciblés par chaque exercice.</p>
   </div>
  </div>
  <div class="progress-panel hide" id="progressPanel-records">
@@ -846,7 +822,7 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
  <div class="card"><div class="eyebrow">HISTORIQUE</div><h2>Activités récentes</h2><div id="hockeyHistory" class="hockey-history">Aucune activité hockey enregistrée.</div></div>
  <p class="small">Les conseils sont des repères généraux, pas un diagnostic ni un remplacement des consignes de ton entraîneur. En cas de douleur ou de fatigue inhabituelle, privilégie la récupération et demande conseil à un adulte ou à ton entraîneur.</p>
 </section>
-<footer>ATHLETIX 7.13 · Tes données restent sur ton appareil</footer>
+<footer>ATHLETIX 7.14 · Tes données restent sur ton appareil</footer>
 
 <div class="ath-coach-buddy" id="athletixCoachBuddy">
  <button class="ath-coach-face" type="button" aria-label="Conseil du coach ATHLETIX" onclick="athCoachNextTip()">
@@ -863,7 +839,7 @@ main section>h2,.section-heading h2{font-size:19px;letter-spacing:-.45px}
  <button class="tab" data-page="progress" onclick="go('progress')"><span class="tab-icon">↗</span><span>Progression</span></button>
  <button class="tab" data-page="coach" onclick="go('coach')"><span class="tab-icon">✦</span><span>Coach</span></button>
 </nav>
-<script src="calendar.js?v=7.13.1"></script>
+<script src="calendar.js?v=7.14.0"></script>
 <script>
 const DB='athletix30_data';
 let muscleView='front', selectedMuscle='chest';
@@ -1224,72 +1200,17 @@ function muscleLevel(score,maxScore=12){if(score<=0)return 0;const scale=Math.ma
 function muscleColor(level){return ['#55555d','#777780','#a18bd5','#f0a04b','#ff3942'][level]}
 function setMuscleMode(mode){muscleMode=mode;renderMuscles()}
 function muscleExerciseMatch(id,name){return muscleExerciseTargets(name).some(t=>t.id===id)}
-function setMuscleView(view){muscleView=view;const first=MUSCLES.find(m=>m.view===view||m.view==='both');if(!MUSCLES.some(m=>m.id===selectedMuscle&&(m.view===view||m.view==='both')))selectedMuscle=first.id;document.getElementById('frontBtn').classList.toggle('active',view==='front');document.getElementById('backBtn').classList.toggle('active',view==='back');renderMuscles()}
-function bodySvg(view,scores,overlayOnly=false){
-  const front=view==='front',maxScore=Math.max(12,...Object.values(scores||{}));
-  const anatomy=front?[
-   ['shoulders','<path d="M91 91 C96 79 108 77 119 83 C126 88 128 99 125 111 C119 121 105 124 95 116 C88 109 87 99 91 91Z"/><path d="M169 91 C164 79 152 77 141 83 C134 88 132 99 135 111 C141 121 155 124 165 116 C172 109 173 99 169 91Z"/>'],
-   ['chest','<path d="M99 115 C108 106 120 107 129 115 L128 146 C119 153 107 151 99 143 C94 135 94 123 99 115Z"/><path d="M161 115 C152 106 140 107 131 115 L132 146 C141 153 153 151 161 143 C166 135 166 123 161 115Z"/>'],
-   ['biceps','<path d="M83 125 C88 117 96 118 99 127 C99 140 94 157 89 169 C84 174 78 168 78 159 L79 139Z"/><path d="M177 125 C172 117 164 118 161 127 C161 140 166 157 171 169 C176 174 182 168 182 159 L181 139Z"/>'],
-   ['forearms','<path d="M72 178 C77 171 85 171 91 178 L86 224 C83 234 78 241 72 234 C67 222 66 198 72 178Z"/><path d="M188 178 C183 171 175 171 169 178 L174 224 C177 234 182 241 188 234 C193 222 194 198 188 178Z"/>'],
-   ['abs','<path d="M116 153 C121 156 126 155 130 154 C134 155 139 156 144 153 L143 215 C139 222 135 225 130 225 C125 225 121 222 117 215Z"/>'],
-   ['obliques','<path d="M99 151 C105 153 112 158 117 166 L114 207 C108 205 101 199 98 188 L95 166Z"/><path d="M161 151 C155 153 148 158 143 166 L146 207 C152 205 159 199 162 188 L165 166Z"/>'],
-   ['quads','<path d="M101 231 C108 225 118 225 127 231 C130 249 127 278 124 302 C120 315 111 319 103 309 C98 290 97 253 101 231Z"/><path d="M159 231 C152 225 142 225 133 231 C130 249 133 278 136 302 C140 315 149 319 157 309 C162 290 163 253 159 231Z"/>'],
-   ['adductors','<path d="M126 238 C130 246 129 273 126 297 C121 288 116 270 116 252 C118 245 121 240 126 238Z"/><path d="M134 238 C130 246 131 273 134 297 C139 288 144 270 144 252 C142 245 139 240 134 238Z"/>'],
-   ['tibialis','<path d="M103 318 C109 313 116 314 122 319 L118 380 C115 390 108 394 103 386 C100 367 100 338 103 318Z"/><path d="M157 318 C151 313 144 314 138 319 L142 380 C145 390 152 394 157 386 C160 367 160 338 157 318Z"/>']
-  ]:[
-   ['trapezius','<path d="M111 82 C117 89 123 94 130 97 C137 94 143 89 149 82 L161 111 L148 139 L130 154 L112 139 L99 111Z"/>'],
-   ['shoulders','<path d="M91 91 C97 80 108 78 119 84 L115 113 C105 122 94 119 89 108Z"/><path d="M169 91 C163 80 152 78 141 84 L145 113 C155 122 166 119 171 108Z"/>'],
-   ['triceps','<path d="M82 124 C88 117 96 119 99 128 C98 145 93 161 88 171 C82 174 77 168 78 157Z"/><path d="M178 124 C172 117 164 119 161 128 C162 145 167 161 172 171 C178 174 183 168 182 157Z"/>'],
-   ['forearms','<path d="M72 178 C77 171 85 171 91 178 L86 224 C83 234 78 241 72 234 C67 222 66 198 72 178Z"/><path d="M188 178 C183 171 175 171 169 178 L174 224 C177 234 182 241 188 234 C193 222 194 198 188 178Z"/>'],
-   ['lats','<path d="M101 125 C111 128 119 139 126 151 L123 209 C114 220 104 213 99 195 L94 153Z"/><path d="M159 125 C149 128 141 139 134 151 L137 209 C146 220 156 213 161 195 L166 153Z"/>'],
-   ['lowerback','<path d="M124 151 C127 155 133 155 136 151 L143 211 C139 220 135 226 130 230 C125 226 121 220 117 211Z"/>'],
-   ['glutes','<path d="M101 222 C109 216 119 216 128 224 L127 254 C122 266 111 270 102 259 C97 248 97 233 101 222Z"/><path d="M159 222 C151 216 141 216 132 224 L133 254 C138 266 149 270 158 259 C163 248 163 233 159 222Z"/>'],
-   ['hamstrings','<path d="M102 264 C110 260 119 262 127 267 L124 310 C119 320 110 322 104 313 C100 298 99 279 102 264Z"/><path d="M158 264 C150 260 141 262 133 267 L136 310 C141 320 150 322 156 313 C160 298 161 279 158 264Z"/>'],
-   ['calves','<path d="M103 318 C109 313 116 315 122 322 C122 341 119 363 116 378 C112 388 105 389 102 379 C99 358 100 336 103 318Z"/><path d="M157 318 C151 313 144 315 138 322 C138 341 141 363 144 378 C148 388 155 389 158 379 C161 358 160 336 157 318Z"/>']
-  ];
-
-  const silhouette='<defs>'+
-   '<linearGradient id="skinBase" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9b6bd"/><stop offset=".35" stop-color="#777780"/><stop offset="1" stop-color="#34343c"/></linearGradient>'+
-   '<linearGradient id="bodyShade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".2"/><stop offset=".52" stop-color="#fff" stop-opacity=".015"/><stop offset="1" stop-color="#09090b" stop-opacity=".34"/></linearGradient>'+
-   '</defs>'+
-   '<g fill="url(#skinBase)" stroke="#bcb8c0" stroke-width="1.25" stroke-linejoin="round">'+
-   '<path d="M116 9 C121 3 139 3 144 9 C151 17 150 30 146 40 C143 51 138 59 130 61 C122 59 117 51 114 40 C110 29 109 17 116 9Z"/>'+
-   '<path d="M115 27 C109 24 106 29 108 36 C109 41 113 43 116 40 M145 27 C151 24 154 29 152 36 C151 41 147 43 144 40"/>'+
-   '<path d="M119 57 L118 73 C107 75 96 80 86 88 C76 97 72 112 68 129 L57 164 C53 178 61 188 73 190 L82 190 L92 151 L94 183 L91 218 C90 230 94 240 99 247 L98 303 C97 317 101 326 107 332 L104 382 C103 394 110 403 118 402 C126 401 128 393 129 382 L130 333 L131 382 C132 393 134 401 142 402 C150 403 157 394 156 382 L153 332 C159 326 163 317 162 303 L161 247 C166 240 170 230 169 218 L166 183 L168 151 L178 190 L187 190 C199 188 207 178 203 164 L192 129 C188 112 184 97 174 88 C164 80 153 75 142 73 L141 57 C137 62 134 65 130 65 C126 65 123 62 119 57Z"/>'+
-   '</g>'+
-   '<path d="M107 84 Q130 75 153 84 C163 96 164 112 160 128 L153 151 Q146 161 130 165 Q114 161 107 151 L100 128 C96 112 97 96 107 84Z" fill="url(#bodyShade)"/>'+
-   '<g fill="none" stroke="#e9e7eb" stroke-opacity=".5" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round">'+
-   (front?
-    '<path d="M119 61 Q130 68 141 61 M109 84 Q130 91 151 84 M99 111 Q113 103 128 111 M132 111 Q147 103 161 111 M130 112 L130 151 M117 154 Q130 160 143 154 M111 164 Q118 173 119 190 M149 164 Q142 173 141 190 M118 180 Q130 184 142 180 M118 198 Q130 202 142 198 M119 216 Q130 220 141 216 M99 228 Q113 235 127 230 M133 230 Q147 235 161 228 M103 249 Q115 256 126 250 M134 250 Q145 256 157 249 M104 276 Q115 281 125 276 M135 276 Q145 281 156 276 M107 312 Q115 317 123 313 M137 313 Q145 317 153 312 M107 333 Q115 339 122 334 M138 334 Q145 339 153 333 M112 382 Q120 387 129 382 M131 382 Q140 387 148 382"/>' :
-    '<path d="M119 61 Q130 68 141 61 M109 84 Q130 91 151 84 M130 94 L130 151 M101 111 Q114 120 125 136 M159 111 Q146 120 135 136 M105 145 Q115 157 123 176 M155 145 Q145 157 137 176 M118 164 Q130 171 142 164 M105 222 Q130 233 155 222 M102 248 Q114 256 127 251 M133 251 Q146 256 158 248 M103 278 Q114 284 125 279 M135 279 Q146 284 157 278 M107 312 Q115 317 123 313 M137 313 Q145 317 153 312 M107 333 Q115 339 122 334 M138 334 Q145 339 153 333 M112 382 Q120 387 129 382 M131 382 Q140 387 148 382"/>')+
-   '</g>'+
-   '<g fill="none" stroke="#25252b" stroke-opacity=".32" stroke-width="1.5" stroke-linecap="round">'+
-   (front?'<path d="M95 116 Q91 146 97 168 M165 116 Q169 146 163 168 M110 230 Q108 260 111 292 M150 230 Q152 260 149 292"/>':'<path d="M96 116 Q91 145 98 174 M164 116 Q169 145 162 174 M110 264 Q108 286 111 306 M150 264 Q152 286 149 306"/>')+
-   '</g>';
-  const overlays=anatomy.map(([id,paths])=>{const level=muscleLevel(scores[id]||0,maxScore),name=MUSCLES.find(m=>m.id===id).name;return paths.replace(/<path /g,'<path tabindex="0" role="button" aria-label="'+name+'" data-muscle="'+id+'" class="muscle-zone '+(selectedMuscle===id?'selected':'')+'" onclick="selectMuscle(\''+id+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \')selectMuscle(\''+id+'\')" fill="'+muscleColor(level)+'" ') }).join('');
-  const details='<g fill="none" stroke="#f4f4f5" stroke-opacity=".34" stroke-width="1" stroke-linecap="round">'+
-   (front?
-    '<path d="M130 98 L130 151 M130 157 L130 218 M130 234 L130 305 M130 321 L130 383 M101 119 Q113 126 127 120 M133 120 Q147 126 159 119 M118 163 Q130 168 142 163 M118 180 Q130 184 142 180 M118 197 Q130 201 142 197 M118 212 Q130 216 142 212 M104 245 Q115 252 126 247 M134 247 Q145 252 156 245 M107 273 Q116 278 125 273 M135 273 Q144 278 153 273 M108 342 Q114 346 119 341 M141 341 Q146 346 152 342"/>':
-    '<path d="M130 96 L130 151 M130 164 L130 224 M130 268 L130 311 M130 323 L130 380 M104 111 Q117 119 126 127 M134 127 Q143 119 156 111 M105 145 Q115 158 123 177 M155 145 Q145 158 137 177 M106 231 Q116 239 126 250 M134 250 Q144 239 154 231 M108 282 Q117 289 124 300 M136 300 Q143 289 152 282 M108 341 Q114 350 118 365 M142 365 Q146 350 152 341"/>')+
-   '</g>';
-  if(overlayOnly)return '<svg class="body-svg muscle-overlay-part" viewBox="0 0 260 425" aria-hidden="false">'+overlays+'</svg>';
-  return '<svg class="body-svg" viewBox="0 0 260 425" role="img" aria-label="Carte musculaire anatomique '+(front?'vue avant':'vue arrière')+'">'+silhouette+'<g>'+overlays+'</g>'+details+'</svg>';
- }
 function renderMuscles(){
- const visual=document.getElementById('muscleVisual');if(!visual)return;
+ const list=document.getElementById('muscleList');if(!list)return;
  const mode=muscleMode||'activity',days=mode==='recovery'?7:28,scores=muscleScores(days);
- visual.innerHTML=bodySvg(muscleView,scores);
  const modeNote=document.getElementById('muscleModeNote');
- if(modeNote)modeNote.textContent=mode==='recovery'?'Travail enregistré sur les 7 derniers jours.':'Travail enregistré sur les 28 derniers jours. Les couleurs suivent les muscles ciblés par tes exercices et le nombre de séries.';
+ if(modeNote)modeNote.textContent=mode==='recovery'?'Activités enregistrées sur les 7 derniers jours.':'Activités enregistrées sur les 28 derniers jours.';
  document.getElementById('muscleActivityBtn')?.classList.toggle('active',mode==='activity');
  document.getElementById('muscleRecoveryBtn')?.classList.toggle('active',mode==='recovery');
- document.getElementById('frontBtn')?.classList.toggle('active',muscleView==='front');
- document.getElementById('backBtn')?.classList.toggle('active',muscleView==='back');
  const ranked=[...MUSCLES].sort((a,b)=>(scores[b.id]||0)-(scores[a.id]||0)||a.name.localeCompare(b.name));
  const maxScore=Math.max(12,...Object.values(scores)),muscle=MUSCLES.find(m=>m.id===selectedMuscle)||MUSCLES[0],score=scores[muscle.id]||0;
  const names=['Aucun travail noté','Travail léger','Travail modéré','Travail soutenu','Muscle le plus sollicité'];
- document.getElementById('muscleList').innerHTML='<table class="progress-info-table"><thead><tr><th>Muscle</th><th>Séries pondérées</th><th></th></tr></thead><tbody>'+ranked.map((m,i)=>{
+ list.innerHTML='<table class="progress-info-table"><thead><tr><th>Muscle</th><th>Séries pondérées</th><th></th></tr></thead><tbody>'+ranked.map((m,i)=>{
   const value=scores[m.id]||0,active=selectedMuscle===m.id;
   return '<tr><th><span class="muscle-dot" style="background:'+muscleColor(muscleLevel(value,maxScore))+';margin-right:6px"></span>'+(i+1)+'. '+m.name+'</th><td>'+(value?Math.round(value*10)/10:'—')+'</td><td><button class="secondary" onclick="selectMuscle('+JSON.stringify(m.id)+')">'+(active?'Sélectionné':'Détails')+'</button></td></tr>';
  }).join('')+'</tbody></table>';
@@ -1301,7 +1222,7 @@ function renderMuscles(){
 }
 function scoreMax(value,scores){const max=Math.max(1,...Object.values(scores));return value?Math.max(5,value/max*100):0}
 
-function selectMuscle(id){selectedMuscle=id;const muscle=MUSCLES.find(m=>m.id===id);if(muscle&&muscle.view!=='both'&&muscle.view!==muscleView){muscleView=muscle.view;document.getElementById('frontBtn').classList.toggle('active',muscleView==='front');document.getElementById('backBtn').classList.toggle('active',muscleView==='back')}renderMuscles()}
+function selectMuscle(id){selectedMuscle=id;renderMuscles()}
 
 
 let libraryData=null,exerciseLibrary=[],libraryReady=false,libraryMode='exercises',libraryPlace='all',selectedLibraryMuscle='chest',selectedExerciseId=null,libraryLimit=18;
@@ -1309,7 +1230,7 @@ const LIB_MUSCLE_TO_APP={chest:'chest',shoulders:'shoulders',biceps:'biceps',tri
 const LIBRARY_MUSCLES=MUSCLES;
 const APP_TO_LIBRARY_MUSCLE={chest:'chest',shoulders:'shoulders',biceps:'biceps',triceps:'triceps',forearms:'forearms',lats:'lats',trapezius:'traps',lowerback:'lower_back',abs:'core',obliques:'obliques',glutes:'glutes',quads:'quads',hamstrings:'hamstrings',calves:'calves',tibialis:'tibialis',adductors:'adductors'};
 function loadExerciseLibrary(){
- fetch('./exercise-library.json?v=7.13.1').then(r=>{if(!r.ok)throw new Error('Bibliothèque indisponible');return r.json()}).then(json=>{
+ fetch('./exercise-library.json?v=7.14.0').then(r=>{if(!r.ok)throw new Error('Bibliothèque indisponible');return r.json()}).then(json=>{
   libraryData=json;exerciseLibrary=Array.isArray(json.exercises)?json.exercises:[];libraryReady=true;
   const filter=document.getElementById('libMuscleFilter');
   if(filter&&filter.options.length===1)LIBRARY_MUSCLES.forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=m.name;filter.appendChild(o)});
@@ -1813,7 +1734,7 @@ athletixInstallButton?.addEventListener('click',async()=>{
 if('serviceWorker'in navigator){
  let athletixRefreshing=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(athletixRefreshing)return;athletixRefreshing=true;window.location.reload()});
- window.addEventListener('load',async()=>{try{athletixSWRegistration=await navigator.serviceWorker.register('./sw.js?v=7.13.1',{updateViaCache:'none'});await athletixSWRegistration.update();checkSessionReminders()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
+ window.addEventListener('load',async()=>{try{athletixSWRegistration=await navigator.serviceWorker.register('./sw.js?v=7.14.0',{updateViaCache:'none'});await athletixSWRegistration.update();checkSessionReminders()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
 }
 
 const athCoachTips=[
@@ -1831,5 +1752,5 @@ resetCalendarForm();
 render();
 startSessionReminderChecks();
 </script>
-<script src="run.js?v=7.13.1"></script>
+<script src="run.js?v=7.14.0"></script>
 </body></html>
