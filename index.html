@@ -7,7 +7,7 @@
 <meta name="application-name" content="ATHLETIX 6.3">
 <link rel="manifest" href="manifest.webmanifest?v=6.3">
 <link rel="icon" href="athletix-37.svg?v=445" type="image/svg+xml">
-<title>ATHLETIX 6.2</title>
+<title>ATHLETIX 6.3</title>
 <style>
 :root{color-scheme:dark;--bg:#09090b;--panel:#151518;--panel2:#202024;--line:#333338;--text:#f5f5f6;--muted:#a1a1aa;--mint:#ff3038;--blue:#ff777d;--orange:#ff9b72;--red:#ff4b52}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:0 0 calc(82px + env(safe-area-inset-bottom))}
@@ -237,7 +237,7 @@ button:not(.ghost):not(.secondary):active{transform:translateY(1px)}
 @media(max-width:380px){.app-header .sub{display:none}.run-kpi b{font-size:16px}}
 
 
-/* ATHLETIX 6.2 — interface simplifiée */
+/* ATHLETIX 6.3 — interface simplifiée */
 .tabs{grid-template-columns:repeat(5,minmax(0,1fr));}
 @media(max-width:390px){.tabs{grid-template-columns:repeat(5,minmax(0,1fr));}.tab{font-size:9px;padding:8px 2px}}
 .menu-heading{margin:22px 8px 10px}
@@ -255,7 +255,7 @@ button{padding:10px 12px;border-radius:10px;font-size:12px;box-shadow:none}
 @media(min-width:600px){main{padding-top:20px}}
 
 
-/* ATHLETIX 6.2 — module hockey */
+/* ATHLETIX 6.3 — module hockey */
 .hockey-coach-card{border-color:#663039;background:radial-gradient(ellipse at 100% 0%,#4a171e55,transparent 55%),linear-gradient(145deg,#211316,#131315)}
 .hockey-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.hockey-coach-card h2{margin:13px 0 7px}.hockey-drill{margin-top:12px;padding:12px;border:1px solid #443036;border-radius:12px;background:#100f12}.hockey-drill b{display:block;color:#ff858a;font-size:11px;margin-bottom:5px}.hockey-drill p{font-size:11px;color:#c5c2c6;line-height:1.5;margin:0}.hockey-kpis{margin:10px 0}.hockey-kpis .stat{min-height:91px}.hockey-kpis .stat strong{font-size:22px}.hockey-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.hockey-domain-list{display:grid;gap:12px}.hockey-domain{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center}.hockey-domain b{font-size:11px}.hockey-domain span{font-size:10px;color:#999}.hockey-domain .bar{grid-column:1/-1;height:6px}.hockey-domain .bar i{background:linear-gradient(90deg,#ff3038,#ff858a)}.hockey-history .item{padding:10px 0}.hockey-history .item b{font-size:12px}.hockey-history .muted{font-size:10px}
 
@@ -282,7 +282,7 @@ button{padding:10px 12px;border-radius:10px;font-size:12px;box-shadow:none}
  <div class="menu-heading">OUTILS</div>
  <button type="button" class="menu-choice" onclick="toggleMainMenu(false);go('library')"><span>▤</span><span><b>Bibliothèque</b><small>Exercices et muscles</small></span></button>
  <button type="button" class="menu-choice" onclick="toggleMainMenu(false);go('progress')"><span>↗</span><span><b>Progression</b><small>Historique et statistiques</small></span></button>
- <div class="menu-foot">ATHLETIX 6.2</div>
+ <div class="menu-foot">ATHLETIX 6.3</div>
 </aside>
 <main>
 <section id="home">
@@ -342,7 +342,7 @@ button{padding:10px 12px;border-radius:10px;font-size:12px;box-shadow:none}
  <div class="card"><h2>Historique des séances</h2><div id="sessionHistory" class="muted">Aucune séance terminée.</div></div>
 </section>
 <section id="library" class="hide">
- <div class="eyebrow">ATHLETIX 6.2 · EXERCICES & ANATOMIE</div><h1>Bibliothèque</h1>
+ <div class="eyebrow">ATHLETIX 6.3 · EXERCICES & ANATOMIE</div><h1>Bibliothèque</h1>
  <div class="card">
   <div class="lib-switch">
    <button id="libExercisesTab" class="active" onclick="setLibraryMode('exercises')">Exercices</button>
@@ -513,7 +513,7 @@ button{padding:10px 12px;border-radius:10px;font-size:12px;box-shadow:none}
  <div class="card"><div class="eyebrow">HISTORIQUE</div><h2>Activités récentes</h2><div id="hockeyHistory" class="hockey-history">Aucune activité hockey enregistrée.</div></div>
  <p class="small">Les conseils sont des repères généraux, pas un diagnostic ni un remplacement des consignes de ton entraîneur. En cas de douleur ou de fatigue inhabituelle, privilégie la récupération et demande conseil à un adulte ou à ton entraîneur.</p>
 </section>
-<footer>ATHLETIX 6.2 · Tes données restent sur ton appareil</footer>
+<footer>ATHLETIX 6.3 · Tes données restent sur ton appareil</footer>
 </main>
 <nav class="tabs">
  <button class="tab active" data-page="home" onclick="go('home')">⌂<br>Accueil</button>
@@ -522,7 +522,7 @@ button{padding:10px 12px;border-radius:10px;font-size:12px;box-shadow:none}
  <button class="tab" data-page="calendar" onclick="go('calendar')">▦<br>Agenda</button>
  <button class="tab" data-page="coach" onclick="go('coach')">✦<br>Coach</button>
 </nav>
-<script src="calendar.js?v=6.2"></script>
+<script src="calendar.js?v=6.3"></script>
 <script>
 const DB='athletix30_data';
 let muscleView='front', selectedMuscle='chest';
@@ -898,7 +898,7 @@ const LIB_MUSCLE_TO_APP={chest:'chest',shoulders:'shoulders',biceps:'biceps',tri
 const LIBRARY_MUSCLES=MUSCLES;
 const APP_TO_LIBRARY_MUSCLE={chest:'chest',shoulders:'shoulders',biceps:'biceps',triceps:'triceps',forearms:'forearms',lats:'lats',trapezius:'traps',lowerback:'lower_back',abs:'core',obliques:'obliques',glutes:'glutes',quads:'quads',hamstrings:'hamstrings',calves:'calves',tibialis:'tibialis',adductors:'adductors'};
 function loadExerciseLibrary(){
- fetch('./exercise-library.json?v=6.2').then(r=>{if(!r.ok)throw new Error('Bibliothèque indisponible');return r.json()}).then(json=>{
+ fetch('./exercise-library.json?v=6.3').then(r=>{if(!r.ok)throw new Error('Bibliothèque indisponible');return r.json()}).then(json=>{
   libraryData=json;exerciseLibrary=Array.isArray(json.exercises)?json.exercises:[];libraryReady=true;
   const filter=document.getElementById('libMuscleFilter');
   if(filter&&filter.options.length===1)LIBRARY_MUSCLES.forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=m.name;filter.appendChild(o)});
@@ -1187,7 +1187,7 @@ function renderPersonalBestReperes(entries){
   const best=g.records.slice().sort((a,b)=>(b.load-a.load)||(b.reps-a.reps))[0];
   return {name:g.name,...best};
  }).sort((a,b)=>a.name.localeCompare(b.name,'fr'));
- target.innerHTML=rows.length?rows.map((r,i)=>'<button type="button" class="personal-best" onclick="openPersonalBest('+JSON.stringify(r.name).replace(/</g,'\\u003c')+')" aria-label="Voir le graphique du record de '+esc(r.name)+'"><span class="personal-best-label">RECORD PERSONNEL</span><b>'+(r.load>0?esc(String(r.load))+' kg':'Poids non noté')+'</b><span>'+esc(r.name)+'</span><span>'+r.reps+' répétition(s) · '+esc(r.date)+'</span><span class="personal-best-open">Voir l’évolution ↗</span></button>').join(''):'<div class="muted">Tes records apparaîtront après quelques séries enregistrées.</div>';
+ target.innerHTML=rows.length?rows.map((r,i)=>'<button type="button" class="personal-best" onclick="openPersonalBest('+JSON.stringify(r.name).replace(/</g,'\\u003c').replace(/\"/g,'&quot;')+')" aria-label="Voir le graphique du record de '+esc(r.name)+'"><span class="personal-best-label">RECORD PERSONNEL</span><b>'+(r.load>0?esc(String(r.load))+' kg':'Poids non noté')+'</b><span>'+esc(r.name)+'</span><span>'+r.reps+' répétition(s) · '+esc(r.date)+'</span><span class="personal-best-open">Voir l’évolution ↗</span></button>').join(''):'<div class="muted">Tes records apparaîtront après quelques séries enregistrées.</div>';
 }
 function openPersonalBest(name){
  const entries=(data.entries||[]).filter(e=>String(e.exercise||'').trim().toLowerCase()===String(name||'').trim().toLowerCase()).slice().sort((a,b)=>String(a.iso||a.date).localeCompare(String(b.iso||b.date)));
@@ -1345,12 +1345,12 @@ function startSessionReminderChecks(){
 if('serviceWorker'in navigator){
  let athletixRefreshing=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(athletixRefreshing)return;athletixRefreshing=true;window.location.reload()});
- window.addEventListener('load',async()=>{try{athletixSWRegistration=await navigator.serviceWorker.register('./sw.js?v=6.2',{updateViaCache:'none'});await athletixSWRegistration.update();checkSessionReminders()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
+ window.addEventListener('load',async()=>{try{athletixSWRegistration=await navigator.serviceWorker.register('./sw.js?v=6.3',{updateViaCache:'none'});await athletixSWRegistration.update();checkSessionReminders()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
 }
 loadExerciseLibrary();
 resetCalendarForm();
 render();
 startSessionReminderChecks();
 </script>
-<script src="run.js?v=6.2"></script>
+<script src="run.js?v=6.3"></script>
 </body></html>
