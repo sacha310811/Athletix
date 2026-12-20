@@ -304,6 +304,7 @@ input,select,textarea{background:#11111b;border:1px solid #45445b;border-radius:
 .guided-workout{background:#211c32;border-color:#51466e}.guided-rest{background:#171522;border-color:#51466e}
 #program .card,#workout .card,#coach .card,#calendar .card,#hockey .card,#running .card,#library .card{border-radius:16px}
 footer{color:#85849a}
+body.page-no-tabs{padding-bottom:env(safe-area-inset-bottom)}
 @media(min-width:600px){main{padding:20px 20px 32px}.hero{padding:22px}.card{padding:17px}}
 </style>
 </head>
@@ -558,7 +559,7 @@ footer{color:#85849a}
  <button class="tab" data-page="program" onclick="go('program')"><span class="tab-icon">▤</span><span>Programme</span></button>
  <button class="tab tab-main" data-page="workout" onclick="go('workout')"><span class="tab-icon">＋</span><span>Séance</span></button>
  <button class="tab" data-page="progress" onclick="go('progress')"><span class="tab-icon">↗</span><span>Progression</span></button>
- <button class="tab" data-page="more" onclick="toggleMainMenu()"><span class="tab-icon">•••</span><span>Plus</span></button>
+ <button class="tab" data-page="coach" onclick="go('coach')"><span class="tab-icon">✦</span><span>Coach</span></button>
 </nav>
 <script src="calendar.js?v=7.0"></script>
 <script>
@@ -584,7 +585,7 @@ function toggleMainMenu(force){
  backdrop.classList.toggle('hide',!open);
  document.body.style.overflow=open?'hidden':'';
 }
-function go(id){document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hide',s.id!==id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===id));const runningMode=id==='running';document.querySelector('.tabs')?.classList.toggle('hide',runningMode);document.getElementById('menuStrength')?.classList.toggle('active',!runningMode&&id!=='hockey');document.getElementById('menuRunning')?.classList.toggle('active',runningMode);document.getElementById('menuHockey')?.classList.toggle('active',id==='hockey');render();if(id==='library')renderLibrary();if(runningMode)renderRun?.();if(id==='hockey')renderHockey()}
+function go(id){document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hide',s.id!==id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===id));const runningMode=id==='running',hockeyMode=id==='hockey',hideBottomNav=runningMode||hockeyMode;document.querySelector('.tabs')?.classList.toggle('hide',hideBottomNav);document.body.classList.toggle('page-no-tabs',hideBottomNav);document.getElementById('menuStrength')?.classList.toggle('active',!runningMode&&!hockeyMode);document.getElementById('menuRunning')?.classList.toggle('active',runningMode);document.getElementById('menuHockey')?.classList.toggle('active',hockeyMode);render();if(id==='library')renderLibrary();if(runningMode)renderRun?.();if(hockeyMode)renderHockey()}
 let guided=null,guidedTimerHandle=null,guidedSeconds=60,sessionClockHandle=null;
 function beginPlanned(name){document.getElementById('sessionType').value=name;go('workout');startGuidedSession(name)}
 function startGuidedSession(name){
