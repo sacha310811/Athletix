@@ -970,7 +970,7 @@ function bodySvg(view,scores,overlayOnly=false){
     '<path d="M119 61 Q130 67 141 61 M111 82 Q130 88 149 82 M99 111 Q113 103 128 111 M132 111 Q147 103 161 111 M130 112 L130 151 M117 154 Q130 159 143 154 M111 226 Q130 232 149 226 M98 306 Q130 316 162 306 M107 330 Q130 336 153 330 M115 382 Q122 386 129 382 M131 382 Q138 386 145 382"/>':
     '<path d="M119 61 Q130 67 141 61 M111 82 Q130 88 149 82 M130 94 L130 151 M105 120 Q115 131 122 149 M155 120 Q145 131 138 149 M118 163 Q130 170 142 163 M104 222 Q130 232 156 222 M98 306 Q130 316 162 306 M107 330 Q130 336 153 330"/>')+
    '</g>';
-  const overlays=anatomy.map(([id,paths])=>{const level=muscleLevel(scores[id]||0),name=MUSCLES.find(m=>m.id===id).name;return paths.replace(/<path /g,'<path tabindex="0" role="button" aria-label="'+name+'" data-muscle="'+id+'" class="muscle-zone '+(selectedMuscle===id?'selected':'')+'" onclick="selectMuscle(\\''+id+'\\')" onkeydown="if(event.key===\\'Enter\\'||event.key===\\' \\')selectMuscle(\\''+id+'\\')" fill="'+muscleColor(level)+'" ') }).join('');
+  const overlays=anatomy.map(([id,paths])=>{const level=muscleLevel(scores[id]||0),name=MUSCLES.find(m=>m.id===id).name;return paths.replace(/<path /g,'<path tabindex="0" role="button" aria-label="'+name+'" data-muscle="'+id+'" class="muscle-zone '+(selectedMuscle===id?'selected':'')+'" onclick="selectMuscle(\''+id+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \')selectMuscle(\''+id+'\')" fill="'+muscleColor(level)+'" ') }).join('');
   const details='<g fill="none" stroke="#f4f4f5" stroke-opacity=".34" stroke-width="1" stroke-linecap="round">'+
    (front?
     '<path d="M130 98 L130 151 M130 157 L130 218 M130 234 L130 305 M130 321 L130 383 M101 119 Q113 126 127 120 M133 120 Q147 126 159 119 M118 163 Q130 168 142 163 M118 180 Q130 184 142 180 M118 197 Q130 201 142 197 M118 212 Q130 216 142 212 M104 245 Q115 252 126 247 M134 247 Q145 252 156 245 M107 273 Q116 278 125 273 M135 273 Q144 278 153 273 M108 342 Q114 346 119 341 M141 341 Q146 346 152 342"/>':
@@ -980,7 +980,7 @@ function bodySvg(view,scores,overlayOnly=false){
   return '<svg class="body-svg" viewBox="0 0 260 425" role="img" aria-label="Carte musculaire anatomique '+(front?'vue avant':'vue arrière')+'">'+silhouette+'<g>'+overlays+'</g>'+details+'</svg>';
  }
 function renderMuscles(){
- const scores=muscleScores(),visual=document.getElementById('muscleVisual');if(!visual)return;
+ const visual=document.getElementById('muscleVisual');if(!visual)return;
  const mode=muscleMode||'activity',days=mode==='recovery'?7:28,scores=muscleScores(days);
  visual.innerHTML=bodySvg(muscleView,scores);
  const modeNote=document.getElementById('muscleModeNote');
