@@ -306,6 +306,20 @@ input,select,textarea{background:#11111b;border:1px solid #45445b;border-radius:
 footer{color:#85849a}
 body.page-no-tabs{padding-bottom:env(safe-area-inset-bottom)}
 @media(min-width:600px){main{padding:20px 20px 32px}.hero{padding:22px}.card{padding:17px}}
+
+/* ATHLETIX 7.2 — navigation course et PR */
+.run-subnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:5px;margin:14px 0 13px;background:#141420;border:1px solid #343444;border-radius:15px}
+.run-subnav button{min-width:0;padding:10px 5px;background:transparent;color:#aaa8bc;border:1px solid transparent;border-radius:11px;font-size:10px;box-shadow:none}
+.run-subnav button.active{background:#29243d;color:#e3ddff;border-color:#51466e}
+.run-tab-panel{animation:runFadeIn .18s ease}
+@keyframes runFadeIn{from{opacity:.6;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+.run-pr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.run-pr{padding:13px;border:1px solid #3b394d;border-radius:13px;background:#11111b}
+.run-pr b{display:block;font-size:21px;color:#ff858b;line-height:1.2}
+.run-pr span{display:block;margin-top:5px;color:#aaa8bc;font-size:10px}
+.run-goal-history-item{padding:10px 0;border-top:1px solid #343444;font-size:12px}
+.run-goal-history-item:first-child{border-top:0}
+@media(max-width:360px){.run-subnav button{font-size:9px;padding:9px 3px}}
 </style>
 </head>
 <body>
@@ -446,76 +460,81 @@ body.page-no-tabs{padding-bottom:env(safe-area-inset-bottom)}
 
 <section id="running" class="hide">
  <div class="eyebrow">ATHLETIX · COURSE À PIED</div>
- <h1>Préparation 10 km</h1>
- <p class="muted">Un programme progressif, à adapter à ton expérience et à tes entraînements de hockey. L'objectif est de construire de l'endurance sans accumuler la fatigue.</p>
- <div class="run-hero">
-  <div class="eyebrow">TON OBJECTIF ACTUEL</div>
-  <h2 id="runGoalTitle">Finir mon premier 10 km</h2>
-  <p id="runGoalStatus" class="muted">Choisis une date cible pour organiser ta préparation.</p>
-  <div class="run-kpis">
-   <div class="run-kpi"><b id="runDistanceTotal">0 km</b><span>DISTANCE ENREGISTRÉE</span></div>
-   <div class="run-kpi"><b id="runSessionCount">0</b><span>SORTIES</span></div>
-   <div class="run-kpi"><b id="runAvgPace">—</b><span>ALLURE MOYENNE</span></div>
+ <h1>Mon espace course</h1>
+ <p class="muted">Ton programme, tes sorties et tes objectifs réunis au même endroit.</p>
+ <div class="run-subnav" role="tablist" aria-label="Espaces course">
+  <button type="button" class="active" data-run-tab="plan" onclick="runShowTab('plan')">Programme</button>
+  <button type="button" data-run-tab="record" onclick="runShowTab('record')">Enregistrer</button>
+  <button type="button" data-run-tab="goals" onclick="runShowTab('goals')">Objectifs & PR</button>
+ </div>
+ <div id="runTabPlan" class="run-tab-panel">
+  <div class="run-hero">
+   <div class="eyebrow">TON PROGRAMME ACTUEL</div>
+   <h2>Programme de course · 8 semaines</h2>
+   <p class="muted">Un programme consacré à la course à pied : endurance, changements de rythme et récupération. Il reste adaptable à tes entraînements de hockey.</p>
+   <div class="notice" style="margin:10px 0"><b>Ton avancement</b><div id="runPhaseLabel">Jusqu’au 28 février 2027</div><small id="runWeekStatus">Semaine 1 sur 8</small></div>
+   <div id="runPlan"></div>
   </div>
-  <div class="run-form-grid">
-   <div><label for="runTargetDate">Date de la course</label><input id="runTargetDate" type="date"></div>
-   <div><label for="runTargetName">Nom de l'objectif</label><input id="runTargetName" maxlength="60" value="Finir mon premier 10 km"></div>
+  <div class="card run-settings">
+   <div class="eyebrow">TON ORGANISATION</div><h2>Planning de course</h2>
+   <p class="muted">Choisis les jours où tu souhaites courir. Tu peux modifier ce planning à tout moment. La musculation reste dans son propre programme.</p>
+   <label for="runTuesday">Mardi · choix de séance</label><select id="runTuesday" onchange="saveRunSchedule()"><option value="run">Course</option><option value="rest">Repos</option></select>
+   <div id="runWednesdayWrap"><label for="runWednesday">Mercredi · disponible jusqu’au 28 février</label><select id="runWednesday" onchange="saveRunSchedule()"><option value="run">Course</option><option value="rest">Repos</option></select></div>
+   <label for="runThursday">Jeudi · choix de séance</label><select id="runThursday" onchange="saveRunSchedule()"><option value="run">Course</option><option value="rest">Repos</option></select>
+   <div id="runCoachSchedule" class="notice" style="margin-top:12px" aria-live="polite"></div>
+   <div class="run-form-grid" style="margin-top:12px">
+    <div><label for="runReminderTime">Heure du rappel course</label><input id="runReminderTime" type="time" value="08:00" onchange="updateRunReminderTime()"></div>
+    <div style="display:flex;align-items:end"><button type="button" id="runReminderButton" onclick="toggleRunReminders()" style="width:100%">Activer les rappels course</button></div>
+   </div>
+   <p id="runReminderStatus" class="small" aria-live="polite">Les rappels course sont désactivés.</p>
+   <p class="small">Les rappels sont vérifiés lorsque l’application est ouverte ou active. Ils ne sont pas garantis si elle est complètement fermée.</p>
   </div>
-  <button type="button" style="margin-top:12px;width:100%" onclick="saveRunGoal()">Enregistrer mon objectif</button>
- </div>
- <div id="runGoalTransition" class="card hide">
-  <div class="eyebrow">OBJECTIF ARRIVÉ À ÉCHÉANCE</div><h2>Place au prochain défi !</h2>
-  <p class="muted">Ta date cible est passée. Fais ton bilan et choisis un nouvel objectif. Ton ancien objectif restera dans ton historique.</p>
-  <button type="button" onclick="startNewRunGoal()">Créer un nouvel objectif</button>
- </div>
- <div class="card run-settings">
-  <div class="eyebrow">TON ORGANISATION · 7.0</div><h2>Organisation de la course</h2>
-  <p class="muted">Choisis tes jours de course. Ce planning concerne uniquement la course à pied ; la musculation reste dans son propre programme.</p>
-  <div class="notice" style="margin:10px 0"><b>Calendrier évolutif</b><div id="runPhaseLabel">Jusqu’au 28 février 2027</div><small id="runWeekStatus">Semaine 1 sur 8</small></div>
-  <label for="runTuesday">Mardi · choix de séance</label><select id="runTuesday" onchange="saveRunSchedule()"><option value="run">Course</option><option value="rest">Repos</option></select>
-  <div id="runWednesdayWrap"><label for="runWednesday">Mercredi · disponible jusqu’au 28 février</label><select id="runWednesday" onchange="saveRunSchedule()"><option value="run">Course</option><option value="rest">Repos</option></select></div>
-  <label for="runThursday">Jeudi · choix de séance</label><select id="runThursday" onchange="saveRunSchedule()"><option value="run">Course</option><option value="rest">Repos</option></select>
-  <div id="runCoachSchedule" class="notice" style="margin-top:12px" aria-live="polite"></div>
-  <div class="run-form-grid" style="margin-top:12px">
-   <div><label for="runReminderTime">Heure du rappel course</label><input id="runReminderTime" type="time" value="08:00" onchange="updateRunReminderTime()"></div>
-   <div style="display:flex;align-items:end"><button type="button" id="runReminderButton" onclick="toggleRunReminders()" style="width:100%">Activer les rappels course</button></div>
+  <div class="card">
+   <div class="eyebrow">CONSEIL RUNNING</div><h2>Construire la régularité</h2>
+   <p class="muted">Garde les sorties faciles confortables. Si le hockey, la fatigue ou une gêne rendent la semaine chargée, allège ou reporte la course. Pas besoin de rattraper une séance manquée.</p>
+   <div id="runPerformanceStage" class="notice"></div>
   </div>
-  <p id="runReminderStatus" class="small" aria-live="polite">Les rappels course sont désactivés.</p>
-  <p class="small">Les rappels sont vérifiés lorsque l’application est ouverte ou active. Ils ne sont pas garantis si elle est complètement fermée.</p>
  </div>
- <div class="card">
-  <div class="eyebrow">OBJECTIF PERFORMANCE</div><h2>10 km · 40:00</h2>
-  <p class="muted">Cela correspond à 4:00 min/km. C’est un objectif ambitieux à construire sur la durée. ATHLETIX commence par l’endurance et ne t’impose pas cette allure dès maintenant. Toute progression doit rester adaptée à ton expérience, à ta récupération et au hockey.</p>
-  <div id="runPerformanceStage" class="notice"></div>
- </div>
- <div class="card">
-  <div class="eyebrow">TON PROGRAMME</div><h2>Programme de course · 8 semaines</h2>
-  <p class="muted">Un programme consacré à la course à pied : endurance, changements de rythme et récupération. Il ne contient pas de séances de musculation.</p>
-  <div id="runPlan"></div>
- </div>
- <div class="card">
-  <div class="eyebrow">INSPIRATIONS RUNNING</div><h2>Les méthodes qui inspirent tes séances</h2>
-  <p class="muted">ATHLETIX utilise des principes généraux, sans recopier les plans personnels des créateurs. Les séances sont adaptées à ton âge et à ton hockey.</p>
-  <div class="run-session"><b>Running Addict · endurance et fractionné</b><small>Construire une base facile, puis apprendre à varier les rythmes.</small></div>
-  <div class="run-session"><b>Dorian Louvet · fartlek et gestion de l’effort</b><small>Varier les intensités et apprendre à écouter tes sensations.</small></div>
-  <div class="run-session"><b>Jimmy Gressier · technique et régularité</b><small>Observer la posture, la coordination et la qualité de foulée, sans chercher à reproduire ses charges d’athlète.</small></div>
-  <div class="run-session"><b>Anaïs Quemener et Cours P’tite Tomate · endurance</b><small>Inspiration pour la constance et les sorties faciles plus longues.</small></div>
-  <div class="run-session"><b>Alexis Olive · prévention et gestion des gênes</b><small>Mobilité, progressivité et attention aux signaux du corps.</small></div>
- </div>
- <div class="card">
-  <div class="eyebrow">SUIVI PERSONNEL</div><h2>Enregistrer une sortie</h2>
-  <div class="run-form-grid">
-   <div><label for="runDate">Date</label><input id="runDate" type="date"></div>
-   <div><label for="runDistance">Distance (km)</label><input id="runDistance" type="number" min="0.1" max="30" step="0.1" placeholder="3.0"></div>
-   <div><label for="runMinutes">Durée (minutes)</label><input id="runMinutes" type="number" min="1" max="300" step="1" placeholder="25"></div>
-   <div><label for="runFeeling">Ressenti</label><select id="runFeeling"><option value="easy">Facile</option><option value="normal">Correct</option><option value="hard">Difficile</option></select></div>
+ <div id="runTabRecord" class="run-tab-panel hide">
+  <div class="run-hero">
+   <div class="eyebrow">TON SUIVI</div><h2>Enregistrer une course</h2>
+   <p class="muted">Ajoute une sortie terminée pour garder ton historique à jour.</p>
+   <div class="run-kpis">
+    <div class="run-kpi"><b id="runDistanceTotal">0 km</b><span>DISTANCE TOTALE</span></div>
+    <div class="run-kpi"><b id="runSessionCount">0</b><span>SORTIES</span></div>
+    <div class="run-kpi"><b id="runAvgPace">—</b><span>ALLURE MOYENNE</span></div>
+   </div>
+   <div class="run-form-grid">
+    <div><label for="runDate">Date</label><input id="runDate" type="date"></div>
+    <div><label for="runDistance">Distance (km)</label><input id="runDistance" type="number" min="0.1" max="30" step="0.1" placeholder="3.0"></div>
+    <div><label for="runMinutes">Durée (minutes)</label><input id="runMinutes" type="number" min="1" max="300" step="1" placeholder="25"></div>
+    <div><label for="runFeeling">Ressenti</label><select id="runFeeling"><option value="easy">Facile</option><option value="normal">Correct</option><option value="hard">Difficile</option></select></div>
+   </div>
+   <button type="button" style="width:100%;margin-top:12px" onclick="saveRunSession()">Enregistrer ma sortie</button>
   </div>
-  <button type="button" style="width:100%;margin-top:12px" onclick="saveRunSession()">Enregistrer ma sortie</button>
-  <div id="runHistory" style="margin-top:12px"></div>
+  <div class="card"><div class="eyebrow">HISTORIQUE</div><h2>Mes courses enregistrées</h2><div id="runHistory" style="margin-top:8px"></div></div>
  </div>
- <div class="card">
-  <div class="eyebrow">APRÈS TON 10 KM</div><h2>De nouveaux objectifs</h2>
-  <p class="muted">Quand la date de ton objectif est passée, ATHLETIX te propose un bilan et la création d'un nouvel objectif : améliorer ton temps, découvrir une autre distance ou revenir à un objectif de course plus général.</p>
+ <div id="runTabGoals" class="run-tab-panel hide">
+  <div class="run-hero">
+   <div class="eyebrow">OBJECTIF ACTUEL</div><h2 id="runGoalTitle">Finir mon premier 5 km</h2>
+   <p id="runGoalStatus" class="muted">Choisis un objectif et une date qui te conviennent.</p>
+   <div class="run-form-grid">
+    <div><label for="runTargetName">Nom de ton objectif</label><input id="runTargetName" maxlength="60" placeholder="Ex. courir régulièrement"></div>
+    <div><label for="runTargetDate">Date cible (facultative)</label><input id="runTargetDate" type="date"></div>
+   </div>
+   <button type="button" style="margin-top:12px;width:100%" onclick="saveRunGoal()">Enregistrer / modifier mon objectif</button>
+   <button type="button" class="secondary" style="margin-top:8px;width:100%" onclick="startNewRunGoal()">Définir un nouvel objectif</button>
+  </div>
+  <div id="runGoalTransition" class="card hide">
+   <div class="eyebrow">OBJECTIF ARRIVÉ À ÉCHÉANCE</div><h2>Place au prochain défi !</h2>
+   <p class="muted">Tu peux faire le bilan et choisir un nouvel objectif. Ton ancien objectif reste dans ton historique.</p>
+  </div>
+  <div class="card">
+   <div class="eyebrow">PERSONAL RECORDS</div><h2>Mes records personnels</h2>
+   <p class="muted">Ils sont calculés automatiquement à partir des courses que tu enregistres.</p>
+   <div id="runPersonalRecords" class="run-pr-grid"></div>
+  </div>
+  <div class="card"><div class="eyebrow">OBJECTIFS PRÉCÉDENTS</div><h2>Mon historique d’objectifs</h2><div id="runGoalHistory"></div></div>
  </div>
 </section>
 <section id="hockey" class="hide">
@@ -1391,12 +1410,12 @@ function startSessionReminderChecks(){
 if('serviceWorker'in navigator){
  let athletixRefreshing=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(athletixRefreshing)return;athletixRefreshing=true;window.location.reload()});
- window.addEventListener('load',async()=>{try{athletixSWRegistration=await navigator.serviceWorker.register('./sw.js?v=7.1',{updateViaCache:'none'});await athletixSWRegistration.update();checkSessionReminders()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
+ window.addEventListener('load',async()=>{try{athletixSWRegistration=await navigator.serviceWorker.register('./sw.js?v=7.2',{updateViaCache:'none'});await athletixSWRegistration.update();checkSessionReminders()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
 }
 loadExerciseLibrary();
 resetCalendarForm();
 render();
 startSessionReminderChecks();
 </script>
-<script src="run.js?v=7.1"></script>
+<script src="run.js?v=7.2"></script>
 </body></html>
