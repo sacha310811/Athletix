@@ -1,4 +1,4 @@
-/* ATHLETIX 5.2 — programme running personnalisé et calendrier hockey */
+/* ATHLETIX 7.2 — espace course : programme, sorties, objectifs et PR */
 const RUN_DB_KEY='athletix_run_data_v1', RUN_PREF_KEY='athletix_run_preferences_v1';
 const RUN_PHASE_DATE='2027-03-01';
 function runLoadData(){try{const d=JSON.parse(localStorage.getItem(RUN_DB_KEY)||'null');if(d&&Array.isArray(d.sessions)&&Array.isArray(d.goals))return d}catch(e){}return{goal:null,goals:[],sessions:[],planStart:'2026-12-14'}}
@@ -100,25 +100,74 @@ function renderRunPlan(){
  const active=runWeekIndex();
  el.innerHTML=RUN_PLAN.map((item,i)=>'<div class="run-week" style="'+(i===active?'border:1px solid #6b3036;border-radius:12px;padding:12px;margin:8px 0;background:#191214':'')+'"><b>'+runEscape(item.title)+(i===active?' · EN COURS':'')+'</b><div class="run-session"><b>'+runEscape(item.kind)+' · '+runEscape(item.duration)+'</b><small>'+runEscape(item.detail)+'</small><small>'+runEscape(item.warm)+'</small></div></div>').join('')+'<p class="small muted">Une seule sortie running planifiée par semaine par défaut. Si tu rates une séance, ne la rattrape pas. Le programme peut être répété ou allégé selon ton hockey, ta fatigue et tes sensations. Si tu ressens une douleur, arrête et préviens un adulte et ton entraîneur.</p>';
 }
-function runGoalExpired(){return!!(runData.goal&&runData.goal.date&&runData.goal.date<runTodayKey())}
+function runGoalExpired(){return!!(runData.goal&&runData.goal.date&&runData.goal.date<runTodayKey())}function runShowTab(tab){
+ const allowed=['plan','record','goals'];if(!allowed.includes(tab))tab='plan';
+ allowed.forEach(key=>{document.getElementById('runTab'+key[0].toUpperCase()+key.slice(1))?.classList.toggle('hide',key!==tab)});
+ document.querySelectorAll('[data-run-tab]').forEach(btn=>btn.classList.toggle('active',btn.dataset.runTab===tab));
+}
+function runPaceLabel(session){
+ const d=Number(session.distance),m=Number(session.minutes);if(!(d>0&&m>0))return'—';
+ const pace=m/d,whole=Math.floor(pace),seconds=Math.round((pace-whole)*60);
+ return whole+':'+String(seconds).padStart(2,'0')+' /km';
+}
+function renderRunRecords(){
+ const el=document.getElementById('runPersonalRecords');if(!el)return;
+ if(!runData.sessions.length){el.innerHTML='<div class="run-empty" style="grid-column:1/-1">Tes records apparaîtront ici après tes premières sorties.</div>';return}
+ const sessions=runData.sessions.filter(x=>Number(x.distance)>0&&Number(x.minutes)>0);
+ if(!sessions.length){el.innerHTML='<div class="run-empty" style="grid-column:1/-1">Ajoute une distance et une durée valides pour calculer tes records.</div>';return}
+ const longest=sessions.reduce((a,b)=>Number(b.distance)>Number(a.distance)?b:a);
+ const longestTime=sessions.reduce((a,b)=>Number(b.minutes)>Number(a.minutes)?b:a);
+ const fastest=sessions.reduce((a,b)=>(Number(b.minutes)/Number(b.distance))<(Number(a.minutes)/Number(a.distance))?b:a);
+ const records=[
+  {value:Number(longest.distance).toFixed(1)+' km',label:'Plus longue distance',date:runFmtDate(longest.date)},
+  {value:runPaceLabel(fastest),label:'Meilleure allure enregistrée',date:runFmtDate(fastest.date)},
+  {value:Number(longestTime.minutes)+' min',label:'Sortie la plus longue',date:runFmtDate(longestTime.date)},
+  {value:String(sessions.length),label:'Sorties enregistrées',date:'Depuis le début'}
+ ];
+ el.innerHTML=records.map(x=>'<div class="run-pr"><b>'+runEscape(x.value)+'</b><span>'+runEscape(x.label)+'</span><small class="muted">'+runEscape(x.date)+'</small></div>').join('');
+}
+function renderRunGoalHistory(){
+ const el=document.getElementById('runGoalHistory');if(!el)return;
+ const goals=[...(runData.goals||[])];if(runData.goal)goals.push(runData.goal);
+ el.innerHTML=goals.length?goals.slice().reverse().map(g=>'<div class="run-goal-history-item"><b>'+runEscape(g.name||'Objectif course')+'</b><div class="muted">'+(g.date?'Date cible : '+runEscape(runFmtDate(g.date)):'Sans date cible')+(g.status?' · '+runEscape(g.status):'')+'</div></div>').join(''):'<p class="muted">Tes anciens objectifs apparaîtront ici quand tu les modifieras.</p>';
+}
 function renderRun(){
  const dateInput=document.getElementById('runTargetDate'),nameInput=document.getElementById('runTargetName'),runDate=document.getElementById('runDate');if(!dateInput)return;
- if(runData.goal){dateInput.value=runData.goal.date||'';nameInput.value=runData.goal.name||'10 km en 40 min'}else if(!dateInput.value){dateInput.value='';nameInput.value='10 km en 40 min'}
+ if(runData.goal){dateInput.value=runData.goal.date||'';nameInput.value=runData.goal.name||''}
+ else if(!nameInput.value)nameInput.value='';
  if(runDate&&!runDate.value)runDate.value=runTodayKey();
  const total=runData.sessions.reduce((n,x)=>n+Number(x.distance||0),0),minutes=runData.sessions.reduce((n,x)=>n+Number(x.minutes||0),0);
- document.getElementById('runDistanceTotal').textContent=total.toFixed(1)+' km';document.getElementById('runSessionCount').textContent=String(runData.sessions.length);
- document.getElementById('runAvgPace').textContent=total>0&&minutes>0?(()=>{const p=minutes/total;return Math.floor(p)+':'+String(Math.round((p%1)*60)).padStart(2,'0')+' /km'})():'—';
+ const totalEl=document.getElementById('runDistanceTotal'),countEl=document.getElementById('runSessionCount'),paceEl=document.getElementById('runAvgPace');
+ if(totalEl)totalEl.textContent=total.toFixed(1)+' km';if(countEl)countEl.textContent=String(runData.sessions.length);
+ if(paceEl)paceEl.textContent=total>0&&minutes>0?(()=>{const p=minutes/total;return Math.floor(p)+':'+String(Math.round((p%1)*60)).padStart(2,'0')+' /km'})():'—';
  const expired=runGoalExpired(),transition=document.getElementById('runGoalTransition');transition?.classList.toggle('hide',!expired);
  const title=document.getElementById('runGoalTitle'),status=document.getElementById('runGoalStatus');
- if(runData.goal){title.textContent=runData.goal.name;status.textContent=expired?'Objectif arrivé à échéance le '+runFmtDate(runData.goal.date)+'. Ton bilan est prêt.':'Objectif : 10 km en 40 min · course prévue le '+runFmtDate(runData.goal.date)+'.'}
- else{title.textContent='10 km en 40 min';status.textContent='Objectif de performance à construire progressivement.'}
- const history=document.getElementById('runHistory');history.innerHTML=runData.sessions.length?runData.sessions.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12).map(x=>'<div class="item"><b>'+runFmtDate(x.date)+' · '+Number(x.distance).toFixed(1)+' km</b><div class="muted">'+x.minutes+' min · '+(x.feeling==='easy'?'facile':x.feeling==='hard'?'difficile':'correct')+' · '+(Number(x.minutes)/Number(x.distance)).toFixed(1)+' min/km</div></div>').join(''):'<div class="run-empty">Aucune sortie enregistrée pour le moment.</div>';
+ if(title)title.textContent=runData.goal?.name||'Aucun objectif défini';
+ if(status)status.textContent=runData.goal?(expired?'La date cible est passée. Tu peux modifier ou remplacer cet objectif.':runData.goal.date?'Objectif enregistré · date cible : '+runFmtDate(runData.goal.date)+'.':'Objectif enregistré · sans date cible.'):'Définis un objectif adapté à tes envies. Tu pourras le modifier à tout moment.';
+ const history=document.getElementById('runHistory');
+ if(history)history.innerHTML=runData.sessions.length?runData.sessions.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,20).map(x=>'<div class="item"><b>'+runFmtDate(x.date)+' · '+Number(x.distance).toFixed(1)+' km</b><div class="muted">'+x.minutes+' min · '+(x.feeling==='easy'?'facile':x.feeling==='hard'?'difficile':'correct')+' · '+runPaceLabel(x)+'</div></div>').join(''):'<div class="run-empty">Aucune sortie enregistrée pour le moment.</div>';
  const weekEl=document.getElementById('runWeekStatus');if(weekEl)weekEl.textContent='Semaine '+runWeekNumber()+' sur 8 · '+runPhaseText();
- renderRunPlan();renderRunSchedule();
-}
-function saveRunGoal(){const date=document.getElementById('runTargetDate').value,name=document.getElementById('runTargetName').value.trim()||'10 km en 40 min';if(!date){alert('Choisis la date de ta course.');return}if(date<=runTodayKey()){alert('Choisis une date future.');return}if(runData.goal&&runGoalExpired())runData.goals.push({...runData.goal,completedAt:runTodayKey(),status:'date passée'});runData.goal={id:'run-goal-'+Date.now(),name,date,createdAt:runTodayKey(),distanceKm:10,targetTime:'00:40:00'};runSaveData();renderRun();alert('Objectif enregistré !')}
-function startNewRunGoal(){if(runData.goal&&runGoalExpired()){runData.goals.push({...runData.goal,completedAt:runTodayKey(),status:'date passée'});runData.goal=null;runSaveData()}document.getElementById('runTargetDate').value='';document.getElementById('runTargetName').value='Nouvel objectif de course';document.getElementById('runTargetDate').focus();renderRun()}
-function saveRunSession(){const date=document.getElementById('runDate').value,distance=Number(document.getElementById('runDistance').value),minutes=Number(document.getElementById('runMinutes').value),feeling=document.getElementById('runFeeling').value;if(!date||date>runTodayKey()||!Number.isFinite(distance)||distance<=0||distance>30||!Number.isFinite(minutes)||minutes<=0||minutes>300){alert('Vérifie la date, la distance et la durée.');return}runData.sessions.push({id:'run-'+Date.now(),date,distance,minutes,feeling});if(!runData.planStart)runData.planStart=date;runSaveData();document.getElementById('runDistance').value='';document.getElementById('runMinutes').value='';renderRun()}
-document.addEventListener('DOMContentLoaded',()=>renderRun());
+ renderRunPlan();renderRunSchedule();renderRunRecords();renderRunGoalHistory();
+}function saveRunGoal(){
+ const date=document.getElementById('runTargetDate').value,name=document.getElementById('runTargetName').value.trim();
+ if(!name){alert('Donne un nom à ton objectif.');return}
+ if(date&&date<runTodayKey()){alert('Choisis une date future ou laisse le champ vide.');return}
+ if(runData.goal){runData.goals=runData.goals||[];runData.goals.push({...runData.goal,updatedAt:runTodayKey(),status:'modifié'})}
+ runData.goal={id:'run-goal-'+Date.now(),name,date:date||'',createdAt:runTodayKey()};
+ runSaveData();renderRun();alert('Objectif enregistré !');
+}function startNewRunGoal(){
+ if(runData.goal){runData.goals=runData.goals||[];runData.goals.push({...runData.goal,completedAt:runTodayKey(),status:'remplacé'});runData.goal=null;runSaveData()}
+ document.getElementById('runTargetDate').value='';
+ document.getElementById('runTargetName').value='';
+ renderRun();
+ document.getElementById('runTargetName').focus();
+}function saveRunSession(){
+ const date=document.getElementById('runDate').value,distance=Number(document.getElementById('runDistance').value),minutes=Number(document.getElementById('runMinutes').value),feeling=document.getElementById('runFeeling').value;
+ if(!date||date>runTodayKey()||!Number.isFinite(distance)||distance<=0||distance>30||!Number.isFinite(minutes)||minutes<=0||minutes>300){alert('Vérifie la date, la distance et la durée.');return}
+ runData.sessions.push({id:'run-'+Date.now(),date,distance,minutes,feeling});
+ if(!runData.planStart)runData.planStart=date;
+ runSaveData();document.getElementById('runDistance').value='';document.getElementById('runMinutes').value='';
+ renderRun();runShowTab('record');
+}document.addEventListener('DOMContentLoaded',()=>renderRun());
 setInterval(checkRunReminders,30000);
 renderRun();
