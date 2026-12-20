@@ -1272,7 +1272,8 @@ function renderPersonalBestReperes(entries){
  target.innerHTML=rows.length?rows.map((r,i)=>'<button type="button" class="personal-best" onclick="openPersonalBest('+JSON.stringify(r.name).replace(/</g,'\\u003c').replace(/\"/g,'&quot;')+')" aria-label="Voir le graphique du record de '+esc(r.name)+'"><span class="personal-best-label">RECORD PERSONNEL</span><b>'+(r.load>0?esc(String(r.load))+' kg':'Poids non noté')+'</b><span>'+esc(r.name)+'</span><span>'+r.reps+' répétition(s) · '+esc(r.date)+'</span><span class="personal-best-open">Voir l’évolution ↗</span></button>').join(''):'<div class="muted">Tes records apparaîtront après quelques séries enregistrées.</div>';
 }
 function openPersonalBest(name){
- const entries=(data.entries||[]).filter(e=>String(e.exercise||'').trim().toLowerCase()===String(name||'').trim().toLowerCase()).slice().sort((a,b)=>String(a.iso||a.date).localeCompare(String(b.iso||b.date)));
+ const key=String(name||'').trim().toLowerCase();
+ const entries=(data.entries||[]).filter(e=>String(e.exercise||'').trim().toLowerCase()===key).concat((data.records||[]).filter(r=>String(r.exercise||'').trim().toLowerCase()===key).map(r=>({...r,iso:r.date||'',manual:true}))).slice().sort((a,b)=>String(a.iso||a.date).localeCompare(String(b.iso||b.date)));
  const panel=document.getElementById('personalBestDetail');if(!panel)return;
  const title=document.getElementById('personalBestTitle'),meta=document.getElementById('personalBestMeta');
  if(title)title.textContent=name;
