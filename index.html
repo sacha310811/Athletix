@@ -1068,10 +1068,10 @@ function renderMuscles(){
  const muscle=MUSCLES.find(m=>m.id===selectedMuscle)||MUSCLES[0],score=scores[muscle.id]||0;
  const names=['Pas encore suivi','Peu travaillé','Travail régulier','Le plus travaillé'];
  const level=muscleLevel(score);
- document.getElementById('muscleList').innerHTML=ranked.map((m,i)=>{
-  const value=scores[m.id]||0,active=selectedMuscle===m.id,share=Math.max(0,Math.min(100,scoreMax(value,scores)));
-  return '<button class="muscle-chip '+(active?'active':'')+'" onclick="selectMuscle(\''+m.id+'\')"><span class="rank-number">'+(i+1)+'</span><span class="rank-copy"><b>'+m.name+'</b><i class="rank-track"><i style="width:'+share+'%"></i></i></span><span class="rank-value">'+(value?Math.round(value*10)/10:'—')+'</span></button>';
- }).join('');
+ document.getElementById('muscleList').innerHTML='<table class="progress-info-table"><thead><tr><th>Muscle</th><th>Travail noté</th><th></th></tr></thead><tbody>'+ranked.map((m,i)=>{
+  const value=scores[m.id]||0,active=selectedMuscle===m.id;
+  return '<tr><th>'+(i+1)+'. '+m.name+'</th><td>'+(value?Math.round(value*10)/10:'—')+'</td><td><button class="secondary" onclick="selectMuscle(\\''+m.id+'\\')">'+(active?'Sélectionné':'Détails')+'</button></td></tr>';
+ }).join('')+'</tbody></table>';
  const related=data.entries.filter(e=>e.date&&daysAgo(e.date)>=0&&daysAgo(e.date)<days&&muscleExerciseMatch(muscle.id,e.exercise));
  const relatedSets=related.reduce((n,e)=>n+(Number(e.sets)||0),0),exerciseNames=[...new Set(related.map(e=>e.exercise))].slice(0,4);
  document.getElementById('muscleDetail').innerHTML='<div class="muscle-detail-top"><strong>'+muscle.name+'</strong><span class="level">'+names[level]+'</span></div><p>'+relatedSets+' séries notées · '+related.length+' saisie(s) sur '+days+' jours.</p><p class="muscle-exercises">'+(exerciseNames.length?'Exercices : '+exerciseNames.map(esc).join(' · '):'Aucun exercice associé dans cette période.')+'</p>';
