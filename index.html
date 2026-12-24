@@ -974,7 +974,37 @@ function toggleMainMenu(force){
  backdrop.classList.toggle('hide',!open);
  document.body.style.overflow=open?'hidden':'';
 }
-function go(id){document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hide',s.id!==id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===id));const runningMode=id==='running',hockeyMode=id==='hockey',hideBottomNav=runningMode||hockeyMode;document.querySelector('.tabs')?.classList.toggle('hide',hideBottomNav);document.body.classList.toggle('page-no-tabs',hideBottomNav);document.getElementById('menuStrength')?.classList.toggle('active',!runningMode&&!hockeyMode);document.getElementById('menuRunning')?.classList.toggle('active',runningMode);document.getElementById('menuHockey')?.classList.toggle('active',hockeyMode);render();if(id==='library')renderLibrary();if(runningMode)renderRun?.();if(hockeyMode)renderHockey();if(id==='bodymetrics')renderBodyMeasurements()}
+function scrollAthletixPageTop(){
+ const reset=()=>{
+  window.scrollTo({top:0,left:0,behavior:'auto'});
+  const root=document.scrollingElement;
+  if(root)root.scrollTop=0;
+  document.documentElement.scrollTop=0;
+  document.body.scrollTop=0;
+ };
+ const active=document.activeElement;
+ if(active&&active!==document.body&&active.matches?.('input,textarea,select'))active.blur();
+ reset();
+ requestAnimationFrame(()=>requestAnimationFrame(reset));
+}
+function go(id){
+ const pageChanged=window.athletixCurrentPageId!==id;
+ window.athletixCurrentPageId=id;
+ document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hide',s.id!==id));
+ document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===id));
+ const runningMode=id==='running',hockeyMode=id==='hockey',hideBottomNav=runningMode||hockeyMode;
+ document.querySelector('.tabs')?.classList.toggle('hide',hideBottomNav);
+ document.body.classList.toggle('page-no-tabs',hideBottomNav);
+ document.getElementById('menuStrength')?.classList.toggle('active',!runningMode&&!hockeyMode);
+ document.getElementById('menuRunning')?.classList.toggle('active',runningMode);
+ document.getElementById('menuHockey')?.classList.toggle('active',hockeyMode);
+ render();
+ if(id==='library')renderLibrary();
+ if(runningMode)renderRun?.();
+ if(hockeyMode)renderHockey();
+ if(id==='bodymetrics')renderBodyMeasurements();
+ if(pageChanged)scrollAthletixPageTop();
+}
 let guided=null,guidedTimerHandle=null,guidedSeconds=60,sessionClockHandle=null;
 function beginPlanned(name){document.getElementById('sessionType').value=name;go('workout');startGuidedSession(name)}
 function startGuidedSession(name){
