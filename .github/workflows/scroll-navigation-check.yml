@@ -1,0 +1,25 @@
+name: ATHLETIX 7.20 scroll navigation check
+
+on:
+  push:
+    branches:
+      - feature/scroll-to-top-navigation
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-scroll-navigation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout feature branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate navigation and inline JavaScript
+        run: node scripts/validate-scroll-navigation.mjs
