@@ -1,4 +1,4 @@
-const CACHE='athletix-v7-20-2';
+const CACHE='athletix-v7-20-3';
 const FILES=['./','./index.html','./manifest.webmanifest','./athletix-37.svg','./athletix-app-38.svg','./exercise-library.json','./calendar.js','./run.js','./anatomy-map.js','./anatomy-map.js?v=7.20.1'];
 
 self.addEventListener('install',event=>{
