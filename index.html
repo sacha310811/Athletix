@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09090b">
 <meta name="application-name" content="ATHLETIX 7.20">
-<link rel="manifest" href="manifest.webmanifest?v=7.20.1">
+<link rel="manifest" href="manifest.webmanifest?v=7.20.2">
 <link rel="icon" href="athletix-37.svg?v=445" type="image/svg+xml">
 <title>ATHLETIX 7.20</title>
 <style>
@@ -974,18 +974,28 @@ function toggleMainMenu(force){
  backdrop.classList.toggle('hide',!open);
  document.body.style.overflow=open?'hidden':'';
 }
-function scrollAthletixPageTop(){
+function scrollAthletixPageTop(pageId){
  const reset=()=>{
-  window.scrollTo({top:0,left:0,behavior:'auto'});
-  const root=document.scrollingElement;
-  if(root)root.scrollTop=0;
-  document.documentElement.scrollTop=0;
-  document.body.scrollTop=0;
+  const section=pageId?document.getElementById(pageId):document.querySelector('main section:not(.hide)');
+  const targets=[];
+  if(section){
+   for(let node=section;node;node=node.parentElement)targets.push(node);
+  }
+  targets.push(document.scrollingElement,document.documentElement,document.body);
+  const seen=new Set();
+  for(const node of targets){
+   if(!node||seen.has(node))continue;
+   seen.add(node);
+   try{node.style.scrollBehavior='auto';node.scrollTop=0;if(typeof node.scrollTo==='function')node.scrollTo({top:0,left:0,behavior:'auto'});}catch(_){}
+  }
+  try{window.scrollTo(0,0);}catch(_){}
  };
  const active=document.activeElement;
  if(active&&active!==document.body&&active.matches?.('input,textarea,select'))active.blur();
  reset();
  requestAnimationFrame(()=>requestAnimationFrame(reset));
+ setTimeout(reset,100);
+ setTimeout(reset,280);
 }
 function go(id){
  const pageChanged=window.athletixCurrentPageId!==id;
@@ -1003,7 +1013,7 @@ function go(id){
  if(runningMode)renderRun?.();
  if(hockeyMode)renderHockey();
  if(id==='bodymetrics')renderBodyMeasurements();
- if(pageChanged)scrollAthletixPageTop();
+ if(pageChanged)scrollAthletixPageTop(id);
 }
 let guided=null,guidedTimerHandle=null,guidedSeconds=60,sessionClockHandle=null;
 function beginPlanned(name){document.getElementById('sessionType').value=name;go('workout');startGuidedSession(name)}
@@ -1915,7 +1925,7 @@ athletixInstallButton?.addEventListener('click',async()=>{
 if('serviceWorker'in navigator){
  let athletixRefreshing=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(athletixRefreshing)return;athletixRefreshing=true;window.location.reload()});
- window.addEventListener('load',async()=>{try{athletixSWRegistration=await navigator.serviceWorker.register('./sw.js?v=7.20.1',{updateViaCache:'none'});await athletixSWRegistration.update();checkSessionReminders()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
+ window.addEventListener('load',async()=>{try{athletixSWRegistration=await navigator.serviceWorker.register('./sw.js?v=7.20.2',{updateViaCache:'none'});await athletixSWRegistration.update();checkSessionReminders()}catch(error){console.warn('Mise à jour ATHLETIX indisponible',error)}});
 }
 
 const athCoachTips=[
